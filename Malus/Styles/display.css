@@ -1,0 +1,43 @@
+/* Define the characteristics for the gane screen. */
+
+#game-display {
+	font-size: 0.8em;
+	/* for testing */
+	background-image: url("../Images/s1-a1-bg.png"); 
+	background-repeat: no-repeat;
+	background-size: 100% 100%;
+	/*width : 600px;
+	height : 600px;*/
+	width: 100%;
+	height: 100%;
+	text-align: center;
+	font-size: 1em;
+	color : #FFF;
+}
+	
+#location {
+	text-align : left;
+	float: left;
+	padding-left: 10px;
+}
+	
+.dialog {
+	position: absolute;
+	bottom: 5px;
+	height: 150px;
+	font-size: 1em;
+	/*width: 100%;*/
+	background-color: rgba(20,100,100,0.7); 
+	margin: 10px;
+	padding: 10px;
+	border-radius: 20px;
+	border-width: 5px;
+	border-color: white;
+	border-style: solid;
+	overflow: scroll;
+}
+
+#info-screen div {
+	text-align: left;
+	padding-left: 10px;
+}

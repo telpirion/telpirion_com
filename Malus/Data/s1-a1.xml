@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<location>
+	<name>s1-a1</name>
+	<friendlyName>The Old Apple Orchard</friendlyName>
+	<startAction>{"dialog":"story1"}</startAction>
+	<blocks></blocks>
+	<npcs></npcs>
+	<dialogs>
+		<dialog id="story1">Inside a cozy cottage in the woods, young John’s mother asks him to fetch an apple to settle her upset stomach. He finds the basket in the pantry empty, so Mother sends him out to fetch more. John hikes to a clearing in the forest, but the apple tree is empty and dying. He follows a trail of apple cores into the misty forest, fighting off strange creatures with his walking stick. He makes his way through increasing challenges, gaining ground on a shadowy figure—The Apple Thief.</dialog>
+	</dialogs>
+	<background>s1-a1-bg.png</background>
+	<exits>
+		<exit></exit>
+	</exits>
+</location>

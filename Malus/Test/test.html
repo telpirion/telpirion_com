@@ -1,0 +1,90 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+	<meta charset="utf-8">
+	<title>Malus Game</title>
+	<style>
+	
+	body{
+		font-family: Arial;
+		font-size: 14pt;
+		border: 0;
+		margin: 5px;
+	}
+	
+	#screen {
+		position: relative;
+		height: 600px;
+	}
+	
+	#controller {
+		position: absolute;
+		bottom: 10px;
+	}
+	
+	#button {
+		height: 50px;
+		width: 150px;
+		padding: 10px;
+		text-align: center;
+		background-color: black;
+		color: white;
+	}
+	
+	#canvas {
+		background-color: gray;
+		position: absolute;
+		top: 5px;
+	}
+	</style>
+	<script src="../../shamepile/Scripts/debug.js"></script>
+	<script src="../../shamepile/Scripts/dom.js"></script>
+	<script type="text/javascript">
+		window.onload = function () {
+			debug.writeLine("Loaded");
+			
+			dom.getNode("button").addEventListener("click", doSomething);
+			
+		}
+		
+		function doSomething() {
+			debug.writeLine("doSomething");
+			try {
+				
+			}
+			catch (error) {
+				debug.writeLine(err);
+			}
+		}
+    </script>
+</head>
+<body>
+	<div id="screen">
+		<canvas id="canvas" width="700" height="600">
+		</canvas>
+		<svg id="controller" width="700" height="200">
+					
+				<!-- D-pad buttons -->	
+			<path id="left" d="M 50 100 L 60 75 H 100 V 125 H 60 Z"  
+					fill="white" />
+			<path id="right" d="M 190 75 H 150 V 125 H 190 L 200 100 Z" fill="white" />
+			<path id="up" d="M 100 35 V 75 H 150 V 35 L 125 25 Z"  
+				fill="white" />
+			<path id="down" d="M 100 165 V 125 H 150 V 165 L 125 175 Z" fill="white" />
+				
+			<!-- Info screen button -->
+			<rect id="info" x="280" y="75" width="100" height="40" 
+					fill="white"/>
+				
+			<!-- Action buttons -->
+			<circle id="a" cx="500" cy="100" r="50" 
+				fill="rgba(20,255,20,1)"/>
+			<circle id="b" cx="625" cy="100" r="50" 
+					fill="rgba(255,255,255,0.5)"/>
+		</svg>
+	</div>
+	<br/><br/>
+	<button id="button">Do something</button>
+	<hr/>
+</body>
+</html>

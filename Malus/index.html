@@ -1,0 +1,123 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+	<meta charset="utf-8">
+	<title>Malus Game</title>
+	<link rel="stylesheet" href="Styles/menu.css" type="text/css" />
+	<link rel="stylesheet" href="Styles/display.css" type="text/css" />
+	
+	<script src="../shamepile/Scripts/dom.js"></script>
+	<script src="../shamepile/Scripts/debug.js"></script>
+	<script src="../shamepile/Scripts/loader.js"></script>
+	
+	<!-- Begin executing game program.-->
+	<script src="Scripts/main.js"></script>
+</head>
+<body>
+	<!-- Load Screen -->
+	<div id="load-screen" class="screen">
+		<img src="Images/logo-v2.png" /><!-- Need trans bg! -->
+		<div id="loading-msg" class="headingone">Loading</div>
+	</div>
+	<!-- Start Screen -->
+	<div id="start-screen" class="screen hidden">
+		<div class="headingone">Malus</div>
+		<div id="new-game" class="option">New game</div><br />
+		<div id="continue" class="option">Continue</div><br />
+		<div id="about" class="option">About</div><br />
+	</div>
+	<!-- Game Screen -->
+	<div id="game-screen" class="screen hidden">
+		<div id="game-display">
+			<div id="location">
+				Location
+			</div>
+			<canvas id="canvas" width="600" height="600">
+			</canvas>
+		</div>
+		<div id="dialog" class="dialog hidden">
+		</div>
+	</div>
+	<!-- Info Screen -->
+	<div id="info-screen" class="screen hidden">
+		<div class="headingtwo">Character Info</div>
+		<div>
+			<b>Name:</b> John
+		</div>
+		<div>
+			<b>Current area:</b>&nbsp<span id="info-location"></span>
+		</div>
+		<div>
+			X:&nbsp<span id="x-coord"></span>,
+			Y:&nbsp<span id="y-coord"></span>
+		</div>
+		<br/>
+		<div>
+			<b>Inventory:</b>
+			<div id="inventory">
+			</div>
+		</div>
+		<div id="quit" class="return">[Quit]</div>
+	</div>
+	<!-- Game Controls -->
+	<div id="game-controls" class="hidden">
+		<div id="buttons">
+			<svg id="controller" xmlns="http://www.w3.org/2000/svg" width="700" height="200">
+				<rect width="100%" height="100%" 
+					fill="rgba(20,20,20,1)" />
+					
+				<!-- D-pad buttons -->	
+				<path id="left" d="M 50 100 L 60 75 H 100 V 125 H 60 Z"  
+					fill="white" />
+				<path id="right" d="M 190 75 H 150 V 125 H 190 L 200 100 Z" fill="white" />
+				<path id="up" d="M 100 35 V 75 H 150 V 35 L 125 25 Z"  
+					fill="white" />
+				<path id="down" d="M 100 165 V 125 H 150 V 165 L 125 175 Z" fill="white" />
+				
+				<!-- Info screen button -->
+				<rect id="info" x="280" y="75" width="100" height="40" 
+					fill="white"/>
+				
+				<!-- Action buttons -->
+				<circle id="a" cx="500" cy="100" r="50" 
+					fill="rgba(20,255,20,1)"/>
+				<circle id="b" cx="625" cy="100" r="50" 
+					fill="rgba(20,20,255,1)"/>
+			</svg>
+		</div>
+		<div id="keys">
+			<ul>
+				<li>Press the arrow keys to move up, down, left, and right.</li>
+				<li>Press the A and S keys for the action buttons.</li>
+				<li>Press the SPACEBAR for the info screen.</li>
+			</ul>
+		</div>
+	</div>
+	<!-- About Screen -->
+	<div id="about-screen" class="screen hidden">
+		<div class="headingone">About Malus</div>
+		<div>
+			<div class="content">
+				<section><i>malus, -i</i>, f. noun [Lat]. An apple tree.
+				</section>
+				<section><i>malus, -a, - um</i>, adj. [Lat]. Denoting evil or malign intent. Referring to a being (<i>malus, mala</i>): a nefarious entity.
+				</section>
+				<br/>
+				<section>[Need color text here]<br/>
+				<i>Malus</i> is an action adventure game, with RPG elements, in the tradition of classics like <i>The Legend of Zelda</i> and <i>Secret of Mana</i>.
+				</section>
+			</div>
+		</div>
+		<div id="return" class="return">[Return]</div>
+	</div>
+	<!-- Game Over Screen -->
+	<div id="gameover-screen" class="screen hidden">
+		<div class="headingone">Game Over</div>
+		<br />
+		<div id="time"></div>
+		<br />
+		<div id="start-over" class="return">Start over</button>
+	</div>
+	<br />
+</body>
+</html>
