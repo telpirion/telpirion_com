@@ -1,0 +1,44 @@
+* { padding: 0; margin: 0; }
+
+body, html {
+	height: 100%;
+	font-size: 14pt;
+}
+
+h1 {
+    margin-left:50px;
+    display: inline;
+}
+
+.site-nav {
+    display: inline;
+}
+
+    .site-nav ul {
+        
+        list-style-type: none;
+        display: inline;
+    }
+
+    .site-nav ul li {
+        display: inline;
+        padding: 10px;
+    }
+
+        .site-nav ul li a {
+            margin-left: 50px;
+            font-size: 24px;
+            text-decoration: none;
+            color: #C0C0C0;
+        }
+
+        .site-nav ul li a:hover {
+            color: rgba(104, 124, 255, 0.98);
+        }
+
+#content {
+    margin-top: 50px;
+    margin-left: 50px;
+	color: white;
+	padding: 10px;
+}

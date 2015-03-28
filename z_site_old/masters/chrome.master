@@ -1,0 +1,39 @@
+﻿<%@ Master Language="C#" CodeFile="chrome.master.cs" Inherits="masters_chrome" %>
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <title></title>
+
+    <script src="http://ajax.aspnetcdn.com/ajax/jQuery/jquery-2.1.1.min.js"></script>
+    <link rel="stylesheet" href="../shamepile/WinJS.4.0/css/ui-dark.css" />
+    <script src="../shamepile/WinJS.4.0/js/WinJS.js"></script>
+    <script src="https://apis.google.com/js/client:platform.js" async defer></script>
+
+    <link href="../shamepile/Styles/shamepile.css" rel="stylesheet" />
+    <link href="../shamepile/Styles/content-global.css" rel="stylesheet" />
+
+    <asp:ContentPlaceHolder id="head" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <div id="layout">
+        <header>
+            <h1>Shame Pile Software</h1>
+            <div class="site-nav">
+                <ul>
+                    <li><a href="../">Home</a></li>
+                    <li><a href="../About.aspx">About</a></li>
+                </ul>
+            </div>
+	    </header>
+        <div>
+            <asp:ContentPlaceHolder id="ContentPlaceHolder1" runat="server">
+        
+            </asp:ContentPlaceHolder>
+        </div>
+    </div>
+</body>
+</html>
+
+

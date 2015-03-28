@@ -1,0 +1,16 @@
+﻿<%@ Master Language="C#" MasterPageFile="~/masters/chrome.master" AutoEventWireup="true" CodeFile="frontpages.master.cs" Inherits="masters_frontpages" %>
+
+<asp:Content ID="Content1" ContentPlaceHolderID="head" Runat="Server">
+</asp:Content>
+<asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" Runat="Server">
+        <div id="layout">
+        <nav runat="server">
+            <p>Games:</p>
+		    <p><a href="../Vikings/index.html">Vikings!!</a> | <a href="../Vikings/About.aspx">About</a></p>
+            <p><a href="../Yahtzee/Yahtzee.aspx">Yahtzee</a> | <a href="../Yahtzee/About.aspx">About</a></p>
+            <p><a href="../Crafty/default.html">Crafty</a> | <a href="../Crafty/About.aspx">About</a></p>
+		    <p></p>
+	    </nav>
+    </div>
+</asp:Content>
+

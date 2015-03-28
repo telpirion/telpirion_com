@@ -1,0 +1,39 @@
+﻿<%@ Master Language="VB" CodeFile="basic.master.vb" Inherits="masters_basic" %>
+
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <title></title>
+    <link href="../shamepile/Styles/shamepile.css" rel="stylesheet" />
+    <link href="../shamepile/Styles/content-global.css" rel="stylesheet" />
+    <script src="http://ajax.aspnetcdn.com/ajax/jQuery/jquery-2.1.1.min.js"></script>
+    <link rel="stylesheet" href="../shamepile/WinJS.4.0/css/ui-light.css" />
+    <script src="../shamepile/WinJS.4.0/js/WinJS.js"></script>
+    <asp:ContentPlaceHolder id="head" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <div id="layout">
+        <header>
+            <h1>Shame Pile Software</h1>
+            <div id="nav">
+                <div id="home"><a href="../">Home</a></div>
+                <div id="about"><a href="../About.aspx">About</a></div>
+            </div>
+	    </header>
+        <nav runat="server">
+            <p>Games:</p>
+		    <p><a href="../Vikings/Default.aspx">Vikings!!</a> | <a href="../Vikings/About.aspx">About</a></p>
+            <p><a href="../Yahtzee/Yahtzee.aspx">Yahtzee</a> | <a href="../Yahtzee/About.aspx">About</a></p>
+            <p><a href="../Crafty/default.html">Crafty</a> | <a href="../Crafty/About.aspx">About</a></p>
+		    <p></p>
+	    </nav>
+        <div>
+            <asp:ContentPlaceHolder id="ContentPlaceHolder1" runat="server">
+        
+            </asp:ContentPlaceHolder>
+        </div>
+    </div>
+</body>
+</html>

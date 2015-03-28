@@ -1,0 +1,125 @@
+﻿var game = (function () {
+    "use strict";
+
+    var _dice;
+    var _catSelected = {};
+    var _playerScore;
+    var _rollsRemaining;
+    var _turnsRemaining;
+    var _isStarted;
+    var _opponents;
+    var _that = this;
+
+    var _categoryNames = ["Ones", "Twos", "Threes", "Fours", "Fives", "Sixes",
+        "ThreeKind", "FourKind", "Small", "Large", "FullHouse", "Chance", "Yahtzee"
+    ];
+
+    function _resetDice() {
+        _dice = [
+            { val: 0, held: false },
+            { val: 0, held: false },
+            { val: 0, held: false },
+            { val: 0, held: false },
+            { val: 0, held: false }];
+    }
+
+    // Initialize a new game.
+    function init() {
+        _resetDice();
+
+        _playerScore = 0;
+        _rollsRemaining = 3;
+        _turnsRemaining = 13;
+        _isStarted = false;
+
+        for (var i = 0; i < _categoryNames.length; i++) {
+            var catName = _categoryNames[i];
+            _catSelected[catName] = utilities.categoryState.open;
+        }
+
+        // TODO: initialize opponents.
+    }
+
+    // Hold the specified die.
+    function holdDie(index) {
+        var currDie = _dice[index];
+        if (currDie.held) {
+            currDie.held = false;
+        } else {
+            currDie.held = true;
+        }
+
+        console.log("Die #" + (index + 1) + " is held: " + currDie.held);
+    }
+
+    // Select / deselect the specified scoring category.
+    function selectCategory(cat) {
+        var currValue = _catSelected[cat];
+        if (currValue == utilities.categoryState.selected) {
+            _catSelected[cat] = utilities.categoryState.open;
+        }
+        else {
+            _catSelected[cat] = utilities.categoryState.selected;
+        }
+
+        console.log("Category " + cat + " is " + _catSelected[cat]);
+    }
+
+    // Get the player's current score.
+    function getScore() {
+        return "Your score: " + _playerScore.toString();
+    }
+
+    // Determine whether the player can select a category or not.
+    function isCategoryAvailable(id) {
+        if (_catSelected[id] != utilities.categoryState.closed) {
+            return true;
+        }
+        return false;
+    }
+
+    // Rolls the available dice and returns the results.
+    function rollDice() {
+        _isStarted = true;
+        for (var i = 0; i < _dice.length; i++) {
+            if (!_dice[i].held) {
+                _dice[i].val = utilities.generateRoll();
+            }
+        }
+        return _dice;
+    }
+
+    // Score the current roll for the specified category.
+    function scoreRoll(category) {
+        _playerScore += utilities.scoreRoll(_dice, category);
+        
+        _resetDice();
+
+    }
+
+    var _returnedObject = {
+        init: init,
+        holdDie: holdDie,
+        selectCategory: selectCategory,
+        getScore: getScore,
+        isCategoryAvailable: isCategoryAvailable,
+        rollDice: rollDice,
+        scoreRoll: scoreRoll
+    };
+
+    Object.defineProperties(_returnedObject, {
+        rolls: {
+            set: function (x) { _rollsRemaining = x },
+            get: function () { return _rollsRemaining; }
+        },
+        turns: {
+            set: function (x) { _turnsRemaining = x },
+            get: function () { return _turnsRemaining; }
+        },
+        isStarted: {
+            get: function () { return _isStarted; }
+        }
+    });
+
+    return _returnedObject;
+})()
