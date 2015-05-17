@@ -1,16 +1,16 @@
-﻿<%@ Page Title="Vikings - About" Language="C#" MasterPageFile="~/masters/chrome.master" AutoEventWireup="true" CodeFile="About.aspx.cs" Inherits="Vikings_About" %>
+﻿<%@ Page Title="Vikings - About" Language="C#" MasterPageFile="~/masters/chrome.master" AutoEventWireup="true" CodeBehind="About.aspx.cs" Inherits="Vikings_About" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" Runat="Server">
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" Runat="Server">
     <nav class="game-nav">
-        <p><a href="Default.aspx"><%: GlobalConstants.VikingsName %></a></p>
+        <p><a href="Default.aspx"><%: shamepilesoftware_v2.Constants.GlobalConstants.VikingsName %></a></p>
         <p><a href="About.aspx">About</a></p>
         <p>Version: 5.3. <br />Published on December 8th, 2012.</p>
     </nav>
     <div class="content-root">
         <div class="spacer"></div>
-        <h2 class="title">About <i><%: GlobalConstants.VikingsName %></i></h2>
+        <h2 class="title">About <i><%: shamepilesoftware_v2.Constants.GlobalConstants.VikingsName %></i></h2>
 		<div>
 			<h3>Instructions</h3>
 			<p><i>Vikings!!!</i> is a simple platform jumping game. The goal is to get to the far right side of the level.</p>

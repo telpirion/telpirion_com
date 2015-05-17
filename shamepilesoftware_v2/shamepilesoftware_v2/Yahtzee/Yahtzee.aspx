@@ -1,4 +1,4 @@
-﻿<%@ Page Title="Yahtzee" Language="C#" MasterPageFile="~/masters/chrome.master" AutoEventWireup="true" CodeFile="Yahtzee.aspx.cs" Inherits="Yahtzee_Yahtzee" %>
+﻿<%@ Page Title="Yahtzee" Language="C#" MasterPageFile="~/masters/chrome.master" AutoEventWireup="true" CodeBehind="Yahtzee.aspx.cs" Inherits="Yahtzee_Yahtzee" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" Runat="Server">
     <link href="Styles/game.css" rel="stylesheet" />
@@ -11,7 +11,7 @@
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" Runat="Server">
     <nav class="game-nav">
-        <p><a href="Yahtzee.aspx"><%: GlobalConstants.YahtzeeName %></a></p>
+        <p><a href="Yahtzee.aspx">Yahtzee</a></p>
         <p><a href="About.aspx">About</a></p>
         <p>Version: 1.1. <br />Published on August 27th, 2014.</p>
     </nav>

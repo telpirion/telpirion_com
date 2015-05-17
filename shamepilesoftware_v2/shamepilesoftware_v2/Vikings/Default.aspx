@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/masters/chrome.master" AutoEventWireup="true" CodeFile="Default.aspx.cs" Inherits="Vikings_Default" %>
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/masters/chrome.master" AutoEventWireup="true" CodeBehind="Default.aspx.cs" Inherits="Vikings_Default" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" Runat="Server">
     	<title>Vikings!!</title>
@@ -19,7 +19,7 @@
     Published 2012-12-08
 -->
     <nav class="game-nav">
-        <p><a href="Default.aspx"><%: GlobalConstants.VikingsName %></a></p>
+        <p><a href="Default.aspx"><%: shamepilesoftware_v2.Constants.GlobalConstants.VikingsName %></a></p>
         <p><a href="About.aspx">About</a></p>
         <p>Version: 5.3. <br />Published on December 8th, 2012.</p>
     </nav>

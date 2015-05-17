@@ -21,6 +21,7 @@
     <IISExpressWindowsAuthentication />
     <IISExpressUseClassicPipelineMode />
     <TypeScriptToolsVersion>1.4</TypeScriptToolsVersion>
+    <IsCompassProject>True</IsCompassProject>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <DebugSymbols>true</DebugSymbols>
@@ -32,7 +33,7 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
-    <DebugType>pdbonly</DebugType>
+    <DebugType>full</DebugType>
     <Optimize>true</Optimize>
     <OutputPath>bin\</OutputPath>
     <DefineConstants>TRACE</DefineConstants>
@@ -61,8 +62,18 @@
   <ItemGroup>
     <Content Include="masters\chrome.master" />
     <Content Include="masters\frontpages.master" />
+    <Content Include="Modulus\scripts\Templates\CharacterSelect\characterSelect.html" />
+    <Content Include="Modulus\scripts\Templates\Character\character.html" />
+    <Content Include="Modulus\scripts\Templates\Game\game.html" />
+    <Content Include="Modulus\scripts\Templates\Menu\menu.html" />
+    <Content Include="Modulus\styles\Modulus.css" />
+    <Content Include="Scratch\scratch.aspx" />
+    <Content Include="Scratch\scripts\protocol handler.js" />
     <Content Include="Vikings\Web.config" />
     <Content Include="packages.config" />
+    <None Include="Properties\PublishProfiles\shamepilesoftware - FTP.pubxml" />
+    <None Include="Properties\PublishProfiles\shamepilesoftware - Web Deploy.pubxml" />
+    <None Include="Properties\PublishProfiles\shamepilesoftware.pubxml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
@@ -75,7 +86,7 @@
     <Content Include="Default.aspx" />
     <Content Include="Modulus\About.aspx" />
     <Content Include="Modulus\Modulus.aspx" />
-    <Content Include="Modulus\scripts\jQueryBrowser code.js" />
+    <Content Include="Scratch\scripts\jQueryBrowser code.js" />
     <Content Include="shamepile\Scripts\crafty.js" />
     <Content Include="shamepile\Scripts\debug.js" />
     <Content Include="shamepile\Scripts\dom.js" />
@@ -115,7 +126,6 @@
     <Content Include="Yahtzee\Assets\Die_6.png" />
     <Content Include="Yahtzee\Scripts\game.js" />
     <Content Include="Yahtzee\Scripts\main.js" />
-    <Content Include="Yahtzee\Scripts\robot.js" />
     <Content Include="Yahtzee\Scripts\ui-controllers.js" />
     <Content Include="Yahtzee\Scripts\utilities.js" />
     <Content Include="Yahtzee\Styles\game.css" />
@@ -124,23 +134,35 @@
   <ItemGroup>
     <Compile Include="About.aspx.cs">
       <DependentUpon>About.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
+    <Compile Include="Constants\GlobalConstants.cs" />
     <Compile Include="Modulus\About.aspx.cs">
       <DependentUpon>About.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="Modulus\Modulus.aspx.cs">
       <DependentUpon>Modulus.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
+    <Compile Include="Scratch\scratch.aspx.cs">
+      <DependentUpon>scratch.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Scratch\scratch.aspx.designer.cs">
+      <DependentUpon>scratch.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Yahtzee\About.aspx.cs">
       <DependentUpon>About.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="Yahtzee\Yahtzee.aspx.cs">
       <DependentUpon>Yahtzee.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Content Include="App_Code\GlobalConstants.cs" />
     <Compile Include="Default.aspx.cs">
       <DependentUpon>Default.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="masters\chrome.master.cs">
       <DependentUpon>chrome.master</DependentUpon>
@@ -148,17 +170,26 @@
     </Compile>
     <Compile Include="masters\frontpages.master.cs">
       <DependentUpon>frontpages.master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Vikings\About.aspx.cs">
       <DependentUpon>About.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="Vikings\Default.aspx.cs">
       <DependentUpon>Default.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
   </ItemGroup>
   <ItemGroup>
     <TypeScriptCompile Include="Modulus\scripts\Modulus.ts" />
+    <TypeScriptCompile Include="Modulus\scripts\ModulusResources.ts" />
+    <TypeScriptCompile Include="Modulus\scripts\ModulusTypes.ts" />
+    <TypeScriptCompile Include="Modulus\scripts\ModulusServices.ts" />
+    <TypeScriptCompile Include="Scratch\scripts\AppDetectionService.ts" />
+    <TypeScriptCompile Include="Scratch\scripts\Scratch.ts" />
+    <TypeScriptCompile Include="Scratch\scripts\ScratchScope.ts" />
     <TypeScriptCompile Include="Scripts\typings\angularjs\angular-animate.d.ts" />
     <TypeScriptCompile Include="Scripts\typings\angularjs\angular-cookies.d.ts" />
     <TypeScriptCompile Include="Scripts\typings\angularjs\angular-mocks.d.ts" />
@@ -167,6 +198,10 @@
     <TypeScriptCompile Include="Scripts\typings\angularjs\angular-sanitize.d.ts" />
     <TypeScriptCompile Include="Scripts\typings\angularjs\angular.d.ts" />
     <TypeScriptCompile Include="Scripts\typings\jquery\jquery.d.ts" />
+    <TypeScriptCompile Include="Yahtzee\Scripts\robot.ts" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Modulus\scripts\Templates\CharacterEdit\" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
@@ -175,6 +210,7 @@
   <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
   <PropertyGroup Condition="'$(Configuration)' == 'Debug'">
     <TypeScriptModuleKind>amd</TypeScriptModuleKind>
+    <TypeScriptRemoveComments>True</TypeScriptRemoveComments>
   </PropertyGroup>
   <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\TypeScript\Microsoft.TypeScript.targets" Condition="Exists('$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\TypeScript\Microsoft.TypeScript.targets')" />
   <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />

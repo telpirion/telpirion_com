@@ -42,3 +42,8 @@ h1 {
 	color: white;
 	padding: 10px;
 }
+
+.content {
+    margin-left: 50px;
+    margin-top: 50px;
+}

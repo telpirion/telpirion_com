@@ -1,16 +1,16 @@
-﻿<%@ Page Title="Yahtzee - About" Language="C#" MasterPageFile="~/masters/chrome.master" AutoEventWireup="true" CodeFile="About.aspx.cs" Inherits="Yahtzee_About" %>
+﻿<%@ Page Title="Yahtzee - About" Language="C#" MasterPageFile="~/masters/chrome.master" AutoEventWireup="true" CodeBehind="About.aspx.cs" Inherits="Yahtzee_About" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" Runat="Server">
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" Runat="Server">
     <nav class="game-nav">
-        <p><a href="Yahtzee.aspx"><%: GlobalConstants.YahtzeeName %></a></p>
+        <p><a href="Yahtzee.aspx"><%: shamepilesoftware_v2.Constants.GlobalConstants.YahtzeeName %></a></p>
         <p><a href="About.aspx">About</a></p>
         <p>Version: 1.1. <br />Published on August 27th, 2014.</p>
     </nav>
     <div class="content-root">
         <div class="spacer"></div><z
-        <h2>About <i><%: GlobalConstants.YahtzeeName %></i></h2>
+        <h2>About <i><%: shamepilesoftware_v2.Constants.GlobalConstants.YahtzeeName %></i></h2>
 	    <div>
 		    <h3>Instructions</h3>
 		    <p><i>Yahtzee</i> is a registered trademark of Hasbro, Inc.</p>

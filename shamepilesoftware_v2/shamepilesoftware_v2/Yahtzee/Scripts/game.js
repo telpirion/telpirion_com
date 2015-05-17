@@ -37,7 +37,11 @@
             _catSelected[catName] = utilities.categoryState.open;
         }
 
-        // TODO: initialize opponents.
+        _opponents = [];
+        _opponents.push(new AI.Robot());
+        _opponents.push(new AI.Robot());
+        _opponents.push(new AI.Robot());
+        _opponents.push(new AI.Robot());
     }
 
     // Hold the specified die.
