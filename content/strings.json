@@ -124,12 +124,17 @@
     },
     "contact": {
       "title": "Get in touch",
-      "description": "The best way to get a hold of me is by messaging me on LinkedIn.",
+      "description": "The best way to get a hold of me is by messaging me on LinkedIn, or you can connect with me on Instagram.",
       "items": [
         {
           "title": "LinkedIn",
           "link": "https://www.linkedin.com/in/eric-schmidt-692640/",
-          "icon": "fa-envelope"
+          "icon": "brands fa-linkedin"
+        },
+        {
+          "title": "Instagram (@telpirion)",
+          "link": "https://www.instagram.com/telpirion/",
+          "icon": "brands fa-instagram"
         }
       ]
     },
