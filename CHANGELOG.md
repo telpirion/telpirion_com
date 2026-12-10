@@ -1,0 +1,135 @@
+# Changelog
+
+All notable versions of **telpirion.com** (and its predecessor, **Shamepile Software**) are documented in this file.
+
+### Versioning Policy
+
+- **Major versions (`v1.0.0`–`v6.0.0`)** mark fundamental changes to the hosting platform (Static Hosting, Firebase Hosting, Google App Engine, Google Cloud Run) and/or core technology stack (AngularJS, Angular + Python, Go & Gin, Go `html/template`).
+- **Pre-`telpirion.com` versions (`v0.1.0`–`v0.4.0`)** document the four *Shamepile Software* architectures (2014–2016) recovered from [Software Heritage](https://archive.softwareheritage.org/browse/snapshot/9652fed711313123377d0a63e6b264f7d94515e5/log/?origin_url=https://github.com/telpirion/shamepilesoftware) and archived on `archive/shamepilesoftware-*` branches.
+- **Minor versions (`v6.1.0`–`v6.5.0`)** mark feature, content, design, and maintenance releases within the current Go + Cloud Run stack.
+
+---
+
+## `v6.5.0` — 2026-12-10 *(Current)*
+**Platform:** Google Cloud Run (Docker `golang:1.24-alpine`, Cloud Build) | **Stack:** Go 1.24, Gin, Go `html/template`, HTML5 UP Editorial
+
+- **Card Grid CSS Fix:** Fixed `.posts` divider rules in `static/css/main.css` and `static/sass/components/_posts.scss` so horizontal and vertical card outlines span the full width and height on incomplete final rows across 2-column and 3-column layouts.
+- **Blog Updates:** Added 5 work-related 2026 LinkedIn blog posts with custom editorial cover illustrations (Android XR CUJs with Gemini, Statistics Practice Exam with Gemini, Joining Android XR DevRel, Android Bench, and Google I/O 2026 Adaptive Apps).
+- **Projects Catalog:** Expanded `/projects` to 30 external-safe public projects in deterministic reverse-chronological order, added `.item-tags` pill badges, updated search to match tags, and removed 404 and self-referential "View" links.
+- **Resume & Apps:** Updated `content/resume.md` with current Android DevRel / Android XR, Cloud DevRel, and CSSI/mentorship history; fixed `app-latin-reader-android` code link to `ClassicsReaderAndroid`.
+- **Contact & Analytics:** Added Instagram (`@telpirion`) to sidebar contact info and header icons; added Google Analytics 4 (`G-0G6WPFPZNM`) via shared `templates/head-matter.html` across all pages.
+- **Maintenance:** Added this normalized `CHANGELOG.md` and bumped `golang.org/x/crypto` to `v0.45.0` (#43, #41).
+
+---
+
+## `v6.4.0` — 2025-12-02 *(formerly `v6.2.7`)*
+**Platform:** Google Cloud Run | **Stack:** Go 1.24, Gin, Go `html/template`
+
+- Added server-side `/search` handler and results page across blogs, apps, games, projects, and publications (#42).
+- Published *Migrating my Android app to Jetpack Compose* blog post with updated screenshots (#42).
+
+---
+
+## `v6.3.0` — 2025-08-25 *(formerly `v6.2.6`)*
+**Platform:** Google Cloud Run | **Stack:** Go 1.24, Gin, Go `html/template`
+
+- Added `robots.txt` and `sitemap.txt` and fixed site typos (#39).
+- Fixed broken Markdown links on the Latin Reader for Android page (#40).
+
+---
+
+## `v6.2.0` — 2025-07-04 *(formerly `v6.2.5`)*
+**Platform:** Google Cloud Run | **Stack:** Go 1.24, Gin, Go `html/template`
+
+- Added GitHub Actions CI workflows (`go.yml`, `docker.yml`), repo `LICENSE`, and `.gitattributes` linguist rules (#27–#33).
+- Fixed broken app navigation links (#26) and added start screens to P5.js games (#37).
+- Condensed projects list (#36), updated `golang.org/x/net` and `golang.org/x/crypto` (#34, #35), and pointed hostname back to `telpirion.com` (#38).
+
+---
+
+## `v6.1.0` — 2025-06-09 *(formerly `v6.2.4`)*
+**Platform:** Google Cloud Run | **Stack:** Go 1.24, Gin, Go `html/template`
+
+- Finalized the Markdown blog MVP, including the two-part Agent Development Kit (ADK) series (`adk.md`, `code-generation-adk.md`).
+- Refactored sidebar navigation, feed, and contact sections to hydrate dynamically from `content/strings.json`.
+- Improved JavaScript games, added game directions and app/game About pages, and unified site versioning.
+
+---
+
+## `v6.0.0` — 2025-05-26 — Pure Go Server-Side Templates & HTML5 UP Editorial
+**Platform:** Google Cloud Run (Docker `golang:1.24-alpine`, Cloud Build) | **Stack:** Go 1.24, Gin, Go `html/template`, HTML5 UP Editorial CSS, `gomarkdown`, `tdewolff/minify`
+
+- **Major Stack Overhaul:** Removed Angular, Node.js, and Gulp entirely (`24f7a51`) in favor of a single-toolchain Go build (`go build .`).
+- Rebuilt the frontend using Go `html/template` and the HTML5 UP "Editorial" HTML/CSS theme (`origin/html5-up`).
+- Built a custom Markdown + YAML frontmatter blog engine (`gomarkdown`) and in-server JS/CSS game minification (`tdewolff/minify`).
+- Added Cloud Build deployment config (`cloudbuild.yaml`) and migrated P5.js games (*Space Marauders*, *Snake*) alongside *Vikings!!!*, *Conway's Game of Life*, and *Yahtzy*.
+
+---
+
+## `v5.0.0` — 2024-03-07 — Containerized Google Cloud Run + Angular 17
+**Platform:** Google Cloud Run (Docker `golang:1.22`, Artifact Registry) | **Stack:** Go 1.22, Gin, Angular 17, Angular Material 17, Gulp 4
+
+- **Major Hosting Migration:** Removed `app.yaml`, added `Dockerfile` (`a1ace5e`), and deployed the Go + Angular site as a container on **Google Cloud Run** (`origin/go`, `origin/play-page`).
+- Upgraded the Angular & Angular Material frontend from Angular 7 to **Angular 17.2** (`2b5dd7d`) and added a custom 404 page (`01f7e32`).
+
+---
+
+## `v4.0.0` — 2024-03-07 — Go & Gin Backend Port
+**Platform:** Transitional (`app.yaml` retained briefly) | **Stack:** Go 1.20, Gin (`gin-contrib/static`), Angular SPA, Gulp 4
+
+- **Major Backend Rewrite:** Replaced the Python App Engine backend (`main.py`) with a **Go & Gin** web server (`telpirion.go`, `7da23b0`) serving the compiled Angular frontend, static assets, and game routes.
+- Migrated Publications and Code Samples pages to card layouts.
+
+---
+
+## `v3.0.0` — 2018-12-22 — Google App Engine (Python) + Angular 7 & Material
+**Platform:** Google App Engine Standard (`telpirion-com.appspot.com`) | **Stack:** Python 2.7 (`webapp2`, `Jinja2`), Angular 7, Angular Material 7, TypeScript, Gulp 4
+
+- **Major Hosting & Stack Migration:** Moved from Firebase Hosting to **Google App Engine Standard** (`app.yaml`, `main.py`, `origin/appengine`, `91c23e2`).
+- Rewrote the frontend from AngularJS 1.x to **Angular 7** with **Angular Material 7** components and a **Gulp 4** build pipeline; migrated *Yahtzy*, *Vikings*, and *Conway's Game of Life* onto the new site.
+
+---
+
+## `v2.0.0` — 2017-03-09 — Firebase Hosting Migration
+**Platform:** Firebase Hosting (`telpirion-com`) | **Stack:** AngularJS 1.4.5, jQuery 2.1.3, HTML/CSS/JS
+
+- **Major Hosting Migration:** Deployed the AngularJS SPA to **Firebase Hosting** (`firebase.json` SPA rewrites and `.firebaserc`, `edaa2df`, `origin/v3_angularJS`).
+- Added custom AngularJS `list-view` and `expando` directives, home page carousel with position indicators, and flexbox layouts.
+
+---
+
+## `v1.0.0` — 2016-06-28 — `telpirion.com` Launch (AngularJS 1.4 SPA)
+**Platform:** Static web hosting (`telpirion.com`) | **Stack:** AngularJS 1.4.5 (`angular-route`), jQuery 2.1.3, HTML/CSS/JS
+
+- **Major Rebrand & Stack Overhaul:** Split `shamepilesoftware_v4/` out of the *Shamepile Software* repository on `2016-06-28` into the new `telpirion_com` repository (`d73da20`), replacing ASP.NET MVC with a client-side **AngularJS 1.4.5** SPA and redirecting `shamepilesoftware/index.html` to `telpirion.com`.
+- Included Resume, Apps, *Vikings*, *Yahtzy*, and *Conway's Game of Life*.
+
+---
+
+## `v0.4.0` — 2015-05-17 — Shamepile Software v3 (ASP.NET MVC 5 on Azure)
+**Platform:** Microsoft Azure App Service (`shamepilesoftware.azurewebsites.net`) | **Stack:** ASP.NET MVC 5.2.2 (.NET 4.5, C#, Razor), Web API 2, Entity Framework 6 / SQL, AngularJS, TypeScript, WinJS-Angular shim, Bootstrap 3, Application Insights, Selenium
+
+- **Major Backend Architecture Shift:** Converted *Shamepile Software* to **ASP.NET MVC** (`shamepilesoftware_v3.sln`, `866a26f` → `334c0fc`), adding Razor views, SQL monster database & Web API (`11bec40`), unit/Selenium tests, and experimental `Phaser` / `TwoCharacter` game branches.
+- Preserved in `telpirion_com` as `origin/v2_MVC4` (and recovered with full commit history from Software Heritage).
+
+---
+
+## `v0.3.0` — 2015-03-28 — Shamepile Software v2 (ASP.NET Web Forms + AngularJS & TypeScript)
+**Platform:** Microsoft Azure Web Sites (`shamepilesoftware.azurewebsites.net`) | **Stack:** ASP.NET Web Forms (.NET 4.5), AngularJS 1.x, TypeScript, jQuery, LESS
+
+- **Major Frontend Shift:** Introduced **AngularJS** (`5131f92`) and **TypeScript** (`f7d30d7`, `744a61f`, `shamepilesoftware_v2.sln`), archiving the earlier site to `z_site_old/` and building the *Modulus* RPG game (`d20Service`, character generator, controllers/views).
+
+---
+
+## `v0.2.0` — 2014-05-13 — Shamepile Software v1b (ASP.NET Web Forms + WinJS)
+**Platform:** Microsoft Azure Web Sites (`shamepilesoftware.azurewebsites.net`) | **Stack:** ASP.NET Web Forms (`Default.aspx`, C#, Master Pages), WinJS, HTML/CSS/JS
+
+- **Major Backend Shift:** Converted the static HTML5 site to **ASP.NET Web Forms** (`3d19592`) with C# code-behind and master pages; built *Yahtzee* (Aug 2014), ported *Vikings!!* to ASP.NET (Oct 2014), and added **WinJS** navigation styles and controls (`4ab9d60`, Mar 2015).
+
+---
+
+## `v0.1.0` — 2014-05-02 — Shamepile Software v1a (Static HTML5 on Azure)
+**Platform:** Microsoft Azure Web Sites (`shamepilesoftware.azurewebsites.net`) | **Stack:** Static HTML5, CSS, JavaScript (`index.html`, `hostingstart.html`, `Shame Pile.sln`)
+
+- First committed version of *Shame Pile Software* (`5010cc9`), showcasing home-grown HTML5/JavaScript games including *Vikings!!* (originally published Dec 8, 2012), *Crafty* (republished Jun 6, 2013), and *Malus*.
+- *(Preceded by an earlier pre-Git hand-coded HTML5 SPA built with Microsoft Expression Web, noted in `content/blog/migrating-a-site.md`.)*
