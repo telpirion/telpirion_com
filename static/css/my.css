@@ -6,3 +6,22 @@ figure {
 section.blog {
   max-width: 60vw;
 }
+
+ul.item-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em;
+  list-style: none;
+  margin: 0 0 1.25em 0;
+  padding: 0;
+}
+
+ul.item-tags li {
+  background: rgba(230, 235, 237, 0.45);
+  border: solid 1px rgba(210, 215, 217, 0.75);
+  border-radius: 0.375em;
+  color: #555e65;
+  font-size: 0.75em;
+  line-height: 1.4;
+  padding: 0.15em 0.6em;
+}

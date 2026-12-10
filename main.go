@@ -43,11 +43,14 @@ import (
 var (
 	uiStrings     internal.UIStrings
 	appsDict      = map[string]internal.ListItemMetadata{}
+	appsList      = []internal.ListItemMetadata{}
 	blogsMetadata = []internal.BlogMetadata{}
 	blogsDict     = map[string]internal.BlogMetadata{}
 	gamesDict     = map[string]internal.GameMetadata{}
 	projectsDict  = map[string]internal.ListItemMetadata{}
+	projectsList  = []internal.ListItemMetadata{}
 	pubsDict      = map[string]internal.ListItemMetadata{}
+	pubsList      = []internal.ListItemMetadata{}
 	logger        = log.Default()
 )
 
@@ -82,7 +85,11 @@ func main() {
 	r.NoRoute(func(c *gin.Context) {
 		c.File("./src/index.html")
 	})
-	log.Fatal(r.Run(":8080"))
+	addr := os.Getenv("ADDR")
+	if addr == "" {
+		addr = ":8080"
+	}
+	log.Fatal(r.Run(addr))
 }
 
 func setup() {
@@ -111,19 +118,19 @@ func setup() {
 	blogsMetadata = tmpBlogs
 
 	logger.Println("Reading publications...")
-	pubsDict, err = getJSONLItems("./content/publications/old.jsonl")
+	pubsDict, pubsList, err = getJSONLItems("./content/publications/old.jsonl")
 	if err != nil {
 		log.Fatal(err)
 	}
 
 	logger.Println("Reading apps...")
-	appsDict, err = getJSONLItems("./content/apps/old.jsonl")
+	appsDict, appsList, err = getJSONLItems("./content/apps/old.jsonl")
 	if err != nil {
 		log.Fatal(err)
 	}
 
 	logger.Println("Reading projects...")
-	projectsDict, err = getJSONLItems("./content/projects/old.jsonl")
+	projectsDict, projectsList, err = getJSONLItems("./content/projects/old.jsonl")
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -164,14 +171,10 @@ func aboutHandler(c *gin.Context) {
 }
 
 func appsHandler(c *gin.Context) {
-	var appsSlice []internal.ListItemMetadata
-	for _, item := range appsDict {
-		appsSlice = append(appsSlice, item)
-	}
 	c.HTML(200, "list.html",
 		gin.H{
 			"Title":    "Apps",
-			"Items":    appsSlice,
+			"Items":    appsList,
 			"Position": "right",
 			"View":     "View",
 			"Code":     "Code",
@@ -298,7 +301,7 @@ func gameAboutHandler(c *gin.Context) {
 
 func projectsHandler(c *gin.Context) {
 	var projectsSlice []internal.ProjectMetadata
-	for _, item := range projectsDict {
+	for _, item := range projectsList {
 		proj := internal.ProjectMetadata{ListItemMetadata: item}
 		projectsSlice = append(projectsSlice, proj)
 	}
@@ -306,14 +309,14 @@ func projectsHandler(c *gin.Context) {
 	c.HTML(200, "list.html", gin.H{
 		"Title":   "Projects",
 		"Items":   projectsSlice,
-		"View":    "Code",
+		"View":    "View",
 		"Sidebar": uiStrings.Sidebar,
 	})
 }
 
 func publicationsHandler(c *gin.Context) {
 	var pubsSlice []internal.PublicationMetadata
-	for _, item := range pubsDict {
+	for _, item := range pubsList {
 		pub := internal.PublicationMetadata{ListItemMetadata: item}
 		pubsSlice = append(pubsSlice, pub)
 	}
@@ -352,40 +355,41 @@ func searchHandler(c *gin.Context) {
 
 	// Search blogs
 	for _, blog := range blogsMetadata {
-		if strings.Contains(strings.ToLower(blog.Title), lowerQuery) || strings.Contains(strings.ToLower(blog.Description), lowerQuery) {
+		if matchesQuery(blog.Title, blog.Description, blog.Tags, lowerQuery) {
 			results = append(results, internal.ListItemMetadata{
 				Title:       blog.Title,
 				Description: blog.Description,
 				Image:       blog.Image,
 				Url:         "/blog/" + blog.Slug,
+				Tags:        blog.Tags,
 			})
 		}
 	}
 
 	// Search apps
-	for _, app := range appsDict {
-		if strings.Contains(strings.ToLower(app.Title), lowerQuery) || strings.Contains(strings.ToLower(app.Description), lowerQuery) {
+	for _, app := range appsList {
+		if matchesQuery(app.Title, app.Description, app.Tags, lowerQuery) {
 			results = append(results, app)
 		}
 	}
 
 	// Search games
 	for _, game := range gamesDict {
-		if strings.Contains(strings.ToLower(game.Title), lowerQuery) || strings.Contains(strings.ToLower(game.Description), lowerQuery) {
+		if matchesQuery(game.Title, game.Description, game.Tags, lowerQuery) {
 			results = append(results, game.ListItemMetadata)
 		}
 	}
 
 	// Search projects
-	for _, proj := range projectsDict {
-		if strings.Contains(strings.ToLower(proj.Title), lowerQuery) || strings.Contains(strings.ToLower(proj.Description), lowerQuery) {
+	for _, proj := range projectsList {
+		if matchesQuery(proj.Title, proj.Description, proj.Tags, lowerQuery) {
 			results = append(results, proj)
 		}
 	}
 
 	// Search publications
-	for _, pub := range pubsDict {
-		if strings.Contains(strings.ToLower(pub.Title), lowerQuery) || strings.Contains(strings.ToLower(pub.Description), lowerQuery) {
+	for _, pub := range pubsList {
+		if matchesQuery(pub.Title, pub.Description, pub.Tags, lowerQuery) {
 			results = append(results, pub)
 		}
 	}
@@ -433,30 +437,44 @@ func getBlogs(path string) ([]internal.BlogMetadata, error) {
 	return blogs, err
 }
 
-func getJSONLItems(path string) (map[string]internal.ListItemMetadata, error) {
+func matchesQuery(title, description string, tags []string, lowerQuery string) bool {
+	if strings.Contains(strings.ToLower(title), lowerQuery) || strings.Contains(strings.ToLower(description), lowerQuery) {
+		return true
+	}
+	for _, tag := range tags {
+		if strings.Contains(strings.ToLower(tag), lowerQuery) {
+			return true
+		}
+	}
+	return false
+}
+
+func getJSONLItems(path string) (map[string]internal.ListItemMetadata, []internal.ListItemMetadata, error) {
 
 	var itemsDict = map[string]internal.ListItemMetadata{}
+	var itemsList []internal.ListItemMetadata
 	fs, err := os.ReadFile(path)
 	if err != nil {
-		return itemsDict, err
+		return itemsDict, itemsList, err
 	}
 
 	itemStrs := strings.Split(string(fs), "\n")
 	for _, pubStr := range itemStrs {
-		if pubStr == "" {
+		if strings.TrimSpace(pubStr) == "" {
 			continue
 		}
 
 		item := internal.ListItemMetadata{}
 		err = json.Unmarshal([]byte(pubStr), &item)
 		if err != nil {
-			return itemsDict, err
+			return itemsDict, itemsList, err
 		}
 
 		itemsDict[item.ID] = item
+		itemsList = append(itemsList, item)
 	}
 
-	return itemsDict, nil
+	return itemsDict, itemsList, nil
 }
 
 func getGamesData(path string) (map[string]internal.GameMetadata, error) {

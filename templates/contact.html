@@ -6,7 +6,7 @@
   <p>{{ .Description }}</p>
   <ul class="contact">
     {{ range .Items }}
-    <li class="icon solid {{ .Icon }}"><a href="{{ .Link }}" target="_blank">{{ .Title }}</a></li>
+    <li class="icon {{ .Icon }}"><a href="{{ .Link }}" target="_blank" rel="noopener noreferrer">{{ .Title }}</a></li>
     {{ end }}
   </ul>
 </section>
