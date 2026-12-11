@@ -15,8 +15,8 @@ inspired by the book,
 [HTML5 Games: Creating Games with HTML5, CSS3, and WebGL][html5games]. This
 game represents my first attempt at creating my own video game using JavaScript.
 I wanted to learn how to build a physics and animation engine ... so I did!
-The current artwork was donated by various artists of my acquaintance. The game
-features simple controls and challenging levels.
+The game features simple controls, custom 16-bit pixel art, and challenging
+levels.
 
 ## How to Play
 

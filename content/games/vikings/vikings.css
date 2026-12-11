@@ -53,14 +53,16 @@ body, html {
 }
 
 #game-display {
-    background-color: gray;
+    background-color: #202833;
     background-repeat: no-repeat;
-    background-size: auto 100%;
+    background-size: cover;
+    background-position: center bottom;
     width : 610px;
     text-align: center;
     font-size: 1em;
     font-family : 'Segoe UI';
     color : #FFF;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
 }
 
 #coords {

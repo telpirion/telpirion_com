@@ -136,17 +136,20 @@ var physics = {
 
     // Determine whether the sprite can
     // fall further to the ground.
-    testFall: function (x, y) {
+    testFall: function (x, y, width, height) {
+        var groundY = animation.ground().y;
 
-        var isFalling = false;
-
-        // Test for collision 1 pixel below
-        // passed in coordinates.
-        if (!this.testHit(x, y + 1)) {
-            isFalling = true;
+        // Standing solidly on the ground.
+        if ((y + height) >= groundY) {
+            return false;
         }
 
-        return isFalling;
+        // Standing solidly on top of a block/platform (1 pixel below feet).
+        if (this.testHit(x, y + 1, width, height)) {
+            return false;
+        }
+
+        return true;
     },
 
     // Determine sprite position during jump.
@@ -251,8 +254,11 @@ Sprite.prototype.update = function() {
             break;
 
         default:
-             var isFalling = physics.testFall(this.x, this.y);
-             if (isFalling) { this.moveYStatus = moveTypes.falling }
+             var isFalling = physics.testFall(this.x, this.y, this.width, this.height);
+             if (isFalling) {
+                 this.moveYStatus = moveTypes.falling;
+                 this.airTime = 0;
+             }
     }
 
     // If there has been any change due to gravity,

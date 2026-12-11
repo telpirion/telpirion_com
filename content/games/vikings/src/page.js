@@ -109,22 +109,37 @@ var page = (function () {
 
   // Wire up event listeners for a keyboard.
   function wireUpDesktop() {
+    var keysDown = { left: false, right: false };
+
+    function syncHorizontalInput() {
+      if (keysDown.left && !keysDown.right) {
+        moveLeft();
+      } else if (keysDown.right && !keysDown.left) {
+        moveRight();
+      } else {
+        stop();
+      }
+    }
+
     // Wire up key press listeners.
     // 37 : left arrow - move left.
     // 39 : right arrow - move right.
     // 32 : space bar - jumping
     // 38 : up arrow - jumping
-    // 40 : down arrow - FOR TESTING.
     addEventListener("keydown", function (e) {
-      e.preventDefault();
-
       var key = e.keyCode;
+      if (key === 32 || key === 37 || key === 38 || key === 39 || key === 40) {
+        e.preventDefault();
+      }
+
       switch (key) {
         case 37:
-          moveLeft();
+          keysDown.left = true;
+          syncHorizontalInput();
           break;
         case 39:
-          moveRight();
+          keysDown.right = true;
+          syncHorizontalInput();
           break;
         case 32:
         case 38:
@@ -133,15 +148,26 @@ var page = (function () {
       }
     });
     addEventListener("keyup", function (e) {
-      e.preventDefault();
-
       var key = e.keyCode;
+      if (key === 32 || key === 37 || key === 38 || key === 39 || key === 40) {
+        e.preventDefault();
+      }
+
       switch (key) {
         case 37:
+          keysDown.left = false;
+          syncHorizontalInput();
+          break;
         case 39:
-          stop();
+          keysDown.right = false;
+          syncHorizontalInput();
           break;
       }
+    });
+    addEventListener("blur", function () {
+      keysDown.left = false;
+      keysDown.right = false;
+      stop();
     });
 
     // Hide the instructions for iPad users.
@@ -161,7 +187,7 @@ var page = (function () {
       "Finish time: " + (gameTime / 1000).toFixed() + " seconds";
 
     // Disable the button if the player has reached the final level.
-    if (levelCount == 2) {
+    if (levelCount >= Object.keys(levels).length) {
       nextLevel.disabled = true;
       nextLevel.style.display = "none";
       timeCount.innerHTML += "<br/>Game over! You win!";

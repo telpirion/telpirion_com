@@ -104,7 +104,7 @@ const level2 = {
     "height": 20,
     "color": "rgba(100,100,100,1)"
   },
-  "background": "url(/images/bg_ruins_ship_2_3.jpg)"
+  "background": "url(/images/bg_ruins_ship_2_3.jpg?v=2)"
 };
 
 const level1 = {
@@ -178,10 +178,200 @@ const level1 = {
     "height": 20,
     "color": "rgba(100,100,100,1)"
   },
-  "background": "url(/images/bg_river_1_3.jpg)"
+  "background": "url(/images/bg_river_1_3.jpg?v=2)"
+};
+
+const level3 = {
+  "levelNum": 3,
+  "blocks": [
+    {
+        "__comment": "Warm-up barrel step",
+        "x": 230,
+        "y": 240,
+        "width": 36,
+        "height": 40,
+        "color": "rgba(120,70,30,1)",
+        "sprite": "barrel"
+    },
+    {
+        "__comment": "Stacked barrels (bottom)",
+        "x": 270,
+        "y": 240,
+        "width": 36,
+        "height": 40,
+        "color": "rgba(120,70,30,1)",
+        "sprite": "barrel"
+    },
+    {
+        "__comment": "Stacked barrels (top)",
+        "x": 270,
+        "y": 200,
+        "width": 36,
+        "height": 40,
+        "color": "rgba(120,70,30,1)",
+        "sprite": "barrel"
+    },
+    {
+        "__comment": "Single-log platform 1",
+        "x": 380,
+        "y": 160,
+        "width": 130,
+        "height": 26,
+        "color": "rgba(130,78,34,1)",
+        "sprite": "log"
+    },
+    {
+        "__comment": "Mead hall barrel pyramid (bottom row)",
+        "x": 590,
+        "y": 240,
+        "width": 36,
+        "height": 40,
+        "color": "rgba(120,70,30,1)",
+        "sprite": "barrel"
+    },
+    {
+        "x": 626,
+        "y": 240,
+        "width": 36,
+        "height": 40,
+        "color": "rgba(120,70,30,1)",
+        "sprite": "barrel"
+    },
+    {
+        "x": 662,
+        "y": 240,
+        "width": 36,
+        "height": 40,
+        "color": "rgba(120,70,30,1)",
+        "sprite": "barrel"
+    },
+    {
+        "__comment": "Mead hall barrel pyramid (middle row)",
+        "x": 608,
+        "y": 200,
+        "width": 36,
+        "height": 40,
+        "color": "rgba(120,70,30,1)",
+        "sprite": "barrel"
+    },
+    {
+        "x": 644,
+        "y": 200,
+        "width": 36,
+        "height": 40,
+        "color": "rgba(120,70,30,1)",
+        "sprite": "barrel"
+    },
+    {
+        "__comment": "Mead hall barrel pyramid (top)",
+        "x": 626,
+        "y": 160,
+        "width": 36,
+        "height": 40,
+        "color": "rgba(120,70,30,1)",
+        "sprite": "barrel"
+    },
+    {
+        "__comment": "High single-log rafter platform",
+        "x": 740,
+        "y": 100,
+        "width": 140,
+        "height": 28,
+        "color": "rgba(130,78,34,1)",
+        "sprite": "log"
+    },
+    {
+        "__comment": "Tall oak hall pillar",
+        "x": 930,
+        "y": 120,
+        "width": 30,
+        "height": 160,
+        "color": "rgba(92,52,22,1)",
+        "style": "wood"
+    },
+    {
+        "__comment": "Mid-hall single-log platform",
+        "x": 1010,
+        "y": 160,
+        "width": 130,
+        "height": 26,
+        "color": "rgba(130,78,34,1)",
+        "sprite": "log"
+    },
+    {
+        "__comment": "Finale stacked barrel staircase (1-high)",
+        "x": 1210,
+        "y": 240,
+        "width": 36,
+        "height": 40,
+        "color": "rgba(120,70,30,1)",
+        "sprite": "barrel"
+    },
+    {
+        "__comment": "Finale stacked barrel staircase (2-high)",
+        "x": 1250,
+        "y": 240,
+        "width": 36,
+        "height": 40,
+        "color": "rgba(120,70,30,1)",
+        "sprite": "barrel"
+    },
+    {
+        "x": 1250,
+        "y": 200,
+        "width": 36,
+        "height": 40,
+        "color": "rgba(120,70,30,1)",
+        "sprite": "barrel"
+    },
+    {
+        "__comment": "Finale stacked barrel staircase (3-high)",
+        "x": 1290,
+        "y": 240,
+        "width": 36,
+        "height": 40,
+        "color": "rgba(120,70,30,1)",
+        "sprite": "barrel"
+    },
+    {
+        "x": 1290,
+        "y": 200,
+        "width": 36,
+        "height": 40,
+        "color": "rgba(120,70,30,1)",
+        "sprite": "barrel"
+    },
+    {
+        "x": 1290,
+        "y": 160,
+        "width": 36,
+        "height": 40,
+        "color": "rgba(120,70,30,1)",
+        "sprite": "barrel"
+    },
+    {
+        "__comment": "Final single-log victory platform",
+        "x": 1390,
+        "y": 120,
+        "width": 130,
+        "height": 26,
+        "color": "rgba(130,78,34,1)",
+        "sprite": "log"
+    }
+  ],
+  "ground": {
+    "x": 0,
+    "y": 280,
+    "width": 1600,
+    "height": 20,
+    "color": "rgba(77,44,20,1)",
+    "style": "wood"
+  },
+  "background": "url(/images/bg_mead_hall_3.jpg?v=1)"
 };
 
 const levels = {
-    level1, 
+    level1,
     level2,
+    level3,
 };

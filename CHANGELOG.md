@@ -6,11 +6,21 @@ All notable versions of **telpirion.com** (and its predecessor, **Shamepile Soft
 
 - **Major versions (`v1.0.0`–`v6.0.0`)** mark fundamental changes to the hosting platform (Static Hosting, Firebase Hosting, Google App Engine, Google Cloud Run) and/or core technology stack (AngularJS, Angular + Python, Go & Gin, Go `html/template`).
 - **Pre-`telpirion.com` versions (`v0.1.0`–`v0.4.0`)** document the four *Shamepile Software* architectures (2014–2016) recovered from [Software Heritage](https://archive.softwareheritage.org/browse/snapshot/9652fed711313123377d0a63e6b264f7d94515e5/log/?origin_url=https://github.com/telpirion/shamepilesoftware) and archived on `archive/shamepilesoftware-*` branches.
-- **Minor versions (`v6.1.0`–`v6.6.0`)** mark feature, content, design, and maintenance releases within the current Go + Cloud Run stack.
+- **Minor versions (`v6.1.0`–`v6.7.0`)** mark feature, content, design, and maintenance releases within the current Go + Cloud Run stack.
 
 ---
 
-## `v6.6.2` — 2026-12-11 *(Current)*
+## `v6.7.0` — 2026-12-11 *(Current)*
+**Platform:** Google Cloud Run (Docker `golang:1.24-alpine`, Cloud Build) | **Stack:** Go 1.24, Gin, Go `html/template`, HTML5 UP Editorial
+
+- **Vikings!!! 16-Bit Art Overhaul:** Replaced all legacy artwork with cohesive 16-bit SNES pixel art — a 7-frame animated Viking sprite sheet (`images/viking-sprite-sheet.png` covering Idle, 4-frame Walk cycle, Jump Rising, and Jump Falling), Level 1 Nordic fjord valley background (`images/bg_river_1_3.jpg`), Level 2 coastal castle ruins & longship background (`images/bg_ruins_ship_2_3.jpg`), mossy granite cliff hand-hold block (`images/block.png`), and refreshed `/games` promo thumbnail (`images/vikings-promo.png`). Removed 7 obsolete legacy art files and updated `content/games/vikings/vikings.md`.
+- **Vikings!!! Level 3 (Mead Hall):** Added a third playable level (`content/games/vikings/src/levels.js`) set inside a Viking Mead Hall (`images/bg_mead_hall_3.jpg`) featuring stackable riveted oak mead barrels (`images/barrel.png`), horizontal single-log timber platforms (`images/log-platform.png`), warm oak floorboards, and dynamic final-level detection in `page.js`.
+- **Vikings!!! Physics & Animation Fixes:** Fixed `physics.testFall` ground/platform collision checks so the Viking stays motionless in Idle at rest and runs a smooth continuous walk cycle; improved multi-key left/right keyboard handling in `page.js` and added cache-busting query strings for updated game assets.
+- **Release & Build:** Updated `cloudbuild.yaml` to `_VERSION: v6.7.0`, built via Cloud Build, and redeployed to Cloud Run.
+
+---
+
+## `v6.6.2` — 2026-12-11
 **Platform:** Google Cloud Run (Docker `golang:1.24-alpine`, Cloud Build) | **Stack:** Go 1.24, Gin, Go `html/template`, HTML5 UP Editorial
 
 - **Open Graph & Social Previews:** Added `PageMeta` generation (`main.go`, `internal/ui_strings.go`) and Open Graph / Twitter Card / canonical meta tags in `templates/head-matter.html` across all pages so LinkedIn and social previews render each blog post's title, summary, publish date, and absolute cover image URL.

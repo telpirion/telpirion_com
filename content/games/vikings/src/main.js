@@ -10,31 +10,27 @@ let images = [];
 // Start the Vikings!!! game sequence.
 window.onload = function () {
   // Create a list of the images to load.
-  var imageNames = ["/images/block.png", "/images/vK_50x78.png"];
+  var imageNames = [
+    "/images/block.png?v=2",
+    "/images/viking-sprite-sheet.png?v=2",
+    "/images/barrel.png?v=1",
+    "/images/log-platform.png?v=1"
+  ];
 
   console.log("start game load");
 
-  $.when(
-    $.Deferred(function (deferred) {
-      var img1 = new Image();
-      img1.onload = function () {
-        images[0] = img1;
+  var loaders = imageNames.map(function (src, index) {
+    return $.Deferred(function (deferred) {
+      var img = new Image();
+      img.onload = function () {
+        images[index] = img;
         deferred.resolve();
       };
-      img1.src = imageNames[0];
-    }),
-    $.Deferred(function (deferred) {
-      var img2 = new Image();
-      img2.onload = function () {
-        images[1] = img2;
-        deferred.resolve();
-      };
-      img2.src = imageNames[1];
-    }),
-    $.Deferred(function (deferred) {
-      $(deferred.resolve);
-    })
-  ).done(function () {
+      img.src = src;
+    });
+  });
+
+  $.when.apply($, loaders).done(function () {
     // Tell the user that the game has loaded.
     // Create buttons for the user to select game experience.
     var message = $("#message")[0];
