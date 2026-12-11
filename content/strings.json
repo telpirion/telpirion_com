@@ -37,7 +37,7 @@
         {
           "title": "Building an Android XR surface scanner in Unity from first principles (Part 1)",
           "image": "/images/blog-android-xr-surface-scanner.jpg",
-          "description": "How I built a minimal Android XR surface scanner in Unity from an empty project on XREAL AURA -- covering OpenXR setup, hand and puck input, and five real-device debugging traps.",
+          "description": "Go from a blank Unity 6 Universal Render Pipeline (URP) project to live table and wall mesh overlays with hands-first interaction on XREAL AURA wired XR glasses, building each OpenXR layer from first principles.",
           "link": "/blog/android-xr-surface-scanner-unity-part-1",
           "date": "2026-12-11"
         },

@@ -10,6 +10,16 @@ type FeedItem struct {
 	Link        string `json:"link"`
 }
 
+type PageMeta struct {
+	Title         string
+	Description   string
+	Type          string
+	URL           string
+	Image         string
+	SiteName      string
+	PublishedTime string
+}
+
 type UIStrings struct {
 	Title string `json:"title"`
 	Home  struct {

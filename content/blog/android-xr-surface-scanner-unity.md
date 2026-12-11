@@ -2,7 +2,7 @@ title: "Building an Android XR surface scanner in Unity from first principles (P
 description:
     Go from a blank Unity 6 Universal Render Pipeline (URP) project to live table
     and wall mesh overlays with hands-first interaction on XREAL AURA wired XR
-    glasses, without turnkey templates or large interaction frameworks.
+    glasses, building each OpenXR layer from first principles.
 slug: android-xr-surface-scanner-unity-part-1
 image: /images/blog-android-xr-surface-scanner.jpg
 state: published
@@ -17,11 +17,11 @@ tags:
 
 --------------------------------------------------------------------------------
 
-*Go from a blank Unity 6 Universal Render Pipeline (URP) project to live table and wall mesh overlays with hands-first interaction on XREAL AURA wired XR glasses, without turnkey templates or large interaction frameworks.*
+*Go from a blank Unity 6 Universal Render Pipeline (URP) project to live table and wall mesh overlays with hands-first interaction on XREAL AURA wired XR glasses, building each OpenXR layer from first principles.*
 
----
+<span class="image main"><img src="/images/blog-android-xr-surface-scanner.jpg" alt="Isometric illustration of wired XR glasses projecting a laser ray onto color-coded table and wall surface meshes with a floating control panel" /></span>
 
-When you open Unity to build for Android XR, it's tempting to pick a turnkey Mixed Reality template, import several sample packs, and start tweaking prefabs. The catch is that templates hide *how* XR works behind pre-wired prefabs, vendor plug-ins, and sample scripts. When something misbehaves on real hardware, you end up debugging template scaffolding instead of your own app. Surface meshes can fail to appear, or a floating button might stop responding to hand input.
+Starter templates are a great way to get an XR scene running quickly when you want pre-wired prefabs and sample interactions out of the box. When I wanted to understand how every layer of the Android XR stack fits together on real hardware, though, I chose to start from a blank Unity project and add only the packages, OpenXR features, and scripts my app actually needed.
 
 In Part 1 of this series, I walk through building a minimal Android XR app from first principles on Unity 6 (`6000.6.3f1`). I deploy it to XREAL AURA wired XR glasses, powered by Android XR, running Android 14 (API level 34). Part 2 adds Spatial Anchors on top of this same project.
 
@@ -34,7 +34,7 @@ By the end of this walkthrough, you have:
 
 ## Start from a blank URP project
 
-Starting cleanly comes down to two deliberate choices: choosing URP as the render pipeline and starting from a blank template.
+Starting cleanly comes down to two deliberate choices: choosing URP as the render pipeline and starting from a blank project.
 
 ### Choose URP over other Unity render pipelines
 
@@ -44,12 +44,9 @@ Unity offers three render pipelines: the Built-in Render Pipeline, URP, and the 
 - **Mobile GPU targets**: The High Definition Render Pipeline targets desktop and console GPUs rather than mobile Android XR chipsets.
 - **Vulkan stereo features**: URP works well with tile-based mobile GPUs and supports key Android XR Vulkan features. Those include Single-Pass Instanced (multiview) stereo rendering, Foveated Rendering, and transparent alpha see-through and passthrough composition.
 
-### Start blank instead of using a Mixed Reality template
+### Create a minimal blank URP project
 
-Starting from a blank URP project maps every package, setting, and `GameObject` 1-to-1 to an actual Android XR requirement. When I audited Unity's Mixed Reality template (`com.unity.template.mixed-reality@3.0.0`), I ran into two specific issues that a blank project avoids:
-
-- **Extra vendor plug-ins**: The template enables Meta Quest OpenXR features by default on Android.
-- **Startup race conditions**: An early `Awake` method (execution order `-9999`) can permanently cache the wrong XR runtime before OpenXR finishes initializing. In addition, a hardcoded `WaitForSeconds(1f)` races the user's response to the `SCENE_UNDERSTANDING_COARSE` permission dialog.
+Starting from a blank URP project lets you map every package, setting, and `GameObject` 1-to-1 to an actual Android XR requirement, making it easy to follow how each piece works end to end.
 
 Create a blank project from the Unity CLI with the following command (or in Unity Hub by selecting **New project > Universal 3D** and clearing **Unity Cloud**):
 
@@ -62,7 +59,7 @@ unity projects create Android-Unity-Spatial-Anchors \
   --no-cloud
 ```
 
-Passing `--bare` prevents the CLI from adding extra scaffolding packages you didn't request.
+Passing `--bare` keeps the project minimal so you can add only the specific XR packages you plan to use.
 
 ## Add the three-layer Unity Android XR package stack
 
@@ -90,7 +87,7 @@ When Unity resolves `manifest.json`, Package Manager automatically pulls in the 
 - `com.unity.xr.core-utils` (`2.6.0`): `XROrigin` and the Project Validation framework.
 - `com.unity.inputsystem` (`1.20.0`): Already included in blank URP; provides `TrackedPoseDriver` and unified input devices.
 
-Notice what's absent from this dependency list: no XR Interaction Toolkit, no vendor-locked Meta SDKs, and no sample scenes.
+Keeping the dependency list focused on these core OpenXR packages makes it straightforward to see what each package contributes to the runtime.
 
 ## Configure the project for Android XR
 
@@ -295,12 +292,12 @@ These are the exact prompts I used across the build and debugging loop:
 
 Three habits made this prompting loop pay off:
 
-- **Scope one layer at a time**: Separating blank-project setup, OpenXR packages, and scene scripts kept the project focused on OpenXR rather than drifting toward legacy mobile ARCore packages or template scaffolding.
+- **Scope one layer at a time**: Separating blank-project setup, OpenXR packages, and scene scripts kept the project focused on the exact OpenXR layers needed for Android XR.
 - **Ask why before moving on**: Short follow-up questions turned the session into a repeatable reference instead of another black box.
 - **Feed real device symptoms back into the loop**: Reporting exact behavior from XREAL AURA alongside `adb logcat` output exposed the bugs I encountered better than guessing in the editor.
 
 ## Next in Part 2: Spatial Anchors
 
-Because I built this project from first principles -- four small scripts, a minimal OpenXR feature set, and zero template black boxes -- I can trace every frame. That visibility runs all the way from the OpenXR Vulkan swapchain through `ARPlaneManager` and hand pinch events.
+Because I built this project from first principles -- four small scripts and a minimal OpenXR feature set -- I can trace every frame. That visibility runs all the way from the OpenXR Vulkan swapchain through `ARPlaneManager` and hand pinch events.
 
 In Part 2, I'll enable **Android XR: AR Anchor** (`XR_ANDROID_trackables` and `ARAnchorManager`) on top of this same scene. That lets you place, inspect, and persist Spatial Anchors onto the tables, walls, and flat panels scanned here.

@@ -163,11 +163,64 @@ func setup() {
 	minifyGames()
 }
 
+func buildPageMeta(c *gin.Context, title, description, ogType, imagePath, publishedTime string) internal.PageMeta {
+	scheme := strings.ToLower(strings.TrimSpace(c.GetHeader("X-Forwarded-Proto")))
+	if scheme != "http" && scheme != "https" {
+		if c.Request.TLS != nil {
+			scheme = "https"
+		} else if strings.HasPrefix(c.Request.Host, "127.0.0.1") || strings.HasPrefix(c.Request.Host, "localhost") {
+			scheme = "http"
+		} else {
+			scheme = "https"
+		}
+	}
+
+	host := strings.TrimSpace(c.Request.Host)
+	if host == "" || strings.ContainsAny(host, " \t\r\n\"'<>\\") {
+		host = "base-image-jq6kqb2l4q-uw.a.run.app"
+	}
+
+	origin := scheme + "://" + host
+	pageURL := origin + c.Request.URL.Path
+
+	if imagePath == "" {
+		imagePath = uiStrings.Home.HeroImageSrc
+	}
+	imageURL := imagePath
+	if !strings.HasPrefix(imageURL, "http://") && !strings.HasPrefix(imageURL, "https://") {
+		if !strings.HasPrefix(imageURL, "/") {
+			imageURL = "/" + imageURL
+		}
+		imageURL = origin + imageURL
+	}
+
+	if description == "" {
+		description = uiStrings.Home.AboutMe
+	}
+	if ogType == "" {
+		ogType = "website"
+	}
+	if title == "" {
+		title = uiStrings.Title
+	}
+
+	return internal.PageMeta{
+		Title:         title,
+		Description:   description,
+		Type:          ogType,
+		URL:           pageURL,
+		Image:         imageURL,
+		SiteName:      uiStrings.Title,
+		PublishedTime: publishedTime,
+	}
+}
+
 func homeHandler(c *gin.Context) {
 	c.HTML(200, "index.html", gin.H{
 		"Home":    uiStrings.Home,
 		"Blogs":   blogsMetadata[0:2],
 		"Sidebar": uiStrings.Sidebar,
+		"Meta":    buildPageMeta(c, "telpirion.com | Eric Schmidt", uiStrings.Home.AboutMe, "website", uiStrings.Home.HeroImageSrc, ""),
 	})
 }
 
@@ -185,6 +238,7 @@ func aboutHandler(c *gin.Context) {
 		"ImageAlt": "AI-generated image of Telperion, tree from the Silmarillion.",
 		"Content":  template.HTML(string(html)),
 		"Sidebar":  uiStrings.Sidebar,
+		"Meta":     buildPageMeta(c, "About | telpirion.com", uiStrings.Home.AboutMe, "website", "/images/telpirion-tree.png", ""),
 	})
 }
 
@@ -198,6 +252,7 @@ func appsHandler(c *gin.Context) {
 			"Code":     "Code",
 			"Sidebar":  uiStrings.Sidebar,
 			"Subpath":  "apps",
+			"Meta":     buildPageMeta(c, "Apps | telpirion.com", "Apps built by Eric Schmidt.", "website", "", ""),
 		})
 }
 
@@ -208,7 +263,14 @@ func appHandler(c *gin.Context) {
 
 	log.Println(app)
 
-	c.HTML(200, "app.html", app)
+	c.HTML(200, "app.html", gin.H{
+		"Title":       app.Title,
+		"Description": app.Description,
+		"Url":         app.Url,
+		"Image":       app.Image,
+		"Sidebar":     uiStrings.Sidebar,
+		"Meta":        buildPageMeta(c, app.Title+" | telpirion.com", app.Description, "website", app.Image, ""),
+	})
 }
 
 func appAboutHandler(c *gin.Context) {
@@ -228,6 +290,7 @@ func appAboutHandler(c *gin.Context) {
 		"ImageAlt": "App thumbnail image",
 		"Content":  template.HTML(string(html)),
 		"Sidebar":  uiStrings.Sidebar,
+		"Meta":     buildPageMeta(c, fmt.Sprintf("About %s | telpirion.com", app.Title), app.Description, "website", app.Image, ""),
 	})
 
 }
@@ -238,6 +301,7 @@ func blogsHandler(c *gin.Context) {
 		"Items":   blogsMetadata,
 		"Subpath": "blog",
 		"Sidebar": uiStrings.Sidebar,
+		"Meta":    buildPageMeta(c, "Blog | telpirion.com", "Blog posts by Eric Schmidt on Android XR, AI/ML, Go, and software engineering.", "website", "", ""),
 	})
 }
 
@@ -264,6 +328,7 @@ func blogHandler(c *gin.Context) {
 		"Subpath": "blog",
 		"Content": template.HTML(string(html)),
 		"Sidebar": uiStrings.Sidebar,
+		"Meta":    buildPageMeta(c, metadata.Title, metadata.Description, "article", metadata.Image, metadata.Date),
 	})
 }
 
@@ -281,6 +346,7 @@ func gamesHandler(c *gin.Context) {
 		"Code":     "Code",
 		"Sidebar":  uiStrings.Sidebar,
 		"Subpath":  "games",
+		"Meta":     buildPageMeta(c, "Games | telpirion.com", "JavaScript and P5.js games by Eric Schmidt.", "website", "", ""),
 	})
 }
 
@@ -294,6 +360,7 @@ func gameHandler(c *gin.Context) {
 		"Subpath": "games",
 		"ID":      game.ID,
 		"Sidebar": uiStrings.Sidebar,
+		"Meta":    buildPageMeta(c, game.Title+" | telpirion.com", game.Description, "website", game.Image, ""),
 	})
 }
 
@@ -314,6 +381,7 @@ func gameAboutHandler(c *gin.Context) {
 		"ImageAlt": "Game thumbnail image",
 		"Content":  template.HTML(string(html)),
 		"Sidebar":  uiStrings.Sidebar,
+		"Meta":     buildPageMeta(c, fmt.Sprintf("About %s | telpirion.com", game.Title), game.Description, "website", game.Image, ""),
 	})
 }
 
@@ -329,6 +397,7 @@ func projectsHandler(c *gin.Context) {
 		"Items":   projectsSlice,
 		"View":    "View",
 		"Sidebar": uiStrings.Sidebar,
+		"Meta":    buildPageMeta(c, "Projects | telpirion.com", "Public software, Android XR, AI/ML, and developer relations projects by Eric Schmidt.", "website", "", ""),
 	})
 }
 
@@ -344,6 +413,7 @@ func publicationsHandler(c *gin.Context) {
 		"Items":   pubsSlice,
 		"View":    "Read",
 		"Sidebar": uiStrings.Sidebar,
+		"Meta":    buildPageMeta(c, "Patents & Publications | telpirion.com", "Patents, technical articles, and publications by Eric Schmidt.", "website", "", ""),
 	})
 }
 
@@ -363,6 +433,7 @@ func resumeHandler(c *gin.Context) {
 		"ImageAlt": "The very best daughter a dad can have.",
 		"Content":  template.HTML(string(html)),
 		"Sidebar":  uiStrings.Sidebar,
+		"Meta":     buildPageMeta(c, "Resume | telpirion.com", "Eric Schmidt's software engineering and Developer Relations resume.", "website", "/images/with-artemis.jpeg", ""),
 	})
 }
 
@@ -419,6 +490,7 @@ func searchHandler(c *gin.Context) {
 		"Sidebar": uiStrings.Sidebar,
 		"View":    "View",
 		"Code":    "Code",
+		"Meta":    buildPageMeta(c, "Search Results | telpirion.com", "Search results on telpirion.com.", "website", "", ""),
 	})
 }
 

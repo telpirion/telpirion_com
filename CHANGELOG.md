@@ -10,7 +10,16 @@ All notable versions of **telpirion.com** (and its predecessor, **Shamepile Soft
 
 ---
 
-## `v6.6.1` — 2026-12-11 *(Current)*
+## `v6.6.2` — 2026-12-11 *(Current)*
+**Platform:** Google Cloud Run (Docker `golang:1.24-alpine`, Cloud Build) | **Stack:** Go 1.24, Gin, Go `html/template`, HTML5 UP Editorial
+
+- **Open Graph & Social Previews:** Added `PageMeta` generation (`main.go`, `internal/ui_strings.go`) and Open Graph / Twitter Card / canonical meta tags in `templates/head-matter.html` across all pages so LinkedIn and social previews render each blog post's title, summary, publish date, and absolute cover image URL.
+- **Blog Polish:** Embedded the cover illustration at the top of `content/blog/android-xr-surface-scanner-unity.md` and removed criticism of Unity's Mixed Reality template in favor of positive first-principles framing.
+- **Release & Build:** Updated `cloudbuild.yaml` to `_VERSION: v6.6.2` and rebuilt/redeployed to Cloud Run.
+
+---
+
+## `v6.6.1` — 2026-12-11
 **Platform:** Google Cloud Run (Docker `golang:1.24-alpine`, Cloud Build) | **Stack:** Go 1.24, Gin, Go `html/template`, HTML5 UP Editorial
 
 - **Blog Update:** Added the *Behind the scenes: building this app with Gemini* section to `content/blog/android-xr-surface-scanner-unity.md` with formatted prompt blockquotes and prompting takeaways.
