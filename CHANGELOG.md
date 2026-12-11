@@ -10,7 +10,16 @@ All notable versions of **telpirion.com** (and its predecessor, **Shamepile Soft
 
 ---
 
-## `v6.6.0` — 2026-12-11 *(Current)*
+## `v6.6.1` — 2026-12-11 *(Current)*
+**Platform:** Google Cloud Run (Docker `golang:1.24-alpine`, Cloud Build) | **Stack:** Go 1.24, Gin, Go `html/template`, HTML5 UP Editorial
+
+- **Blog Update:** Added the *Behind the scenes: building this app with Gemini* section to `content/blog/android-xr-surface-scanner-unity.md` with formatted prompt blockquotes and prompting takeaways.
+- **Sidebar Feed:** Wired the left-navigation Feed (`main.go`, `internal/ui_strings.go`, `templates/feed.html`, `content/strings.json`) to dynamically display the 3 most recent published blog posts with their cover images and clickable `/blog/<slug>` links.
+- **Release & Build:** Updated `cloudbuild.yaml` to `_VERSION: v6.6.1` and rebuilt/redeployed to Cloud Run.
+
+---
+
+## `v6.6.0` — 2026-12-11
 **Platform:** Google Cloud Run (Docker `golang:1.24-alpine`, Cloud Build) | **Stack:** Go 1.24, Gin, Go `html/template`, HTML5 UP Editorial
 
 - **Blog Post:** Published *Building an Android XR surface scanner in Unity from first principles (Part 1)* (`content/blog/android-xr-surface-scanner-unity.md`, slug `android-xr-surface-scanner-unity-part-1`) with a custom cover illustration (`images/blog-android-xr-surface-scanner.jpg`).

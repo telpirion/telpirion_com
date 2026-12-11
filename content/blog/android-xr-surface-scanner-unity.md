@@ -275,6 +275,30 @@ After applying all five fixes, rebuilding with zero errors and zero warnings, an
 
 Both hands track with dual laser rays, panel hit reticles, and fingertip indicators. Pinching or poking **Rescan Surfaces** clears existing overlays and starts a fresh room scan. When you lower your hands, the XREAL AURA compute puck trackpad takes over cleanly.
 
+## Behind the scenes: building this app with Gemini
+
+I built and debugged this walkthrough iteratively with Gemini rather than asking for a complete XR app in one shot. Keeping each prompt focused on one layer made it much clearer to verify every package, setting, and script on real hardware.
+
+These are the exact prompts I used across the build and debugging loop:
+
+**Start blank and document every step** *(excerpted from my session notes)*:
+
+> "We're going to create a minimum Android XR app from first principles. Let's document every step that we take when building this app. Next, start from a blank Unity project. Then, let's add the OpenXR for Android (Unity) packages to the project."
+
+**Ask why to learn the underlying stack**:
+
+> "Tell me exactly what you did. Help me learn how to create an XR project from scratch."
+
+**Specify the surface scanner scene**:
+
+> "In this scene, we are going to scan the user's environment to detect surfaces. We want to detect tables, walls, flat panels. We then want to overlay a mesh on these surfaces. In this scene, we also want to include a button that allows for re-scanning the visual field for surfaces."
+
+Three habits made this prompting loop pay off:
+
+- **Scope one layer at a time**: Separating blank-project setup, OpenXR packages, and scene scripts kept the project focused on OpenXR rather than drifting toward legacy mobile ARCore packages or template scaffolding.
+- **Ask why before moving on**: Short follow-up questions turned the session into a repeatable reference instead of another black box.
+- **Feed real device symptoms back into the loop**: Reporting exact behavior from XREAL AURA alongside `adb logcat` output exposed the bugs I encountered better than guessing in the editor.
+
 ## Next in Part 2: Spatial Anchors
 
 Because I built this project from first principles -- four small scripts, a minimal OpenXR feature set, and zero template black boxes -- I can trace every frame. That visibility runs all the way from the OpenXR Vulkan swapchain through `ARPlaneManager` and hand pinch events.

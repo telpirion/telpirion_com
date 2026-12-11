@@ -35,21 +35,25 @@
       "title": "Feed",
       "items": [
         {
-          "title": "Pinned: Expect some jankiness",
-          "description": "Some of the JavaScript games need ... adjustments. Play at your own risk.",
-          "link": "./games"
+          "title": "Building an Android XR surface scanner in Unity from first principles (Part 1)",
+          "image": "/images/blog-android-xr-surface-scanner.jpg",
+          "description": "How I built a minimal Android XR surface scanner in Unity from an empty project on XREAL AURA -- covering OpenXR setup, hand and puck input, and five real-device debugging traps.",
+          "link": "/blog/android-xr-surface-scanner-unity-part-1",
+          "date": "2026-12-11"
         },
         {
-          "title": "Blog: Site updates underway!",
-          "description": "I just updated the site to server-side templates and fancy new CSS!",
-          "link": "./blog/decision-made",
-          "date": "2025-05-16"
+          "title": "Brainstorming Android XR CUJs with Gemini",
+          "image": "/images/blog-android-xr-cuj-gemini.jpg",
+          "description": "Getting past the blank-page problem by using Gemini notes in Google Meet to interview an Android XR subject-matter expert and turn the transcript into concrete developer CUJs.",
+          "link": "/blog/brainstorming-android-xr-cujs-with-gemini",
+          "date": "2026-12-08"
         },
         {
-          "title": "Blog: What to do?",
-          "description": "I'm trying to decide how to update my site ...",
-          "link": "./blog/deciding-on-new-site-platform",
-          "date": "2025-05-09"
+          "title": "Building a Statistics Practice Exam with Gemini",
+          "image": "/images/blog-gemini-practice-exam.jpg",
+          "description": "Using Gemini to generate an interactive, printable practice exam for my kid's 7th grade Statistics unit -- complete with step-by-step explanations and visual diagrams.",
+          "link": "/blog/building-statistics-practice-exam-with-gemini",
+          "date": "2026-12-06"
         }
       ]
     },

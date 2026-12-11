@@ -2,6 +2,14 @@ package internal
 
 const separator = "--------------------------------------------------------------------------------"
 
+type FeedItem struct {
+	Title       string `json:"title"`
+	Image       string `json:"image,omitempty"`
+	Description string `json:"description"`
+	Date        string `json:"date"`
+	Link        string `json:"link"`
+}
+
 type UIStrings struct {
 	Title string `json:"title"`
 	Home  struct {
@@ -20,14 +28,8 @@ type UIStrings struct {
 	} `json:"home"`
 	Sidebar struct {
 		Feed struct {
-			Title string `json:"title"`
-			Items []struct {
-				Title       string `json:"title"`
-				Image       string `json:"image,omitempty"`
-				Description string `json:"description"`
-				Date        string `json:"date"`
-				Link        string `json:"link"`
-			} `json:"items"`
+			Title string     `json:"title"`
+			Items []FeedItem `json:"items"`
 		} `json:"feed"`
 		Nav struct {
 			Title string `json:"title"`

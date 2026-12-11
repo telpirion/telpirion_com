@@ -117,6 +117,24 @@ func setup() {
 	}
 	blogsMetadata = tmpBlogs
 
+	feedLimit := 3
+	if len(blogsMetadata) < feedLimit {
+		feedLimit = len(blogsMetadata)
+	}
+	if feedLimit > 0 {
+		feedItems := make([]internal.FeedItem, 0, feedLimit)
+		for _, blog := range blogsMetadata[:feedLimit] {
+			feedItems = append(feedItems, internal.FeedItem{
+				Title:       blog.Title,
+				Image:       blog.Image,
+				Description: blog.Description,
+				Date:        blog.Date,
+				Link:        "/blog/" + blog.Slug,
+			})
+		}
+		uiStrings.Sidebar.Feed.Items = feedItems
+	}
+
 	logger.Println("Reading publications...")
 	pubsDict, pubsList, err = getJSONLItems("./content/publications/old.jsonl")
 	if err != nil {

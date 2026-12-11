@@ -7,11 +7,11 @@
     {{ range .Items }}
     <article>
       {{ if .Image }}
-      <a href="{{ .Link }}" class="image"><img src="{{ .Image }}" alt="" /></a>
+      <a href="{{ .Link }}" class="image"><img src="{{ .Image }}" alt="{{ .Title }}" /></a>
       {{ else }}
-      <a href="/{{ .Link }}" class="image"><img src="/images/pic01.jpg" alt="" /></a>
+      <a href="{{ .Link }}" class="image"><img src="/images/pic01.jpg" alt="{{ .Title }}" /></a>
       {{ end }}
-      <p><b>{{ .Title }}</b> <i>{{ .Date }}</i></i></p>
+      <p><a href="{{ .Link }}"><b>{{ .Title }}</b></a> <i>{{ .Date }}</i></p>
       <p>{{ .Description }}</p>
     </article>
     {{ end }}
