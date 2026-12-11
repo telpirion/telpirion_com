@@ -6,11 +6,19 @@ All notable versions of **telpirion.com** (and its predecessor, **Shamepile Soft
 
 - **Major versions (`v1.0.0`–`v6.0.0`)** mark fundamental changes to the hosting platform (Static Hosting, Firebase Hosting, Google App Engine, Google Cloud Run) and/or core technology stack (AngularJS, Angular + Python, Go & Gin, Go `html/template`).
 - **Pre-`telpirion.com` versions (`v0.1.0`–`v0.4.0`)** document the four *Shamepile Software* architectures (2014–2016) recovered from [Software Heritage](https://archive.softwareheritage.org/browse/snapshot/9652fed711313123377d0a63e6b264f7d94515e5/log/?origin_url=https://github.com/telpirion/shamepilesoftware) and archived on `archive/shamepilesoftware-*` branches.
-- **Minor versions (`v6.1.0`–`v6.5.0`)** mark feature, content, design, and maintenance releases within the current Go + Cloud Run stack.
+- **Minor versions (`v6.1.0`–`v6.6.0`)** mark feature, content, design, and maintenance releases within the current Go + Cloud Run stack.
 
 ---
 
-## `v6.5.0` — 2026-12-10 *(Current)*
+## `v6.6.0` — 2026-12-11 *(Current)*
+**Platform:** Google Cloud Run (Docker `golang:1.24-alpine`, Cloud Build) | **Stack:** Go 1.24, Gin, Go `html/template`, HTML5 UP Editorial
+
+- **Blog Post:** Published *Building an Android XR surface scanner in Unity from first principles (Part 1)* (`content/blog/android-xr-surface-scanner-unity.md`, slug `android-xr-surface-scanner-unity-part-1`) with a custom cover illustration (`images/blog-android-xr-surface-scanner.jpg`).
+- **Release & Build:** Updated `cloudbuild.yaml` to `_VERSION: v6.6.0` and built/pushed `us-east1-docker.pkg.dev/telpirion-com/telpirion-com/base-image:v6.6.0` via Cloud Build.
+
+---
+
+## `v6.5.0` — 2026-12-10
 **Platform:** Google Cloud Run (Docker `golang:1.24-alpine`, Cloud Build) | **Stack:** Go 1.24, Gin, Go `html/template`, HTML5 UP Editorial
 
 - **Card Grid CSS Fix:** Fixed `.posts` divider rules in `static/css/main.css` and `static/sass/components/_posts.scss` so horizontal and vertical card outlines span the full width and height on incomplete final rows across 2-column and 3-column layouts.
