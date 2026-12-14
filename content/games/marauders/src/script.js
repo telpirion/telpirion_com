@@ -32,6 +32,7 @@ text,
 round,
 sqrt,
 keyCode,
+keyIsDown,
 loop,
 noLoop,
 WEBGL,
@@ -110,20 +111,23 @@ function displayScore() {
 }
 
 function keyPressed() {
-  if (keyCode === RIGHT_ARROW) {
-    starShip.direction = "E";
-  } else if (keyCode === LEFT_ARROW) {
-    starShip.direction = "W";
+  if (starShip && keyCode === RIGHT_ARROW) {
+    starShip.pendingDirection = "E";
+  } else if (starShip && keyCode === LEFT_ARROW) {
+    starShip.pendingDirection = "W";
   } else if (keyCode === 71 /* 'g' */ ) {
     restartGame();
   } else if (keyCode === ENTER) {
     background(backgroundColor);
     gameStart++;
-  } else if (keyCode === 32 /* space bar */) {
+  } else if (starShip && keyCode === 32 /* space bar */) {
     bullets.push(new Bullet(starShip.x + 15, starShip.y));
   } else if (keyCode === 80 /* 'p' */) {
     if (!isPaused) {
       isPaused = true;
+      if (starShip) {
+        starShip.pendingDirection = '';
+      }
       noLoop();
     } else {
       isPaused = false;
@@ -131,6 +135,12 @@ function keyPressed() {
     }
   }
 }
+
+window.addEventListener("blur", function () {
+  if (starShip) {
+    starShip.pendingDirection = '';
+  }
+});
 
 function restartGame() {
   score = 0;
@@ -164,16 +174,24 @@ class Starship {
     this.size = 20;
     this.x = width / 2;
     this.y = height - 35;
-    this.direction = '';
+    this.pendingDirection = '';
     this.speed = 12;
     this.width = this.size * 3;
     this.height = this.size * 3;
   }
 
   moveSelf() {
-    if (this.direction === "E" && (this.x + 40) <= width) {
+    let movingRight = keyIsDown(RIGHT_ARROW);
+    let movingLeft = keyIsDown(LEFT_ARROW);
+    if (!movingRight && !movingLeft) {
+      movingRight = this.pendingDirection === "E";
+      movingLeft = this.pendingDirection === "W";
+    }
+    this.pendingDirection = '';
+
+    if (movingRight && !movingLeft && (this.x + 40) <= width) {
       this.x += this.speed;
-    } else if (this.direction === "W" && (this.x  - 10) >= 0) {
+    } else if (movingLeft && !movingRight && (this.x - 10) >= 0) {
       this.x -= this.speed;
     }
   }

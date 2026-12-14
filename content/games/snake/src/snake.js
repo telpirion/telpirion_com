@@ -57,13 +57,16 @@ function draw() {
   } else {
     // The snake performs the following four methods:
     playerSnake.moveSelf()
-    playerSnake.showSelf()
-    playerSnake.checkCollisions()
-    playerSnake.checkApples()
     // The apple needs fewer methods to show up on screen.
     currentApple.showSelf()
+    playerSnake.showSelf()
     // We put the score in its own function for readability.
     displayScore()
+    if (playerSnake.checkCollisions()) {
+      gameOver()
+      return
+    }
+    playerSnake.checkApples()
   }
 }
 
@@ -124,6 +127,9 @@ class Snake {
   }
 
   checkCollisions() {
+    if (this.x < 0 || this.x + this.size > width || this.y < 0 || this.y + this.size > height) {
+      return true
+    }
     for (let i = 1; i < this.tail.length; i++) {
       if (collideRectRect(this.x,
                          this.y,
@@ -133,9 +139,10 @@ class Snake {
                          this.tail[i].y,
                          this.tail[i].size,
                          this.tail[i].size)) {
-        gameOver()
+        return true
       }
     }
+    return false
   }
 
   extendTail() {
@@ -172,13 +179,13 @@ class TailSegment {
 
 function keyPressed() {
   console.log("key pressed: ", keyCode)
-  if (keyCode === UP_ARROW && playerSnake.direction != 'S') {
+  if (playerSnake && keyCode === UP_ARROW && playerSnake.direction != 'S') {
     playerSnake.direction = "N"
-  } else if (keyCode === DOWN_ARROW && playerSnake.direction != 'N') {
+  } else if (playerSnake && keyCode === DOWN_ARROW && playerSnake.direction != 'N') {
     playerSnake.direction = "S"
-  } else if (keyCode === RIGHT_ARROW && playerSnake.direction != 'W') {
+  } else if (playerSnake && keyCode === RIGHT_ARROW && playerSnake.direction != 'W') {
     playerSnake.direction = "E"
-  } else if (keyCode === LEFT_ARROW && playerSnake.direction != 'E') {
+  } else if (playerSnake && keyCode === LEFT_ARROW && playerSnake.direction != 'E') {
     playerSnake.direction = "W"
   } else if (keyCode === 32  ) {
     restartGame()
