@@ -6,11 +6,26 @@ All notable versions of **telpirion.com** (and its predecessor, **Shamepile Soft
 
 - **Major versions (`v1.0.0`–`v6.0.0`)** mark fundamental changes to the hosting platform (Static Hosting, Firebase Hosting, Google App Engine, Google Cloud Run) and/or core technology stack (AngularJS, Angular + Python, Go & Gin, Go `html/template`).
 - **Pre-`telpirion.com` versions (`v0.1.0`–`v0.4.0`)** document the four *Shamepile Software* architectures (2014–2016) recovered from [Software Heritage](https://archive.softwareheritage.org/browse/snapshot/9652fed711313123377d0a63e6b264f7d94515e5/log/?origin_url=https://github.com/telpirion/shamepilesoftware) and archived on `archive/shamepilesoftware-*` branches.
-- **Minor versions (`v6.1.0`–`v6.8.0`)** mark feature, content, design, and maintenance releases within the current Go + Cloud Run stack.
+- **Minor versions (`v6.1.0`–`v6.9.0`)** mark feature, content, design, and maintenance releases within the current Go + Cloud Run stack.
 
 ---
 
-## `v6.8.0` — 2026-12-14 *(Current)*
+## `v6.9.0` — 2026-12-14 *(Current)*
+**Platform:** Google Cloud Run (Docker `golang:1.26-alpine`, Cloud Build) | **Stack:** Go 1.26, Gin (release mode), Go `html/template`, Google Cloud Storage, HTML5 UP Editorial
+
+- **Blog Posts:**
+  - Published *Adding spatial anchors to a Unity Android XR app from first principles (Part 2)* (`content/blog/android-xr-spatial-anchors-unity.md`, slug `android-xr-spatial-anchors-unity-part-2`) with C# snippets from `SurfaceScanController.cs` and `SurfaceMeshStyler.cs`, linked to Part 1, plus an isometric cover illustration and WebP hero/thumbnail (`images/blog-android-xr-spatial-anchors.*`, `images/thumbs/blog-android-xr-spatial-anchors.webp`).
+  - Published *Things I learned today: what is glTF and why should you care* (`content/blog/til-what-is-gltf.md`, slug `til-what-is-gltf`) with an isometric cover illustration and WebP thumbnail (`images/blog-til-what-is-gltf.jpg`, `images/thumbs/blog-til-what-is-gltf.webp`).
+  - Updated `content/blog/manifest.json` and uploaded both posts plus the updated manifest to `gs://telpirion-com-blog`.
+- **Patent Link & Game Fixes:**
+  - Updated `pub-patent-2024-08` in `content/publications/old.jsonl` to link to Google Patents publication `US20260134794A1` (U.S. App. No. `19/382,522`, status: allowed).
+  - Updated **Snake** (`content/games/snake/`) to end on canvas border collision, guard pre-start arrow keys, and display a visible canvas border.
+  - Updated **Space Marauders** (`content/games/marauders/`) to stop the starship when no arrow key is pressed via `keyIsDown` with one-frame tap buffering, guard pre-start keys, and clear pending movement on pause/blur.
+- **Release & Build:** Updated `cloudbuild.yaml` to `_VERSION: v6.9.0`, built via Cloud Build, and redeployed Cloud Run `base-image` with `BLOG_BUCKET=telpirion-com-blog`.
+
+---
+
+## `v6.8.0` — 2026-12-14
 **Platform:** Google Cloud Run (Docker `golang:1.26-alpine`, Cloud Build) | **Stack:** Go 1.26, Gin (release mode), Go `html/template`, Google Cloud Storage, HTML5 UP Editorial
 
 - **GCS Blog Sync (`internal/blog_sync.go`, `main.go`, `content/blog/manifest.json`):** Syncs published blog posts from a private Google Cloud Storage bucket (`BLOG_BUCKET`) on startup (3s default timeout via `BLOG_STARTUP_SYNC_TIMEOUT`) and daily (`BLOG_SYNC_INTERVAL`, default `24h`; `BLOG_SYNC_TIMEOUT`, default `10s`) using `manifest.json` as the single source of truth. Supports bounded-concurrency downloads (up to 6 workers), deterministic manifest ordering, optimistic concurrency (`GenerationMatch`) when tagging synced entries, skipping no-op local manifest rewrites, skipping `unpublished` drafts (and removing previously cached copies when unpublished), path-traversal/size validation, and detailed credential-free error logging with cache-only fallback.

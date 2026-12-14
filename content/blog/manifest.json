@@ -1,6 +1,20 @@
 {
   "posts": [
     {
+      "file": "android-xr-spatial-anchors-unity.md",
+      "slug": "android-xr-spatial-anchors-unity-part-2",
+      "date": "2026-12-14",
+      "state": "published",
+      "synced": true
+    },
+    {
+      "file": "til-what-is-gltf.md",
+      "slug": "til-what-is-gltf",
+      "date": "2026-12-14",
+      "state": "published",
+      "synced": true
+    },
+    {
       "file": "android-xr-surface-scanner-unity.md",
       "slug": "android-xr-surface-scanner-unity-part-1",
       "date": "2026-12-11",
