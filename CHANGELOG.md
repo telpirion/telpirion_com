@@ -6,11 +6,28 @@ All notable versions of **telpirion.com** (and its predecessor, **Shamepile Soft
 
 - **Major versions (`v1.0.0`–`v6.0.0`)** mark fundamental changes to the hosting platform (Static Hosting, Firebase Hosting, Google App Engine, Google Cloud Run) and/or core technology stack (AngularJS, Angular + Python, Go & Gin, Go `html/template`).
 - **Pre-`telpirion.com` versions (`v0.1.0`–`v0.4.0`)** document the four *Shamepile Software* architectures (2014–2016) recovered from [Software Heritage](https://archive.softwareheritage.org/browse/snapshot/9652fed711313123377d0a63e6b264f7d94515e5/log/?origin_url=https://github.com/telpirion/shamepilesoftware) and archived on `archive/shamepilesoftware-*` branches.
-- **Minor versions (`v6.1.0`–`v6.7.0`)** mark feature, content, design, and maintenance releases within the current Go + Cloud Run stack.
+- **Minor versions (`v6.1.0`–`v6.8.0`)** mark feature, content, design, and maintenance releases within the current Go + Cloud Run stack.
 
 ---
 
-## `v6.7.0` — 2026-12-11 *(Current)*
+## `v6.8.0` — 2026-12-14 *(Current)*
+**Platform:** Google Cloud Run (Docker `golang:1.26-alpine`, Cloud Build) | **Stack:** Go 1.26, Gin (release mode), Go `html/template`, Google Cloud Storage, HTML5 UP Editorial
+
+- **GCS Blog Sync (`internal/blog_sync.go`, `main.go`, `content/blog/manifest.json`):** Syncs published blog posts from a private Google Cloud Storage bucket (`BLOG_BUCKET`) on startup (3s default timeout via `BLOG_STARTUP_SYNC_TIMEOUT`) and daily (`BLOG_SYNC_INTERVAL`, default `24h`; `BLOG_SYNC_TIMEOUT`, default `10s`) using `manifest.json` as the single source of truth. Supports bounded-concurrency downloads (up to 6 workers), deterministic manifest ordering, optimistic concurrency (`GenerationMatch`) when tagging synced entries, skipping no-op local manifest rewrites, skipping `unpublished` drafts (and removing previously cached copies when unpublished), path-traversal/size validation, and detailed credential-free error logging with cache-only fallback.
+- **Blog Pagination (`main.go`, `templates/blogs.html`):** Paginated `/blog` to the 10 most recent published posts per page (`?page=<n>`) with **Prev** and **Next** navigation controls.
+- **Blog Performance & Asset Optimizations:**
+  - Generated 720px WebP thumbnails in `images/thumbs/` (plus a full-size 1344×756 WebP hero for the Android XR surface scanner post), re-encoded `blog-*.jpg` covers at quality 80, replaced oversized `decision-made.png` and `decisions-are-hard.png` with compressed JPEGs, and auto-resolved WebP thumbnails for cards, sidebar feed, and search results while keeping JPEG/PNG for `og:image`.
+  - Added `loading="lazy"`, `decoding="async"`, and intrinsic `width`/`height` attributes (with stdlib WebP/JPEG/PNG/GIF dimension lookup and scoped `height: auto` in `static/css/my.css`) across blog cards (keeping the first 3 eager), sidebar feed, home feed, and inline post images.
+  - Added `Cache-Control` headers (`public, max-age=60, must-revalidate` on `/images/*`, `public, max-age=86400` on `/assets/*`, `public, max-age=300, stale-while-revalidate=3600` on `/blog` and `/blog/:slug`) plus revision- and content-hashed weak `ETag` / `If-None-Match` (`304`) handling.
+  - Replaced render-blocking CSS `@import` rules in `static/css/main.css` and `static/sass/main.scss` with parallel `<link>` tags, `preconnect` hints, and `display=swap` in `templates/head-matter.html`.
+  - Split front-matter parsing (`ParseBlogFrontMatter`) from Markdown rendering and cached pre-rendered HTML for published posts in memory under `blogMu` (skipping drafts and eliminating per-request disk reads and sync-delete `500` races).
+  - Enabled `ENV GIN_MODE=release` in `Dockerfile` and added pooled stdlib `compress/gzip` middleware for compressible `GET` responses.
+- **Toolchain & Tests:** Bumped Go to `1.26` (`go.mod`, `Dockerfile`, `.github/workflows/go.yml`) for `cloud.google.com/go/storage` and added unit tests in `main_test.go` and `internal/blog_sync_test.go`.
+- **Release & Build:** Created and seeded private bucket `gs://telpirion-com-blog`, updated `cloudbuild.yaml` to `_VERSION: v6.8.0`, built via Cloud Build, and redeployed Cloud Run `base-image` with `BLOG_BUCKET=telpirion-com-blog`.
+
+---
+
+## `v6.7.0` — 2026-12-11
 **Platform:** Google Cloud Run (Docker `golang:1.24-alpine`, Cloud Build) | **Stack:** Go 1.24, Gin, Go `html/template`, HTML5 UP Editorial
 
 - **Vikings!!! 16-Bit Art Overhaul:** Replaced all legacy artwork with cohesive 16-bit SNES pixel art — a 7-frame animated Viking sprite sheet (`images/viking-sprite-sheet.png` covering Idle, 4-frame Walk cycle, Jump Rising, and Jump Falling), Level 1 Nordic fjord valley background (`images/bg_river_1_3.jpg`), Level 2 coastal castle ruins & longship background (`images/bg_ruins_ship_2_3.jpg`), mossy granite cliff hand-hold block (`images/block.png`), and refreshed `/games` promo thumbnail (`images/vikings-promo.png`). Removed 7 obsolete legacy art files and updated `content/games/vikings/vikings.md`.
