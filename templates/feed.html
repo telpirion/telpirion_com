@@ -7,9 +7,9 @@
     {{ range .Items }}
     <article>
       {{ if .Image }}
-      <a href="{{ .Link }}" class="image"><img src="{{ .Image }}" alt="{{ .Title }}" /></a>
+      <a href="{{ .Link }}" class="image"><img src="{{ .Image }}" alt="{{ .Title }}"{{ if and .ImageWidth .ImageHeight }} width="{{ .ImageWidth }}" height="{{ .ImageHeight }}"{{ end }} loading="lazy" decoding="async" /></a>
       {{ else }}
-      <a href="{{ .Link }}" class="image"><img src="/images/pic01.jpg" alt="{{ .Title }}" /></a>
+      <a href="{{ .Link }}" class="image"><img src="/images/pic01.jpg" alt="{{ .Title }}" width="416" height="256" loading="lazy" decoding="async" /></a>
       {{ end }}
       <p><a href="{{ .Link }}"><b>{{ .Title }}</b></a> <i>{{ .Date }}</i></p>
       <p>{{ .Description }}</p>

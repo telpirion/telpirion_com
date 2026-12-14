@@ -19,7 +19,7 @@ tags:
 
 *Go from a blank Unity 6 Universal Render Pipeline (URP) project to live table and wall mesh overlays with hands-first interaction on XREAL AURA wired XR glasses, building each OpenXR layer from first principles.*
 
-<span class="image main"><img src="/images/blog-android-xr-surface-scanner.jpg" alt="Isometric illustration of wired XR glasses projecting a laser ray onto color-coded table and wall surface meshes with a floating control panel" /></span>
+<span class="image main"><img src="/images/blog-android-xr-surface-scanner.webp" alt="Isometric illustration of wired XR glasses projecting a laser ray onto color-coded table and wall surface meshes with a floating control panel" width="1344" height="756" decoding="async" /></span>
 
 Starter templates are a great way to get an XR scene running quickly when you want pre-wired prefabs and sample interactions out of the box. When I wanted to understand how every layer of the Android XR stack fits together on real hardware, though, I chose to start from a blank Unity project and add only the packages, OpenXR features, and scripts my app actually needed.
 

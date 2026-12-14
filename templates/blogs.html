@@ -27,21 +27,33 @@
 										<h2>{{ .Title }}</h2>
 									</header>
 									<div class="posts">
-                    {{ range .Items }}
+                    {{ range $i, $item := .Items }}
 										<article>
-											{{ if .Image }}
-											<a href="/{{ $.Subpath }}/{{ .Slug }}" class="image"><img src="{{ .Image }}" alt="" /></a>
+											{{ if $item.Thumbnail }}
+											<a href="/{{ $.Subpath }}/{{ $item.Slug }}" class="image"><img src="{{ $item.Thumbnail }}" alt=""{{ if and $item.ThumbWidth $item.ThumbHeight }} width="{{ $item.ThumbWidth }}" height="{{ $item.ThumbHeight }}"{{ end }}{{ if ge $i 3 }} loading="lazy"{{ end }} decoding="async" /></a>
 											{{ else }}
-											<a href="/{{ $.Subpath }}/{{ .Slug }}" class="image"><img src="/images/pic01.jpg" alt="" /></a>
+											<a href="/{{ $.Subpath }}/{{ $item.Slug }}" class="image"><img src="/images/pic01.jpg" alt="" width="416" height="256"{{ if ge $i 3 }} loading="lazy"{{ end }} decoding="async" /></a>
 											{{ end }}
-											<h3>{{ .Title }}</h3>
-											<p>{{ .Description }}</p>
+											<h3>{{ $item.Title }}</h3>
+											<p>{{ $item.Description }}</p>
 											<ul class="actions">
-												<li><a href="/{{ $.Subpath }}/{{ .Slug }}" class="button primary">Read</a></li>
+												<li><a href="/{{ $.Subpath }}/{{ $item.Slug }}" class="button primary">Read</a></li>
 											</ul>
 										</article>
                     {{ end }}
 									</div>
+									{{ if or .HasPrev .HasNext }}
+									<nav aria-label="Blog pagination">
+										<ul class="actions special">
+											{{ if .HasPrev }}
+											<li><a href="{{ .PrevURL }}" class="button" rel="prev">Prev</a></li>
+											{{ end }}
+											{{ if .HasNext }}
+											<li><a href="{{ .NextURL }}" class="button" rel="next">Next</a></li>
+											{{ end }}
+										</ul>
+									</nav>
+									{{ end }}
 								</section>
 
 						</div>

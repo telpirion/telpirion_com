@@ -31,7 +31,7 @@ my app to use a prettier image-on-card item layout, all in composables.
 
 ## Looks dated
 
-<img src="/images/latin-reader-old.png" alt="The dated Latin Reader RecyclerView list. So Nougat, so 2016" class="image right"/>
+<img src="/images/latin-reader-old.png" alt="The dated Latin Reader RecyclerView list. So Nougat, so 2016" class="image right" width="496" height="568" loading="lazy" decoding="async"/>
 
 Ever since v1.0.0 of the Latin Reader for Android, I've felt that the UI for my
 "library" fragment--the fragment that shows a list of works available to read
@@ -54,7 +54,7 @@ time to update the design of my reading list UI.
 
 ## The result
 
-<img src="/images/latin-reader-new.png" alt="List row cards with images. Small change, but big impact." class="image right"/>
+<img src="/images/latin-reader-new.png" alt="List row cards with images. Small change, but big impact." class="image right" width="495" height="554" loading="lazy" decoding="async"/>
 
 
 After a handful of hours, [learning Jetpack Compose][learn-jetpack] and

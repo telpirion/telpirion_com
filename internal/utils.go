@@ -1,8 +1,9 @@
 package internal
 
 import (
+	"bytes"
 	"encoding/json"
-	"strings"
+	"fmt"
 
 	"github.com/gomarkdown/markdown"
 	"github.com/gomarkdown/markdown/html"
@@ -10,16 +11,25 @@ import (
 	"gopkg.in/yaml.v2"
 )
 
-func ParseBlog(md []byte) (string, *BlogMetadata, error) {
-	parts := strings.Split(string(md), separator)
+func ParseBlogFrontMatter(md []byte) ([]byte, *BlogMetadata, error) {
+	parts := bytes.SplitN(md, []byte(separator), 3)
+	if len(parts) < 2 {
+		return nil, nil, fmt.Errorf("missing blog front-matter separator")
+	}
 
-	html := Markdown([]byte(parts[1]))
 	metadata := BlogMetadata{}
-	err := yaml.Unmarshal([]byte(parts[0]), &metadata)
+	if err := yaml.Unmarshal(parts[0], &metadata); err != nil {
+		return nil, nil, err
+	}
+	return parts[1], &metadata, nil
+}
+
+func ParseBlog(md []byte) (string, *BlogMetadata, error) {
+	body, metadata, err := ParseBlogFrontMatter(md)
 	if err != nil {
 		return "", nil, err
 	}
-	return string(html), &metadata, nil
+	return string(Markdown(body)), metadata, nil
 }
 
 func ParsePublication(pub string) ([]PublicationMetadata, error) {

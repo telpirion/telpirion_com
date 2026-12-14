@@ -25,3 +25,10 @@ ul.item-tags li {
   line-height: 1.4;
   padding: 0.15em 0.6em;
 }
+
+.posts article .image img,
+.mini-posts article .image img,
+section.blog .image img,
+section.blog img.image {
+  height: auto;
+}

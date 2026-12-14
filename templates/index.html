@@ -69,10 +69,10 @@
 									<div class="posts">
                     {{ range .Blogs }}
 										<article>
-											{{ if .Image }}
-											<a href="/blog/{{ .Slug }}" class="image"><img src="{{ .Image }}" alt="" /></a>
+											{{ if .Thumbnail }}
+											<a href="/blog/{{ .Slug }}" class="image"><img src="{{ .Thumbnail }}" alt=""{{ if and .ThumbWidth .ThumbHeight }} width="{{ .ThumbWidth }}" height="{{ .ThumbHeight }}"{{ end }} loading="lazy" decoding="async" /></a>
 											{{ else }}
-											<a href="/blog/{{ .Slug }}" class="image"><img src="images/pic01.jpg" alt="" /></a>
+											<a href="/blog/{{ .Slug }}" class="image"><img src="images/pic01.jpg" alt="" width="416" height="256" loading="lazy" decoding="async" /></a>
 											{{ end }}
 											<h3>{{ .Title }}</h3>
 											<p><i>{{ .Date}}</i></p>

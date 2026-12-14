@@ -3,7 +3,7 @@ description:
     Behold, my new personal portfolio! Now with more Go, cleaner design, and
     server-side templating.
 slug: decision-made
-image: /images/decision-made.png
+image: /images/decision-made.jpg
 state: published
 date: 2025-05-16
 tags:

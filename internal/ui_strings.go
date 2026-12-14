@@ -5,6 +5,8 @@ const separator = "-------------------------------------------------------------
 type FeedItem struct {
 	Title       string `json:"title"`
 	Image       string `json:"image,omitempty"`
+	ImageWidth  int    `json:"imageWidth,omitempty"`
+	ImageHeight int    `json:"imageHeight,omitempty"`
 	Description string `json:"description"`
 	Date        string `json:"date"`
 	Link        string `json:"link"`
@@ -18,6 +20,36 @@ type PageMeta struct {
 	Image         string
 	SiteName      string
 	PublishedTime string
+}
+
+type SidebarConfig struct {
+	Feed struct {
+		Title string     `json:"title"`
+		Items []FeedItem `json:"items"`
+	} `json:"feed"`
+	Nav struct {
+		Title string `json:"title"`
+		Items []struct {
+			Title string `json:"title"`
+			Link  string `json:"link"`
+			Items []struct {
+				Title string `json:"title"`
+				Link  string `json:"link"`
+			} `json:"items,omitempty"`
+		} `json:"items"`
+	} `json:"nav"`
+	Contact struct {
+		Title       string `json:"title"`
+		Description string `json:"description"`
+		Items       []struct {
+			Title string `json:"title"`
+			Link  string `json:"link"`
+			Icon  string `json:"icon"`
+		} `json:"items"`
+	}
+	Footer struct {
+		Copyright string `json:"copyright"`
+	} `json:"footer"`
 }
 
 type UIStrings struct {
@@ -36,35 +68,7 @@ type UIStrings struct {
 			Icon        string `json:"icon"`
 		}
 	} `json:"home"`
-	Sidebar struct {
-		Feed struct {
-			Title string     `json:"title"`
-			Items []FeedItem `json:"items"`
-		} `json:"feed"`
-		Nav struct {
-			Title string `json:"title"`
-			Items []struct {
-				Title string `json:"title"`
-				Link  string `json:"link"`
-				Items []struct {
-					Title string `json:"title"`
-					Link  string `json:"link"`
-				} `json:"items,omitempty"`
-			} `json:"items"`
-		} `json:"nav"`
-		Contact struct {
-			Title       string `json:"title"`
-			Description string `json:"description"`
-			Items       []struct {
-				Title string `json:"title"`
-				Link  string `json:"link"`
-				Icon  string `json:"icon"`
-			} `json:"items"`
-		}
-		Footer struct {
-			Copyright string `json:"copyright"`
-		} `json:"footer"`
-	} `json:"sidebar"`
+	Sidebar SidebarConfig `json:"sidebar"`
 }
 
 type ListItemMetadata struct {
@@ -87,6 +91,9 @@ type BlogMetadata struct {
 	Tags        []string `yaml:"tags"`
 	Filepath    string   `yaml:"filepath"`
 	Image       string   `yaml:"image"`
+	Thumbnail   string   `yaml:"thumbnail,omitempty"`
+	ThumbWidth  int      `yaml:"-"`
+	ThumbHeight int      `yaml:"-"`
 }
 
 type PublicationMetadata struct {

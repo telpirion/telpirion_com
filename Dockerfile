@@ -1,4 +1,4 @@
-FROM golang:1.24-alpine AS builder
+FROM golang:1.26-alpine AS builder
 
 
 WORKDIR /
@@ -16,5 +16,6 @@ COPY favicon.ico ./favicon.ico
 COPY main.go ./main.go
 
 RUN go build -v -o telpirion_com
+ENV GIN_MODE=release
 CMD ["./telpirion_com"]
 EXPOSE 8080

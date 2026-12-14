@@ -1,0 +1,95 @@
+{
+  "posts": [
+    {
+      "file": "android-xr-surface-scanner-unity.md",
+      "slug": "android-xr-surface-scanner-unity-part-1",
+      "date": "2026-12-11",
+      "state": "published",
+      "synced": true
+    },
+    {
+      "file": "android-xr-cuj-gemini.md",
+      "slug": "brainstorming-android-xr-cujs-with-gemini",
+      "date": "2026-12-08",
+      "state": "published",
+      "synced": true
+    },
+    {
+      "file": "gemini-statistics-practice-exam.md",
+      "slug": "building-statistics-practice-exam-with-gemini",
+      "date": "2026-12-06",
+      "state": "published",
+      "synced": true
+    },
+    {
+      "file": "joining-android-xr-devrel.md",
+      "slug": "joining-android-xr-devrel",
+      "date": "2026-12-03",
+      "state": "published",
+      "synced": true
+    },
+    {
+      "file": "android-bench.md",
+      "slug": "android-bench-llm-benchmark",
+      "date": "2026-07-10",
+      "state": "published",
+      "synced": true
+    },
+    {
+      "file": "google-io-2026-adaptive-apps.md",
+      "slug": "google-io-2026-adaptive-apps-with-ai",
+      "date": "2026-06-08",
+      "state": "published",
+      "synced": true
+    },
+    {
+      "file": "authentication.md",
+      "slug": "service-account-impersonation",
+      "date": "2025-12-31",
+      "state": "unpublished",
+      "synced": true
+    },
+    {
+      "file": "minecraft-mod.md",
+      "slug": "serving-a-minecraft-server-on-google-cloud-in-2025",
+      "date": "2025-12-31",
+      "state": "unpublished",
+      "synced": true
+    },
+    {
+      "file": "migrating-to-compose.md",
+      "slug": "migrating-to-jetpack-compose",
+      "date": "2025-08-25",
+      "state": "published",
+      "synced": true
+    },
+    {
+      "file": "code-generation-adk.md",
+      "slug": "building-code-generation-system-with-adk",
+      "date": "2025-06-06",
+      "state": "published",
+      "synced": true
+    },
+    {
+      "file": "adk.md",
+      "slug": "getting-started-with-google-agent-development-kit-adk",
+      "date": "2025-05-30",
+      "state": "published",
+      "synced": true
+    },
+    {
+      "file": "decision.md",
+      "slug": "decision-made",
+      "date": "2025-05-16",
+      "state": "published",
+      "synced": true
+    },
+    {
+      "file": "migrating-a-site.md",
+      "slug": "deciding-on-new-site-platform",
+      "date": "2025-05-09",
+      "state": "published",
+      "synced": true
+    }
+  ]
+}
