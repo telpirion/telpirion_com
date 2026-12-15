@@ -77,7 +77,7 @@ You can read more about each of the apps on the [Apps page](/apps).
 [html5up]: https://html5up.net/
 [latin-reader-android]: https://play.google.com/store/apps/details?id=com.ericmschmidt.latinreader
 [latin-reader-windows]: https://www.microsoft.com/en-us/store/apps/latin-reader/9wzdncrfjjc0
-[my-herodotus]: https://myherodotus-1025771077852.us-west1.run.app/
+[my-herodotus]: https://myherodotus-155166194724.us-west1.run.app/
 [silmarillion]: https://en.wikipedia.org/wiki/The_Silmarillion
 [tolkien]: https://en.wikipedia.org/wiki/J._R._R._Tolkien
 [tolkien-estate]: https://www.tolkienestate.com/frequently-asked-questions-and-links/

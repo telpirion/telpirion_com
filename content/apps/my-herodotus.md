@@ -5,7 +5,7 @@ guides of the Ancient Mediterranean.
 This project demonstrates how to create your own travel guide using 
 [Gemini hosted on Google Cloud][gemini]--in effect, your very own Herodotus.
 
-<a href="https://myherodotus-1025771077852.us-west1.run.app/" class="button">See the app</a>
+<a href="https://myherodotus-155166194724.us-west1.run.app/" class="button">See the app</a>
 
 ## About
 
@@ -26,36 +26,35 @@ using agent.
 * Gemini is a product published by Google.
 * [Bulma.io][bulma] is a free, open-source framework for CSS. It is available
   under the [MIT license][mit-license].
+* Herodotus, *The Histories* (trans. George Rawlinson, public domain), via the
+  [MIT Internet Classics Archive](https://classics.mit.edu/Herodotus/history.html).
+* Pausanias, *Description of Greece* (trans. W.H.S. Jones &amp; H.A. Ormerod), via
+  the [Perseus Digital Library](https://www.perseus.tufts.edu/)
+  ([canonical-greekLit](https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0525/tlg001/tlg0525.tlg001.perseus-eng2.xml),
+  [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)).
 
 ## Details
 
-* Current version: v1.7.0
+* Current version: v2.0.0
 * Compatible with all browsers
-* Requires log-in with a Google account. (Why? It costs money to use Gemini and
-  the other features of Google Cloud. I want to restrict access to serious
-  inquiries only.)
+* Requires signing the guestbook with a Google account (via Firebase Auth). This
+  lets me see who stops by and helps keep bots from running up my Google Cloud bill.
 
 ## Features
 
 * Provides a session-aware, back-and-forth conversation with an AI chatbot
 * Gives travel recommendations based upon the user's input
-* Provides multiple AI features, configurable by the user:
+* Provides multiple AI modes, selectable by the user:
 
-  + Use out-of-the-box Gemini model
-  + Use a tuned Gemini model
-  + Use a tuned Gemma model
-  + Use a Gemini model assisted by an agent (using a Reddit tool)
+  + Out-of-the-box Gemini (Vertex AI)
+  + Gemini + Ancient Guides (Firestore cosine vector search over Herodotus's *Histories* and Pausanias's *Description of Greece*, with citations)
+  + Gemini + Reddit agent (searches `r/travel` via function calling)
+  + *Note: Tuned Gemma and tuned Gemini models are available upon request.*
 
 + Hosted on [Google Cloud Run][cloud-run]
-+ Uses [Eventarc][eventarc] and [BigQuery][bigquery] for analytics
-+ Uses [Cloud Logging][logging] for monitoring
-+ Uses [Firebase][firebase] for authentication and login
-+ Uses [Firestore][firestore] for storing embeddings
-
-## Known issues
-
-+ The Gemma model doesn't provide very good responses :/.
-+ The vector database doesn't retrieve tokenized content correctly. 
++ Uses [Firebase][firebase] for authentication with server-side ID token verification
++ Uses [Firestore][firestore] for per-user conversation history and 768-dimension text embeddings
++ Uses Sensitive Data Protection (Cloud DLP) to redact PII before storing conversations
 
 [bigquery]: https://cloud.google.com/bigquery/
 [bulma]: https://bulma.io/

@@ -6,11 +6,29 @@ All notable versions of **telpirion.com** (and its predecessor, **Shamepile Soft
 
 - **Major versions (`v1.0.0`–`v6.0.0`)** mark fundamental changes to the hosting platform (Static Hosting, Firebase Hosting, Google App Engine, Google Cloud Run) and/or core technology stack (AngularJS, Angular + Python, Go & Gin, Go `html/template`).
 - **Pre-`telpirion.com` versions (`v0.1.0`–`v0.4.0`)** document the four *Shamepile Software* architectures (2014–2016) recovered from [Software Heritage](https://archive.softwareheritage.org/browse/snapshot/9652fed711313123377d0a63e6b264f7d94515e5/log/?origin_url=https://github.com/telpirion/shamepilesoftware) and archived on `archive/shamepilesoftware-*` branches.
-- **Minor versions (`v6.1.0`–`v6.9.0`)** mark feature, content, design, and maintenance releases within the current Go + Cloud Run stack.
+- **Minor versions (`v6.1.0`–`v6.10.0`)** mark feature, content, design, and maintenance releases within the current Go + Cloud Run stack.
 
 ---
 
-## `v6.9.0` — 2026-12-14 *(Current)*
+## `v6.10.0` — 2026-12-15 *(Current)*
+**Platform:** Google Cloud Run (Docker `golang:1.26-alpine`, Cloud Build) | **Stack:** Go 1.26, Gin (release mode), Go `html/template`, Google Cloud Storage, HTML5 UP Editorial
+
+- **`llms.txt` & Companion Markdown Endpoints (`internal/llms.go`, `main.go`, `templates/head-matter.html`):**
+  - Added dynamic `GET`/`HEAD` `/llms.txt` following https://llmstxt.org/ (stays in sync with GCS-synced published posts and incoming host, excluding unpublished/future drafts).
+  - Added `GET`/`HEAD` clean Markdown routes (`/about.md`, `/resume.md`, `/blog/:slug.md`, `/apps/:id/about.md`, `/games/:id/about.md`) with `text/markdown; charset=utf-8`, `X-Content-Type-Options: nosniff`, `Cache-Control`, weak `ETag` (`304`), host allow-listing, and symlink-safe path containment.
+  - Added `<link rel="describedby" href="/llms.txt" />` site-wide and `<link rel="alternate" type="text/markdown" />` on Markdown-backed pages.
+  - Added `-write-llms` generator flag, committed root `llms.txt` snapshot, and copied `robots.txt`, `sitemap.txt`, and `llms.txt` into the image in `Dockerfile`.
+- **Custom Domain (`https://telpirion.com`) & MyHerodotus v2.0.0 Links:**
+  - Updated `defaultSiteHost`, `robots.txt`, `sitemap.txt` (also adding `/games`), `README.md`, and regenerated `llms.txt` to use `https://telpirion.com` now that `telpirion.com` and `www.telpirion.com` are mapped directly to Cloud Run with managed HTTPS.
+  - Updated **My Herodotus** links across `content/about.md`, `content/apps/old.jsonl`, and `content/apps/my-herodotus.md` to https://myherodotus-155166194724.us-west1.run.app/ and refreshed the app write-up for `v2.0.0` (Ancient Guides RAG with Herodotus & Pausanias, guestbook sign-in, tuned Gemma/Gemini available upon request).
+- **Scheduled Blog Publishing & Part 2 Date Sync:**
+  - Added automatic publish-date filtering (`post.date <= today` in `America/Los_Angeles` via embedded `time/tzdata`) and midnight-rollover reload in `startPeriodicBlogSync` so future-dated `published` posts stay hidden until their publish date arrives.
+  - Synced local `content/blog/android-xr-spatial-anchors-unity.md` and `content/blog/manifest.json` date to `2026-12-15` to match `gs://telpirion-com-blog`.
+- **Tests & Release:** Added unit/HTTP tests in `internal/llms_test.go` and `main_test.go`, bumped `cloudbuild.yaml` to `_VERSION: v6.10.0`, rebuilt via Cloud Build, and redeployed Cloud Run `base-image`.
+
+---
+
+## `v6.9.0` — 2026-12-14
 **Platform:** Google Cloud Run (Docker `golang:1.26-alpine`, Cloud Build) | **Stack:** Go 1.26, Gin (release mode), Go `html/template`, Google Cloud Storage, HTML5 UP Editorial
 
 - **Blog Posts:**

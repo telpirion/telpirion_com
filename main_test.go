@@ -10,6 +10,7 @@ import (
 	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"regexp"
 	"strings"
 	"testing"
 	"time"
@@ -515,5 +516,283 @@ func TestGzipMiddleware(t *testing.T) {
 	r.ServeHTTP(recQ0, reqQ0)
 	if got := recQ0.Header().Get("Content-Encoding"); got != "" {
 		t.Errorf("q=0 unexpectedly compressed: %q", got)
+	}
+}
+
+func TestLLMsTxtAndMarkdownEndpoints(t *testing.T) {
+	gin.SetMode(gin.TestMode)
+	r := gin.New()
+	r.Use(gzipMiddleware())
+	r.LoadHTMLGlob("./templates/*.html")
+	r.GET("/llms.txt", llmsTxtHandler)
+	r.HEAD("/llms.txt", llmsTxtHandler)
+	r.GET("/about", aboutHandler)
+	aboutMD := staticMarkdownHandler("./content", "./content/about.md", "About")
+	r.GET("/about.md", aboutMD)
+	r.HEAD("/about.md", aboutMD)
+	r.GET("/resume", resumeHandler)
+	resumeMD := staticMarkdownHandler("./content", "./content/resume.md", "Resume")
+	r.GET("/resume.md", resumeMD)
+	r.HEAD("/resume.md", resumeMD)
+	r.GET("/blog", blogsHandler)
+	r.GET("/blog/:slug", blogHandler)
+	r.HEAD("/blog/:slug", blogHandler)
+	r.GET("/apps/:id/about.md", appAboutMarkdownHandler)
+	r.HEAD("/apps/:id/about.md", appAboutMarkdownHandler)
+	r.GET("/games/:id/about.md", gameAboutMarkdownHandler)
+	r.HEAD("/games/:id/about.md", gameAboutMarkdownHandler)
+	r.GET("/projects", projectsHandler)
+	r.GET("/publications", publicationsHandler)
+
+	blogMu.Lock()
+	prevMeta, prevDict, prevHTML, prevMD, prevVer, prevUI := blogsMetadata, blogsDict, blogsHTML, blogsMarkdown, blogVersion, uiStrings
+	prevAppsDict, prevAppsList, prevGamesDict := appsDict, appsList, gamesDict
+	uiStrings = internal.UIStrings{Title: "telpirion.com"}
+	blogMu.Unlock()
+	t.Cleanup(func() {
+		blogMu.Lock()
+		blogsMetadata, blogsDict, blogsHTML, blogsMarkdown, blogVersion, uiStrings = prevMeta, prevDict, prevHTML, prevMD, prevVer, prevUI
+		appsDict, appsList, gamesDict = prevAppsDict, prevAppsList, prevGamesDict
+		blogMu.Unlock()
+	})
+
+	var err error
+	appsDict, appsList, err = getJSONLItems("./content/apps/old.jsonl")
+	if err != nil {
+		t.Fatalf("getJSONLItems(apps): %v", err)
+	}
+	gamesDict, err = getGamesData("./content/games/manifest.jsonl")
+	if err != nil {
+		t.Fatalf("getGamesData: %v", err)
+	}
+	if err := reloadBlogs(); err != nil {
+		t.Fatalf("reloadBlogs: %v", err)
+	}
+
+	// GET /llms.txt with forwarded HTTPS host.
+	req := httptest.NewRequest(http.MethodGet, "http://telpirion.com/llms.txt", nil)
+	req.Header.Set("X-Forwarded-Proto", "https")
+	rec := httptest.NewRecorder()
+	r.ServeHTTP(rec, req)
+	if rec.Code != http.StatusOK {
+		t.Fatalf("/llms.txt status = %d, want 200", rec.Code)
+	}
+	if got := rec.Header().Get("Content-Type"); got != plainTextContentType {
+		t.Errorf("/llms.txt Content-Type = %q, want %q", got, plainTextContentType)
+	}
+	if got := rec.Header().Get("X-Content-Type-Options"); got != "nosniff" {
+		t.Errorf("/llms.txt X-Content-Type-Options = %q, want nosniff", got)
+	}
+	if got := rec.Header().Get("Cache-Control"); got != blogHTMLCacheControl {
+		t.Errorf("/llms.txt Cache-Control = %q, want %q", got, blogHTMLCacheControl)
+	}
+	etag := rec.Header().Get("ETag")
+	if !strings.HasPrefix(etag, `W/"`) {
+		t.Fatalf("/llms.txt missing weak ETag, got %q", etag)
+	}
+	body := rec.Body.String()
+	if !strings.HasPrefix(body, "# telpirion.com\n\n> ") {
+		t.Errorf("/llms.txt missing H1/blockquote header:\n%s", body)
+	}
+	for _, forbidden := range []string{"service-account-impersonation", "serving-a-minecraft-server-on-google-cloud-in-2025"} {
+		if strings.Contains(body, forbidden) {
+			t.Errorf("/llms.txt leaked unpublished draft %q", forbidden)
+		}
+	}
+
+	// Verify every local Markdown link listed in /llms.txt resolves to 200 text/markdown.
+	linkRe := regexp.MustCompile(`\]\(https://telpirion\.com(/[^)\s]+)\)`)
+	matches := linkRe.FindAllStringSubmatch(body, -1)
+	if len(matches) < 10 {
+		t.Fatalf("expected at least 10 local links in /llms.txt, got %d", len(matches))
+	}
+	for _, m := range matches {
+		p := m[1]
+		if !strings.HasSuffix(p, ".md") {
+			continue
+		}
+		mdRec := httptest.NewRecorder()
+		r.ServeHTTP(mdRec, httptest.NewRequest(http.MethodGet, "https://telpirion.com"+p, nil))
+		if mdRec.Code != http.StatusOK {
+			t.Errorf("GET %s = %d, want 200", p, mdRec.Code)
+		}
+		if got := mdRec.Header().Get("Content-Type"); got != markdownContentType {
+			t.Errorf("GET %s Content-Type = %q, want %q", p, got, markdownContentType)
+		}
+		if got := mdRec.Header().Get("X-Content-Type-Options"); got != "nosniff" {
+			t.Errorf("GET %s X-Content-Type-Options = %q, want nosniff", p, got)
+		}
+	}
+
+	// HEAD /llms.txt returns 200 with empty body and matching Content-Length.
+	headRec := httptest.NewRecorder()
+	headReq := httptest.NewRequest(http.MethodHead, "http://telpirion.com/llms.txt", nil)
+	headReq.Header.Set("X-Forwarded-Proto", "https")
+	r.ServeHTTP(headRec, headReq)
+	if headRec.Code != http.StatusOK || headRec.Body.Len() != 0 {
+		t.Errorf("HEAD /llms.txt status=%d bodyLen=%d", headRec.Code, headRec.Body.Len())
+	}
+	if headRec.Header().Get("Content-Length") != fmt.Sprintf("%d", len(body)) {
+		t.Errorf("HEAD /llms.txt Content-Length=%q, want %d", headRec.Header().Get("Content-Length"), len(body))
+	}
+
+	// Conditional GET /llms.txt returns 304.
+	req304 := httptest.NewRequest(http.MethodGet, "http://telpirion.com/llms.txt", nil)
+	req304.Header.Set("X-Forwarded-Proto", "https")
+	req304.Header.Set("If-None-Match", etag)
+	rec304 := httptest.NewRecorder()
+	r.ServeHTTP(rec304, req304)
+	if rec304.Code != http.StatusNotModified || rec304.Body.Len() != 0 {
+		t.Errorf("conditional /llms.txt status=%d bodyLen=%d", rec304.Code, rec304.Body.Len())
+	}
+
+	// Gzip compression applies to /llms.txt.
+	reqGz := httptest.NewRequest(http.MethodGet, "http://telpirion.com/llms.txt", nil)
+	reqGz.Header.Set("Accept-Encoding", "gzip")
+	recGz := httptest.NewRecorder()
+	r.ServeHTTP(recGz, reqGz)
+	if recGz.Header().Get("Content-Encoding") != "gzip" {
+		t.Errorf("/llms.txt Content-Encoding=%q, want gzip", recGz.Header().Get("Content-Encoding"))
+	}
+
+	// Malicious Host header falls back to defaultSiteHost instead of injecting Markdown/URLs.
+	badReq := httptest.NewRequest(http.MethodGet, "/llms.txt", nil)
+	badReq.Host = "evil.com/x)([boom"
+	badRec := httptest.NewRecorder()
+	r.ServeHTTP(badRec, badReq)
+	if strings.Contains(badRec.Body.String(), "evil.com") || !strings.Contains(badRec.Body.String(), "https://"+defaultSiteHost+"/about.md") {
+		t.Errorf("malicious Host was not sanitized:\n%s", badRec.Body.String())
+	}
+
+	// Drafts, unknown slugs, and unknown app/game IDs return 404 for .md endpoints.
+	for _, missing := range []string{
+		"/blog/service-account-impersonation.md",
+		"/blog/no-such-post.md",
+		"/apps/no-such-app/about.md",
+		"/games/no-such-game/about.md",
+	} {
+		mRec := httptest.NewRecorder()
+		r.ServeHTTP(mRec, httptest.NewRequest(http.MethodGet, missing, nil))
+		if mRec.Code != http.StatusNotFound {
+			t.Errorf("GET %s = %d, want 404", missing, mRec.Code)
+		}
+	}
+
+	// HTML pages expose describedby and alternate Markdown discovery links.
+	blogHTMLRec := httptest.NewRecorder()
+	blogHTMLReq := httptest.NewRequest(http.MethodGet, "http://telpirion.com/blog/decision-made", nil)
+	blogHTMLReq.Header.Set("X-Forwarded-Proto", "https")
+	r.ServeHTTP(blogHTMLRec, blogHTMLReq)
+	htmlBody := blogHTMLRec.Body.String()
+	for _, wantLink := range []string{
+		`<link rel="describedby" type="text/plain" href="/llms.txt" />`,
+		`<link rel="alternate" type="text/markdown" href="https://telpirion.com/blog/decision-made.md" />`,
+	} {
+		if !strings.Contains(htmlBody, wantLink) {
+			t.Errorf("/blog/decision-made missing %s", wantLink)
+		}
+	}
+
+	// Path containment rejects traversal and symlinks escaping the allowed root.
+	root := t.TempDir()
+	outside := t.TempDir()
+	secretFile := filepath.Join(outside, "secret.md")
+	if err := os.WriteFile(secretFile, []byte("secret"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	symlinkFile := filepath.Join(root, "escape.md")
+	if err := os.Symlink(secretFile, symlinkFile); err != nil {
+		t.Fatal(err)
+	}
+	txtFile := filepath.Join(root, "note.txt")
+	if err := os.WriteFile(txtFile, []byte("plain"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	for _, target := range []string{secretFile, filepath.Join(root, "..", filepath.Base(outside), "secret.md"), symlinkFile, txtFile} {
+		rec := httptest.NewRecorder()
+		c, _ := gin.CreateTestContext(rec)
+		c.Request = httptest.NewRequest(http.MethodGet, "/test.md", nil)
+		serveContainedMarkdownFile(c, root, target, "Test")
+		if rec.Code != http.StatusNotFound {
+			t.Errorf("serveContainedMarkdownFile(%q) = %d, want 404", target, rec.Code)
+		}
+	}
+}
+
+func TestDockerfileIncludesRootTextFiles(t *testing.T) {
+	raw, err := os.ReadFile("./Dockerfile")
+	if err != nil {
+		t.Fatalf("read Dockerfile: %v", err)
+	}
+	dockerfile := string(raw)
+	for _, name := range []string{"robots.txt", "sitemap.txt", "llms.txt"} {
+		info, err := os.Stat("./" + name)
+		if err != nil || info.IsDir() || info.Size() == 0 {
+			t.Errorf("expected non-empty file ./%s (err=%v)", name, err)
+		}
+		wantCopy := fmt.Sprintf("COPY %s ./%s", name, name)
+		if !strings.Contains(dockerfile, wantCopy) {
+			t.Errorf("Dockerfile missing %q", wantCopy)
+		}
+	}
+
+	got, err := os.ReadFile("./llms.txt")
+	if err != nil {
+		t.Fatalf("read llms.txt: %v", err)
+	}
+	want, err := renderLocalLLMsTxt("https://" + defaultSiteHost)
+	if err != nil {
+		t.Fatalf("renderLocalLLMsTxt: %v", err)
+	}
+	if string(got) != want {
+		t.Errorf("./llms.txt is out of date; regenerate with `go run . -write-llms`")
+	}
+}
+
+func TestScheduledPublishDateFiltering(t *testing.T) {
+	dir := t.TempDir()
+	sep := strings.Repeat("-", 80)
+	writePost := func(name, slug, state, date string) {
+		t.Helper()
+		content := fmt.Sprintf("title: %s\nslug: %s\nstate: %s\ndate: %s\n%s\nBody.\n", slug, slug, state, date, sep)
+		if err := os.WriteFile(filepath.Join(dir, name), []byte(content), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	writePost("past.md", "past-post", "published", "2026-12-14")
+	writePost("today.md", "today-post", "published", "2026-12-15")
+	writePost("future.md", "future-post", "published", "2026-12-16")
+	writePost("draft.md", "draft-post", "unpublished", "2026-12-14")
+
+	// 2026-12-16T04:00:00Z is 2026-12-15 20:00 PST, so future-post (2026-12-16) stays hidden.
+	nowBeforeMidnightPST := time.Date(2026, 12, 16, 4, 0, 0, 0, time.UTC)
+	snap, err := getBlogsWithNow(dir, nowBeforeMidnightPST)
+	if err != nil {
+		t.Fatalf("getBlogsWithNow: %v", err)
+	}
+	if _, ok := snap.bySlug["past-post"]; !ok {
+		t.Errorf("expected past-post to be visible")
+	}
+	if _, ok := snap.bySlug["today-post"]; !ok {
+		t.Errorf("expected today-post to be visible")
+	}
+	if _, ok := snap.bySlug["future-post"]; ok {
+		t.Errorf("expected future-post to stay hidden before 2026-12-16 PST")
+	}
+	if _, ok := snap.markdown["future-post"]; ok {
+		t.Errorf("expected future-post Markdown not to be cached")
+	}
+	if _, ok := snap.bySlug["draft-post"]; ok {
+		t.Errorf("expected draft-post to stay hidden")
+	}
+
+	// 2026-12-16T08:05:00Z is 2026-12-16 00:05 PST, so future-post becomes visible.
+	nowAfterMidnightPST := time.Date(2026, 12, 16, 8, 5, 0, 0, time.UTC)
+	snap2, err := getBlogsWithNow(dir, nowAfterMidnightPST)
+	if err != nil {
+		t.Fatalf("getBlogsWithNow: %v", err)
+	}
+	if _, ok := snap2.bySlug["future-post"]; !ok {
+		t.Errorf("expected future-post to be visible after midnight PST")
 	}
 }

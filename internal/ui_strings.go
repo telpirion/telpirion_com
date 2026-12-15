@@ -20,6 +20,7 @@ type PageMeta struct {
 	Image         string
 	SiteName      string
 	PublishedTime string
+	MarkdownURL   string
 }
 
 type SidebarConfig struct {

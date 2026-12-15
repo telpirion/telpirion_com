@@ -6,7 +6,7 @@ description:
 slug: android-xr-spatial-anchors-unity-part-2
 image: /images/blog-android-xr-spatial-anchors.jpg
 state: published
-date: 2026-12-14
+date: 2026-12-15
 tags:
 - Android XR
 - Unity

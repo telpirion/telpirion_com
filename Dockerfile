@@ -13,6 +13,9 @@ COPY internal ./internal
 COPY static ./static
 COPY templates ./templates
 COPY favicon.ico ./favicon.ico
+COPY robots.txt ./robots.txt
+COPY sitemap.txt ./sitemap.txt
+COPY llms.txt ./llms.txt
 COPY main.go ./main.go
 
 RUN go build -v -o telpirion_com

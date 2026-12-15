@@ -11,9 +11,13 @@
 		</script>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<link rel="describedby" type="text/plain" href="/llms.txt" />
 		{{ with . }}
 		<meta name="description" content="{{ .Description }}" />
 		<link rel="canonical" href="{{ .URL }}" />
+		{{ if .MarkdownURL }}
+		<link rel="alternate" type="text/markdown" href="{{ .MarkdownURL }}" />
+		{{ end }}
 		<meta property="og:title" content="{{ .Title }}" />
 		<meta property="og:description" content="{{ .Description }}" />
 		<meta property="og:type" content="{{ .Type }}" />

@@ -8,16 +8,23 @@
 	 	Routes in this application:
 	 	/
 		/about
+		/about.md
 		/apps
 		/apps/[id]
+		/apps/[id]/about
+		/apps/[id]/about.md
 		/blog
 		/blog/[slug]
+		/blog/[slug].md
 		/games
 		/games/[id]
 		/games/[id]/about
+		/games/[id]/about.md
+		/llms.txt
 		/projects
 		/publications
 		/resume
+		/resume.md
 */
 package main
 
@@ -28,6 +35,7 @@ import (
 	"crypto/sha256"
 	"encoding/binary"
 	"encoding/json"
+	"flag"
 	"fmt"
 	"html/template"
 	"image"
@@ -45,6 +53,7 @@ import (
 	"strings"
 	"sync"
 	"time"
+	_ "time/tzdata"
 
 	"cloud.google.com/go/storage"
 	minify "github.com/tdewolff/minify/v2"
@@ -56,9 +65,13 @@ import (
 
 const (
 	blogsPageSize        = 10
+	blogTimeZone         = "America/Los_Angeles"
+	defaultSiteHost      = "telpirion.com"
 	imagesCacheControl   = "public, max-age=60, must-revalidate"
 	assetsCacheControl   = "public, max-age=86400"
 	blogHTMLCacheControl = "public, max-age=300, stale-while-revalidate=3600"
+	plainTextContentType = "text/plain; charset=utf-8"
+	markdownContentType  = "text/markdown; charset=utf-8"
 )
 
 var (
@@ -68,6 +81,7 @@ var (
 	blogsMetadata = []internal.BlogMetadata{}
 	blogsDict     = map[string]internal.BlogMetadata{}
 	blogsHTML     = map[string]template.HTML{}
+	blogsMarkdown = map[string]string{}
 	blogVersion   string
 	blogMu        sync.RWMutex
 	blogSyncMu    sync.Mutex
@@ -82,6 +96,14 @@ var (
 )
 
 func main() {
+	writeLLMs := flag.Bool("write-llms", false, "write rendered llms.txt from local content and exit")
+	flag.Parse()
+	if *writeLLMs {
+		if err := writeStaticLLMsTxt("./llms.txt", "https://"+defaultSiteHost); err != nil {
+			log.Fatal(err)
+		}
+		return
+	}
 
 	setup()
 
@@ -93,21 +115,34 @@ func main() {
 	r.StaticFile("/favicon.ico", "./favicon.ico")
 	r.StaticFile("/robots.txt", "./robots.txt")
 	r.StaticFile("/sitemap.txt", "./sitemap.txt")
+	r.GET("/llms.txt", llmsTxtHandler)
+	r.HEAD("/llms.txt", llmsTxtHandler)
 
 	r.GET("/home", homeHandler)
 	r.GET("/", homeHandler)
 	r.GET("/about", aboutHandler)
+	aboutMDHandler := staticMarkdownHandler("./content", "./content/about.md", "About")
+	r.GET("/about.md", aboutMDHandler)
+	r.HEAD("/about.md", aboutMDHandler)
 	r.GET("/apps", appsHandler)
 	r.GET("/apps/:id", appHandler)
 	r.GET("/apps/:id/about", appAboutHandler)
+	r.GET("/apps/:id/about.md", appAboutMarkdownHandler)
+	r.HEAD("/apps/:id/about.md", appAboutMarkdownHandler)
 	r.GET("/blog", blogsHandler)
 	r.GET("/blog/:slug", blogHandler)
+	r.HEAD("/blog/:slug", blogHandler)
 	r.GET("/games", gamesHandler)
 	r.GET("/games/:id", gameHandler)
 	r.GET("games/:id/about", gameAboutHandler)
+	r.GET("/games/:id/about.md", gameAboutMarkdownHandler)
+	r.HEAD("/games/:id/about.md", gameAboutMarkdownHandler)
 	r.GET("/projects", projectsHandler)
 	r.GET("/publications", publicationsHandler)
 	r.GET("/resume", resumeHandler)
+	resumeMDHandler := staticMarkdownHandler("./content", "./content/resume.md", "Resume")
+	r.GET("/resume.md", resumeMDHandler)
+	r.HEAD("/resume.md", resumeMDHandler)
 	r.POST("/search", searchHandler)
 
 	r.NoRoute(func(c *gin.Context) {
@@ -177,7 +212,23 @@ func setup() {
 	minifyGames()
 }
 
-func buildPageMeta(c *gin.Context, title, description, ogType, imagePath, publishedTime string) internal.PageMeta {
+func isValidRequestHost(host string) bool {
+	if len(host) == 0 || len(host) > 255 {
+		return false
+	}
+	for i := 0; i < len(host); i++ {
+		ch := host[i]
+		isAlpha := (ch >= 'a' && ch <= 'z') || (ch >= 'A' && ch <= 'Z')
+		isDigit := ch >= '0' && ch <= '9'
+		isAllowed := isAlpha || isDigit || ch == '.' || ch == '-' || ch == ':' || ch == '[' || ch == ']'
+		if !isAllowed {
+			return false
+		}
+	}
+	return true
+}
+
+func requestOrigin(c *gin.Context) string {
 	scheme := strings.ToLower(strings.TrimSpace(c.GetHeader("X-Forwarded-Proto")))
 	if scheme != "http" && scheme != "https" {
 		if c.Request.TLS != nil {
@@ -190,11 +241,15 @@ func buildPageMeta(c *gin.Context, title, description, ogType, imagePath, publis
 	}
 
 	host := strings.TrimSpace(c.Request.Host)
-	if host == "" || strings.ContainsAny(host, " \t\r\n\"'<>\\") {
-		host = "base-image-jq6kqb2l4q-uw.a.run.app"
+	if !isValidRequestHost(host) {
+		host = defaultSiteHost
 	}
 
-	origin := scheme + "://" + host
+	return scheme + "://" + host
+}
+
+func buildPageMeta(c *gin.Context, title, description, ogType, imagePath, publishedTime string) internal.PageMeta {
+	origin := requestOrigin(c)
 	pageURL := origin + c.Request.URL.Path
 
 	if imagePath == "" {
@@ -295,16 +350,40 @@ func syncBlogsFromBucket(cfg internal.BlogSyncConfig, timeout time.Duration) int
 	return res
 }
 
+func blogToday(now time.Time) string {
+	loc, err := time.LoadLocation(blogTimeZone)
+	if err != nil {
+		loc = time.UTC
+	}
+	return now.In(loc).Format(time.DateOnly)
+}
+
+func isBlogPublishDateReached(rawDate string, now time.Time) bool {
+	trimmed := strings.TrimSpace(rawDate)
+	if trimmed == "" {
+		return true
+	}
+	if _, err := time.Parse(time.DateOnly, trimmed); err != nil {
+		logger.Printf("WARN: unparseable blog date %q; treating as publishable", rawDate)
+		return true
+	}
+	return trimmed <= blogToday(now)
+}
+
 func startPeriodicBlogSync(cfg internal.BlogSyncConfig, timeout, interval time.Duration) {
 	logger.Printf("INFO: scheduling periodic blog sync every %s from gs://%s", interval, cfg.Bucket)
+	lastDate := blogToday(time.Now())
 	go func() {
 		ticker := time.NewTicker(interval)
 		defer ticker.Stop()
 		for range ticker.C {
 			res := syncBlogsFromBucket(cfg, timeout)
-			if res.Downloaded > 0 || res.Removed > 0 {
+			today := blogToday(time.Now())
+			if res.Downloaded > 0 || res.Removed > 0 || today != lastDate {
 				if err := reloadBlogs(); err != nil {
 					logger.Printf("ERROR: failed reloading blogs after periodic sync: %v -- keeping previous in-memory cache", err)
+				} else {
+					lastDate = today
 				}
 			}
 		}
@@ -315,6 +394,7 @@ type blogSnapshot struct {
 	published []internal.BlogMetadata
 	bySlug    map[string]internal.BlogMetadata
 	rendered  map[string]template.HTML
+	markdown  map[string]string
 	version   string
 }
 
@@ -345,6 +425,7 @@ func reloadBlogs() error {
 	blogsMetadata = snap.published
 	blogsDict = snap.bySlug
 	blogsHTML = snap.rendered
+	blogsMarkdown = snap.markdown
 	blogVersion = snap.version
 	uiStrings.Sidebar.Feed.Items = feedItems
 	blogMu.Unlock()
@@ -376,6 +457,162 @@ func getBlogBySlug(slug string) (internal.BlogMetadata, template.HTML, string, b
 	return blog, blogsHTML[slug], blogVersion, ok
 }
 
+func getBlogMarkdownBySlug(slug string) (string, string, bool) {
+	blogMu.RLock()
+	defer blogMu.RUnlock()
+	md, ok := blogsMarkdown[slug]
+	return md, blogVersion, ok
+}
+
+func buildContentETag(contentType, body string) string {
+	h := sha256.New()
+	fmt.Fprintf(h, "%s\x00%s", contentType, body)
+	return fmt.Sprintf(`W/"%x"`, h.Sum(nil)[:8])
+}
+
+func writeTextWithETag(c *gin.Context, contentType, body, etag string) {
+	if etag == "" {
+		etag = buildContentETag(contentType, body)
+	}
+	c.Header("X-Content-Type-Options", "nosniff")
+	if writeBlogNotModified(c, etag) {
+		return
+	}
+	c.Header("ETag", etag)
+	c.Header("Cache-Control", blogHTMLCacheControl)
+	if c.Request.Method == http.MethodHead {
+		c.Header("Content-Type", contentType)
+		c.Header("Content-Length", strconv.Itoa(len(body)))
+		c.Status(http.StatusOK)
+		return
+	}
+	c.Data(http.StatusOK, contentType, []byte(body))
+}
+
+// TODO(security): /llms.txt and the companion *.md routes are intentionally public, read-only endpoints
+// serving published site content only; site-wide rate limiting and CSP headers are tracked separately.
+func llmsTxtHandler(c *gin.Context) {
+	blogMu.RLock()
+	blogs := blogsMetadata
+	title := uiStrings.Title
+	blogMu.RUnlock()
+
+	games := make([]internal.GameMetadata, 0, len(gamesDict))
+	for _, g := range gamesDict {
+		games = append(games, g)
+	}
+	body := internal.RenderLLMsTxt(internal.LLMsData{
+		Origin: requestOrigin(c),
+		Title:  title,
+		Blogs:  blogs,
+		Apps:   appsList,
+		Games:  games,
+	})
+	writeTextWithETag(c, plainTextContentType, body, "")
+}
+
+func renderLocalLLMsTxt(origin string) (string, error) {
+	jsonFile, err := os.ReadFile("./content/strings.json")
+	if err != nil {
+		return "", err
+	}
+	var stringsCfg internal.UIStrings
+	if err := json.Unmarshal(jsonFile, &stringsCfg); err != nil {
+		return "", err
+	}
+	snap, err := getBlogs(blogDir)
+	if err != nil {
+		return "", err
+	}
+	_, apps, err := getJSONLItems("./content/apps/old.jsonl")
+	if err != nil {
+		return "", err
+	}
+	gamesMap, err := getGamesData("./content/games/manifest.jsonl")
+	if err != nil {
+		return "", err
+	}
+	games := make([]internal.GameMetadata, 0, len(gamesMap))
+	for _, g := range gamesMap {
+		games = append(games, g)
+	}
+	return internal.RenderLLMsTxt(internal.LLMsData{
+		Origin: origin,
+		Title:  stringsCfg.Title,
+		Blogs:  snap.published,
+		Apps:   apps,
+		Games:  games,
+	}), nil
+}
+
+func writeStaticLLMsTxt(path, origin string) error {
+	body, err := renderLocalLLMsTxt(origin)
+	if err != nil {
+		return err
+	}
+	return os.WriteFile(path, []byte(body), 0o644)
+}
+
+func serveContainedMarkdownFile(c *gin.Context, rootDir, filePath, heading string) {
+	absRoot, err := filepath.Abs(rootDir)
+	if err != nil {
+		c.String(http.StatusNotFound, "Markdown document not found.")
+		return
+	}
+	realRoot, err := filepath.EvalSymlinks(absRoot)
+	if err != nil {
+		c.String(http.StatusNotFound, "Markdown document not found.")
+		return
+	}
+	absPath, err := filepath.Abs(filePath)
+	if err != nil {
+		c.String(http.StatusNotFound, "Markdown document not found.")
+		return
+	}
+	realPath, err := filepath.EvalSymlinks(absPath)
+	if err != nil || !strings.HasPrefix(realPath, realRoot+string(filepath.Separator)) || !strings.EqualFold(filepath.Ext(realPath), ".md") {
+		c.String(http.StatusNotFound, "Markdown document not found.")
+		return
+	}
+	raw, err := os.ReadFile(realPath)
+	if err != nil {
+		c.String(http.StatusNotFound, "Markdown document not found.")
+		return
+	}
+	trimmed := strings.TrimSpace(string(raw))
+	var body string
+	if h := internal.SanitizeMarkdownInline(heading); h != "" && !strings.HasPrefix(trimmed, "# ") {
+		body = fmt.Sprintf("# %s\n\n%s\n", h, trimmed)
+	} else {
+		body = trimmed + "\n"
+	}
+	writeTextWithETag(c, markdownContentType, body, "")
+}
+
+func staticMarkdownHandler(rootDir, filePath, heading string) gin.HandlerFunc {
+	return func(c *gin.Context) {
+		serveContainedMarkdownFile(c, rootDir, filePath, heading)
+	}
+}
+
+func appAboutMarkdownHandler(c *gin.Context) {
+	app, ok := appsDict[c.Param("id")]
+	if !ok || strings.TrimSpace(app.About) == "" {
+		c.String(http.StatusNotFound, "App not found.")
+		return
+	}
+	serveContainedMarkdownFile(c, "./content/apps", app.About, app.Title)
+}
+
+func gameAboutMarkdownHandler(c *gin.Context) {
+	game, ok := gamesDict[c.Param("id")]
+	if !ok || strings.TrimSpace(game.About) == "" {
+		c.String(http.StatusNotFound, "Game not found.")
+		return
+	}
+	serveContainedMarkdownFile(c, "./content/games", game.About, game.Title)
+}
+
 func homeHandler(c *gin.Context) {
 	blogs := getBlogsSnapshot()
 	if len(blogs) > 2 {
@@ -397,13 +634,15 @@ func aboutHandler(c *gin.Context) {
 	}
 
 	html := internal.Markdown(md)
+	meta := buildPageMeta(c, "About | telpirion.com", uiStrings.Home.AboutMe, "website", "/images/telpirion-tree.png", "")
+	meta.MarkdownURL = strings.TrimRight(meta.URL, "/") + ".md"
 	c.HTML(200, "markdown-info.html", gin.H{
 		"Title":    "About",
 		"Image":    "/images/telpirion-tree.png",
 		"ImageAlt": "AI-generated image of Telperion, tree from the Silmarillion.",
 		"Content":  template.HTML(string(html)),
 		"Sidebar":  getSidebarSnapshot(),
-		"Meta":     buildPageMeta(c, "About | telpirion.com", uiStrings.Home.AboutMe, "website", "/images/telpirion-tree.png", ""),
+		"Meta":     meta,
 	})
 }
 
@@ -449,13 +688,17 @@ func appAboutHandler(c *gin.Context) {
 	}
 
 	html := internal.Markdown(md)
+	meta := buildPageMeta(c, fmt.Sprintf("About %s | telpirion.com", app.Title), app.Description, "website", app.Image, "")
+	if strings.TrimSpace(app.About) != "" {
+		meta.MarkdownURL = strings.TrimRight(meta.URL, "/") + ".md"
+	}
 	c.HTML(200, "markdown-info.html", gin.H{
 		"Title":    fmt.Sprintf("About %s", app.Title),
 		"Image":    app.Image,
 		"ImageAlt": "App thumbnail image",
 		"Content":  template.HTML(string(html)),
 		"Sidebar":  getSidebarSnapshot(),
-		"Meta":     buildPageMeta(c, fmt.Sprintf("About %s | telpirion.com", app.Title), app.Description, "website", app.Image, ""),
+		"Meta":     meta,
 	})
 
 }
@@ -728,12 +971,21 @@ func blogsHandler(c *gin.Context) {
 func blogHandler(c *gin.Context) {
 	id := c.Param("slug")
 	blog, content, version, ok := getBlogBySlug(id)
+	if !ok && strings.HasSuffix(id, ".md") {
+		slug := strings.TrimSuffix(id, ".md")
+		if md, mdVersion, mdOK := getBlogMarkdownBySlug(slug); mdOK {
+			etag := buildBlogETag(mdVersion, "post-md", slug, requestOrigin(c)+"/blog/"+id)
+			writeTextWithETag(c, markdownContentType, md, etag)
+			return
+		}
+	}
 	if !ok {
 		c.String(http.StatusNotFound, "Blog post not found.")
 		return
 	}
 
 	meta := buildPageMeta(c, blog.Title, blog.Description, "article", blog.Image, blog.Date)
+	meta.MarkdownURL = strings.TrimRight(meta.URL, "/") + ".md"
 	etag := buildBlogETag(version, "post", id, meta.URL)
 	if writeBlogNotModified(c, etag) {
 		return
@@ -796,13 +1048,17 @@ func gameAboutHandler(c *gin.Context) {
 	}
 
 	html := internal.Markdown(md)
+	meta := buildPageMeta(c, fmt.Sprintf("About %s | telpirion.com", game.Title), game.Description, "website", game.Image, "")
+	if strings.TrimSpace(game.About) != "" {
+		meta.MarkdownURL = strings.TrimRight(meta.URL, "/") + ".md"
+	}
 	c.HTML(200, "markdown-info.html", gin.H{
 		"Title":    fmt.Sprintf("About %s", game.Title),
 		"Image":    game.Image,
 		"ImageAlt": "Game thumbnail image",
 		"Content":  template.HTML(string(html)),
 		"Sidebar":  getSidebarSnapshot(),
-		"Meta":     buildPageMeta(c, fmt.Sprintf("About %s | telpirion.com", game.Title), game.Description, "website", game.Image, ""),
+		"Meta":     meta,
 	})
 }
 
@@ -848,13 +1104,15 @@ func resumeHandler(c *gin.Context) {
 	if err != nil {
 		log.Fatal(err)
 	}
+	meta := buildPageMeta(c, "Resume | telpirion.com", "Eric Schmidt's software engineering and Developer Relations resume.", "website", "/images/with-artemis.jpeg", "")
+	meta.MarkdownURL = strings.TrimRight(meta.URL, "/") + ".md"
 	c.HTML(200, "markdown-info.html", gin.H{
 		"Title":    "Resume",
 		"Image":    "/images/with-artemis.jpeg",
 		"ImageAlt": "The very best daughter a dad can have.",
 		"Content":  template.HTML(string(html)),
 		"Sidebar":  getSidebarSnapshot(),
-		"Meta":     buildPageMeta(c, "Resume | telpirion.com", "Eric Schmidt's software engineering and Developer Relations resume.", "website", "/images/with-artemis.jpeg", ""),
+		"Meta":     meta,
 	})
 }
 
@@ -1013,9 +1271,14 @@ func decodeWebPDimensions(r io.Reader) (int, int) {
 }
 
 func getBlogs(dir string) (blogSnapshot, error) {
+	return getBlogsWithNow(dir, time.Now())
+}
+
+func getBlogsWithNow(dir string, now time.Time) (blogSnapshot, error) {
 	var published []internal.BlogMetadata
 	bySlug := map[string]internal.BlogMetadata{}
 	rendered := map[string]template.HTML{}
+	markdownDocs := map[string]string{}
 	fileHashes := map[string][32]byte{}
 
 	err := filepath.Walk(dir, func(p string, info os.FileInfo, walkErr error) error {
@@ -1037,7 +1300,7 @@ func getBlogs(dir string) (blogSnapshot, error) {
 			logger.Printf("ERROR: skipping malformed blog file [path=%q]: %v", p, err)
 			return nil
 		}
-		if strings.ToLower(metadata.State) != "published" {
+		if strings.ToLower(metadata.State) != "published" || !isBlogPublishDateReached(metadata.Date, now) {
 			return nil
 		}
 		metadata.Filepath = p
@@ -1048,6 +1311,7 @@ func getBlogs(dir string) (blogSnapshot, error) {
 		// TODO(security): Markdown from the private blog bucket/repo is trusted and rendered via template.HTML.
 		// Add HTML sanitization (e.g., bluemonday) if untrusted authors are ever granted write access.
 		rendered[metadata.Slug] = template.HTML(string(internal.Markdown(body)))
+		markdownDocs[metadata.Slug] = internal.FormatBlogMarkdown(*metadata, body)
 		published = append(published, *metadata)
 		bySlug[metadata.Slug] = *metadata
 		fileHashes[metadata.Slug] = sha256.Sum256(fs)
@@ -1073,6 +1337,7 @@ func getBlogs(dir string) (blogSnapshot, error) {
 		published: published,
 		bySlug:    bySlug,
 		rendered:  rendered,
+		markdown:  markdownDocs,
 		version:   fmt.Sprintf("%x", h.Sum(nil)[:8]),
 	}, nil
 }

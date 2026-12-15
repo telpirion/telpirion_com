@@ -1,8 +1,8 @@
-https://telpirion.com
-https://base-image-155166194724.us-west1.run.app
-https://base-image-155166194724.us-west1.run.app/about
-https://base-image-155166194724.us-west1.run.app/apps
-https://base-image-155166194724.us-west1.run.app/blog
-https://base-image-155166194724.us-west1.run.app/projects
-https://base-image-155166194724.us-west1.run.app/publications
-https://base-image-155166194724.us-west1.run.app/resume
+https://telpirion.com/
+https://telpirion.com/about
+https://telpirion.com/apps
+https://telpirion.com/blog
+https://telpirion.com/games
+https://telpirion.com/projects
+https://telpirion.com/publications
+https://telpirion.com/resume

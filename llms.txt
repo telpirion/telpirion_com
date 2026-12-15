@@ -1,0 +1,52 @@
+# telpirion.com
+
+> Personal portfolio, technical blog, resume, and projects of Eric Schmidt (telpirion), a Senior Developer Relations Engineer at Google working on Android XR, adaptive Android apps, generative AI, and Google Cloud. All opinions expressed are his own.
+
+Markdown-backed pages (About, Resume, blog posts, and app/game write-ups) are also served directly as clean Markdown by appending `.md` to their path.
+
+## Core Pages
+
+- [About](https://telpirion.com/about.md): Background on Eric Schmidt, the origin of the name "Telpirion," and how this site is built and hosted.
+- [Resume](https://telpirion.com/resume.md): Full resume covering Android XR, adaptive Android apps, generative AI and LLM evaluations, and Google Cloud.
+- [Blog](https://telpirion.com/blog): Index of published technical blog posts, sorted newest first.
+- [Projects](https://telpirion.com/projects): Portfolio of public Android XR, Android, generative AI, and Google Cloud engineering and DevRel projects.
+- [Patents & Publications](https://telpirion.com/publications): Allowed U.S. patent application (US20260134794A1) and published technical articles.
+
+## Blog Posts
+
+- [Adding spatial anchors to a Unity Android XR app from first principles (Part 2)](https://telpirion.com/blog/android-xr-spatial-anchors-unity-part-2.md): Extend the blank-project Unity 6 surface scanner with numbered surfaces, a world-space dropdown, and centered, plane-attached spatial anchors on XREAL AURA wired XR glasses. (2026-12-15)
+- [Things I learned today: what is glTF and why should you care](https://telpirion.com/blog/til-what-is-gltf.md): A quick, plain-language look at the 3D file format that keeps popping up across Android XR, Jetpack XR, and game engines. (2026-12-14)
+- [Building an Android XR surface scanner in Unity from first principles (Part 1)](https://telpirion.com/blog/android-xr-surface-scanner-unity-part-1.md): Go from a blank Unity 6 Universal Render Pipeline (URP) project to live table and wall mesh overlays with hands-first interaction on XREAL AURA wired XR glasses, building each OpenXR layer from first principles. (2026-12-11)
+- [Brainstorming Android XR CUJs with Gemini](https://telpirion.com/blog/brainstorming-android-xr-cujs-with-gemini.md): Getting past the blank-page problem by using Gemini notes in Google Meet to interview an Android XR subject-matter expert and turn the transcript into concrete developer CUJs. (2026-12-08)
+- [Building a Statistics Practice Exam with Gemini](https://telpirion.com/blog/building-statistics-practice-exam-with-gemini.md): How I used Gemini to turn my statistics notes, readings, and practice problems into an interactive practice exam web app. (2026-12-06)
+- [Joining the Android XR DevRel Team](https://telpirion.com/blog/joining-android-xr-devrel.md): From philosophy and classical languages to building 3D prototypes in Unity, Unreal Engine, and Godot on the Android XR DevRel team. (2026-12-03)
+- [Android Bench: Benchmarking LLMs for Android Development](https://telpirion.com/blog/android-bench-llm-benchmark.md): Highlighting Android Bench, an open source project measuring Android coding tasks across LLMs and frontier models, and its transition to the Harbor framework. (2026-07-10)
+- [Google I/O 2026: Building Adaptive Apps with AI](https://telpirion.com/blog/google-io-2026-adaptive-apps-with-ai.md): My Google I/O 2026 interview with Meghan Mehta about adaptive Android apps and how to build them with AI. (2026-06-08)
+- [Migrating my Android app to Jetpack Compose](https://telpirion.com/blog/migrating-to-jetpack-compose.md): I fell in love with how quickly I built a beautiful user interface for my Android app using Jetpack Compose. (2025-08-25)
+- [Building a code generation system with ADK](https://telpirion.com/blog/building-code-generation-system-with-adk.md): Recently, Google released an Agent Development Kit (ADK) to assist developers when creating agentic generative AI applications. In this second blog post on the ADK, I'll try to build a code generation system. (2025-06-06)
+- [Learning the Agent Development Kit](https://telpirion.com/blog/getting-started-with-google-agent-development-kit-adk.md): Recently, Google released an Agent Development Kit (ADK) to assist developers when creating agentic generative AI applications. Here I kick the tires on the ADK to see what it's all about. (2025-05-30)
+- [I made a decision!](https://telpirion.com/blog/decision-made.md): Behold, my new personal portfolio! Now with more Go, cleaner design, and server-side templating. (2025-05-16)
+- [Decisions are hard.](https://telpirion.com/blog/deciding-on-new-site-platform.md): Technical decisions are hard. When you have so many choices and n-number requirements ... it's hard to decide. Here I weigh the pros and cons of various site platforms. (2025-05-09)
+
+## Apps
+
+- [My Herodotus](https://telpirion.com/apps/app-my-herodotus/about.md): Get travel recommendations from an AI-powered web application.
+- [Latin Reader for Android](https://telpirion.com/apps/app-latin-reader-android/about.md): Read one of several classical works in the original Latin on your Android device.
+- [Latin Reader for Windows](https://telpirion.com/apps/app-latin-reader-windows/about.md): Read one of several classical works in the original Latin on your Windows 10, Windows 8.1, or Windows Phone 8.1 device.
+
+## Games
+
+- [Conway's Game of Life](https://telpirion.com/games/game-conway/about.md): Build a colony of microbes that survives from one generation to the next.
+- [Space Marauders](https://telpirion.com/games/game-marauders/about.md): A game in the spirit of Space Invaders. Made with P5.js.
+- [Snake](https://telpirion.com/games/game-snake/about.md): Another classic game, Snake. Made with P5.js.
+- [Vikings!!!](https://telpirion.com/games/game-vikings/about.md): Vikings!!! is a simple platformer. It uses a physics engine of my own design and code.
+- [Yahtzy](https://telpirion.com/games/game-yahtzy/about.md): Roll five dice and try to make three-of-a-kind, a full house, or even a Yahtzy!
+
+## Profiles & Source
+
+- [GitHub](https://github.com/telpirion): Open-source repositories, samples, and contributions.
+- [Site Source](https://github.com/telpirion/telpirion_com): Source code and release history for telpirion.com (Go and Gin on Cloud Run).
+- [LinkedIn](https://www.linkedin.com/in/eric-schmidt-692640/): Professional profile and primary contact channel.
+- [Stack Overflow](https://stackoverflow.com/users/2494271/eric-schmidt): Developer Q&A profile.
+- [YouTube](https://www.youtube.com/@telpir): Videos and demos.
+- [Instagram](https://www.instagram.com/telpirion/): Personal social profile (@telpirion).
