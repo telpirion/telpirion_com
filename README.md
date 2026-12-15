@@ -6,8 +6,8 @@
  copyright  Eric Schmidt
 -->
 
-[![Go build](https://github.com/telpirion/telpirion_com/actions/workflows/go.yml/badge.svg)](https://github.com/telpirion/MyHerodotus/actions/workflows/go.yml)
-[![Docker build](https://github.com/telpirion/telpirion_com/actions/workflows/docker.yml/badge.svg)](https://github.com/telpirion/MyHerodotus/actions/workflows/docker.yml)
+[![Go build](https://github.com/telpirion/telpirion_com/actions/workflows/go.yml/badge.svg)](https://github.com/telpirion/telpirion_com/actions/workflows/go.yml)
+[![Docker build](https://github.com/telpirion/telpirion_com/actions/workflows/docker.yml/badge.svg)](https://github.com/telpirion/telpirion_com/actions/workflows/docker.yml)
 
 # telpirion.com
 
