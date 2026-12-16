@@ -10,7 +10,16 @@ All notable versions of **telpirion.com** (and its predecessor, **Shamepile Soft
 
 ---
 
-## `v6.10.0` — 2026-12-15 *(Current)*
+## `v6.10.1` — 2026-12-16 *(Current)*
+**Platform:** Google Cloud Run (Docker `golang:1.26-alpine`, Cloud Build) | **Stack:** Go 1.26, Gin (release mode), Go `html/template`, Google Cloud Storage, HTML5 UP Editorial
+
+- **Security & Dependencies (`go.mod`, `go.sum`):** Upgraded `github.com/gomarkdown/markdown` from `v0.0.0-20250311123330-531bef5e742b` to `v0.0.0-20260724235538-61af6e1e6971` to resolve high-severity Dependabot alerts #202 (`GHSA-cv23-7vc5-jfh7` / `CVE-2026-102941`, `parser.IsSafeURL` panic on short URLs) and #187 (`GHSA-77fj-vx54-gvh7` / `CVE-2026-40890`, `SmartypantsRenderer` out-of-bounds read/panic).
+- **Docs (`README.md`):** Pointed both GitHub Actions badge click-through URLs to `telpirion/telpirion_com`.
+- **Release & Build:** Updated `cloudbuild.yaml` to `_VERSION: v6.10.1`, rebuilt via Cloud Build, and redeployed Cloud Run `base-image`.
+
+---
+
+## `v6.10.0` — 2026-12-15
 **Platform:** Google Cloud Run (Docker `golang:1.26-alpine`, Cloud Build) | **Stack:** Go 1.26, Gin (release mode), Go `html/template`, Google Cloud Storage, HTML5 UP Editorial
 
 - **`llms.txt` & Companion Markdown Endpoints (`internal/llms.go`, `main.go`, `templates/head-matter.html`):**
