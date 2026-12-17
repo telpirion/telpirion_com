@@ -6,11 +6,28 @@ All notable versions of **telpirion.com** (and its predecessor, **Shamepile Soft
 
 - **Major versions (`v1.0.0`–`v6.0.0`)** mark fundamental changes to the hosting platform (Static Hosting, Firebase Hosting, Google App Engine, Google Cloud Run) and/or core technology stack (AngularJS, Angular + Python, Go & Gin, Go `html/template`).
 - **Pre-`telpirion.com` versions (`v0.1.0`–`v0.4.0`)** document the four *Shamepile Software* architectures (2014–2016) recovered from [Software Heritage](https://archive.softwareheritage.org/browse/snapshot/9652fed711313123377d0a63e6b264f7d94515e5/log/?origin_url=https://github.com/telpirion/shamepilesoftware) and archived on `archive/shamepilesoftware-*` branches.
-- **Minor versions (`v6.1.0`–`v6.10.0`)** mark feature, content, design, and maintenance releases within the current Go + Cloud Run stack.
+- **Minor versions (`v6.1.0`–`v6.11.0`)** mark feature, content, design, and maintenance releases within the current Go + Cloud Run stack.
 
 ---
 
-## `v6.10.1` — 2026-12-16 *(Current)*
+## `v6.11.0` — 2026-12-17 *(Current)*
+**Platform:** Google Cloud Run (Docker `golang:1.26-alpine`, Cloud Build) | **Stack:** Go 1.26, Gin (release mode), Go `html/template`, Google Cloud Storage, HTML5 UP Editorial
+
+- **Yahtzy Bug Fixes & Rules Engine (`content/games/yahtzy/src/utilities.js`, `game.js`):**
+  - Fixed Small Straight false positives (replacing `SMSTRAIGHT_PATTERN` with a consecutive unique-face run check), enforced strict `[3, 2]` Full House validation, rejected unrolled/invalid (`0`) dice from scoring, eliminated in-place dice mutation, and added `Chance` directly to `validateRoll`.
+  - Corrected the upper-section bonus from `+75` to standard `+35` at `>= 63`, locked scored categories (`closed`), enforced single active selection, added per-turn `hasRolled` and read-only `rolls`/`turns` guards, matched the opponent count to 3 (down from 4), and separated `playOpponentsTurn()` from a pure, bounds-checked `getOpponentsScore()`.
+- **Yahtzy Expected-Value AI (`content/games/yahtzy/src/robot.js`, `game.js`):**
+  - Replaced the single-roll random-sum `Robot` with a full 13-turn, up-to-3-roll AI backed by lazily precomputed 252-state / 462-kept-subset exact transition tables using `utilities.scoreRoll`, tracking all 13 categories and the `+35` upper bonus with early stop on holding all 5 dice.
+  - Added three selectable difficulty tiers (`easy`, `medium` default, `hard` exact 2-reroll Bellman DP with category reservation values and smooth upper-bonus tracking) and support for `0–3` opponents.
+- **Yahtzy Editorial UI & Promo Art (`content/games/yahtzy/`, `templates/game.html`, `images/yahtzy-promo.jpg`, `content/games/manifest.jsonl`):**
+  - Removed the legacy jQuery 3.3.1 CDN dependency, `innerHTML`/`.html()`, `alert()`, and broken `Assets/Die_1.png` SVG resets in favor of vanilla JS with `createElementNS`, `textContent`, and `replaceChildren()`.
+  - Rebuilt the interface in a responsive two-column CSS Grid matching the site's `Open Sans` / `Roboto Slab` Editorial palette, with a slate dice tray, animated SVG dice buttons with `HELD` badges, live scorecard previews, `0/63` upper-bonus progress bar, side-by-side `You | P2 | P3 | P4` scorecard, ranked live standings, per-turn AI recap, winner summary card, keyboard shortcuts (`R`, `1–5`, `Enter`, double-click), and an inline mid-game confirmation bar for settings changes.
+  - Added new `512×512` Yahtzy tabletop promo art (`images/yahtzy-promo.jpg`, replacing `images/yahtzy-promo.png`), updated `yahtzy.md`, resized the game iframe wrapper in `templates/game.html` (`840px`) with `?v=4` cache busting to remove the desktop double scrollbar, and regenerated `static/{js,css,html}/game-yahtzy.*`.
+- **Release & Build:** Updated `cloudbuild.yaml` to `_VERSION: v6.11.0`, rebuilt via Cloud Build, and redeployed Cloud Run `base-image`.
+
+---
+
+## `v6.10.1` — 2026-12-16
 **Platform:** Google Cloud Run (Docker `golang:1.26-alpine`, Cloud Build) | **Stack:** Go 1.26, Gin (release mode), Go `html/template`, Google Cloud Storage, HTML5 UP Editorial
 
 - **Security & Dependencies (`go.mod`, `go.sum`):** Upgraded `github.com/gomarkdown/markdown` from `v0.0.0-20250311123330-531bef5e742b` to `v0.0.0-20260724235538-61af6e1e6971` to resolve high-severity Dependabot alerts #202 (`GHSA-cv23-7vc5-jfh7` / `CVE-2026-102941`, `parser.IsSafeURL` panic on short URLs) and #187 (`GHSA-77fj-vx54-gvh7` / `CVE-2026-40890`, `SmartypantsRenderer` out-of-bounds read/panic).

@@ -2,7 +2,7 @@
 <html lang="en">
 <!--
     Yahtzy emulator
-    Version 1.0
+    Version 2.0
     Eric Schmidt
 -->
 
@@ -10,127 +10,288 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Yahtzy</title>
-    <script src="https://code.jquery.com/jquery-3.3.1.min.js"></script>
-    <link rel="stylesheet" href="/assets/css/game-yahtzy.css">
-    <script src="/assets/js/game-yahtzy.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&display=swap" rel="stylesheet">
+    <!-- TODO(security): Google Fonts serves user-agent-specific CSS, so SRI cannot be pinned; restrict style-src/font-src via CSP when adding HTTP security headers. -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:400,600,700|Roboto+Slab:400,700&amp;display=swap">
+    <link rel="stylesheet" href="/assets/css/game-yahtzy.css?v=4">
+    <script src="/assets/js/game-yahtzy.js?v=4" defer></script>
 </head>
 
 <body>
-    <div class="yahtzy page">
-        <h1 style="font-family: 'Alfa Slab One', serif;">Yahtzy</h1>
-        <div class="content-root">
-            <div class="spacer"></div>
-            <div class="game-frame">
-                <div class="categories">
-                    <div class="cat-upper">
-                        <svg class="cat borderBlack Ones">
-                            <g class="canvas">
-                                <circle r="10" cx="37" cy="37"></circle>
-                            </g>
-                        </svg>
-                        <svg class="cat borderBlack Twos">
-                            <g class="canvas">
-                                <circle r="10" cx="15" cy="15"></circle>
-                                <circle r="10" cx="60" cy="60"></circle>
-                            </g>
-                        </svg>
-                        <svg class="cat borderBlack Threes">
-                            <g class="canvas">
-                                <circle r="10" cx="15" cy="15"></circle>
-                                <circle r="10" cx="37" cy="37"></circle>
-                                <circle r="10" cx="60" cy="60"></circle>
-                            </g>
-                        </svg>
-                        <svg class="cat borderBlack Fours">
-                            <g class="canvas">
-                                <circle r="10" cx="15" cy="15"></circle>
-                                <circle r="10" cx="15" cy="60"></circle>
-                                <circle r="10" cx="60" cy="15"></circle>
-                                <circle r="10" cx="60" cy="60"></circle>
-                            </g>
-                        </svg>
-                        <svg class="cat borderBlack Fives">
-                            <g class="canvas">
-                                <circle r="10" cx="15" cy="15"></circle>
-                                <circle r="10" cx="15" cy="60"></circle>
-                                <circle r="10" cx="37" cy="37"></circle>
-                                <circle r="10" cx="60" cy="15"></circle>
-                                <circle r="10" cx="60" cy="60"></circle>
-                            </g>
-                        </svg>
-                        <svg class="cat borderBlack Sixes">
-                            <g class="canvas">
-                                <circle r="10" cx="15" cy="15"></circle>
-                                <circle r="10" cx="15" cy="60"></circle>
-                                <circle r="10" cx="15" cy="37"></circle>
-                                <circle r="10" cx="60" cy="15"></circle>
-                                <circle r="10" cx="60" cy="60"></circle>
-                                <circle r="10" cx="60" cy="37"></circle>
-                            </g>
-                        </svg>
-                    </div>
-                    <div class="cat-lower">
-                        <div class="cat borderBlack ThreeKind"><span>Three of a Kind</span></div>
-                        <div class="cat borderBlack FourKind"><span>Four of a Kind</span></div>
-                        <div class="cat borderBlack Small"><span>Small Straight</span></div>
-                        <div class="cat borderBlack Large"><span>Large Straight</span></div>
-                        <div class="cat borderBlack FullHouse"><span>Full House</span></div>
-                        <div class="cat borderBlack Chance"><span>Chance</span></div>
-                    </div>
-                    <div class="yahtzee">
-                        <div class="cat borderBlack Yahtzee">Yahtzy!</div>
-                    </div>
-                </div>
-                <div class="scoring">
-                    Score<br /><br />
-                    <div class="score">
-                        Your score: 0<br />
-                        Player 2: 0<br />
-                        Player 3: 0<br />
-                        Player 4: 0<br />
-                    </div><br />
-                    <div class="bonus">Bonus achieved!</div><br />
-                    <div class="game-over">Game over</div>
-                    <div class="output"></div>
-                </div>
-                <div class="dice">
-                    <svg class="die borderBlack A">
-                        <g class="canvas">
-                            <circle r="10" cx="37" cy="37"></circle>
-                        </g>
-                    </svg>
-                    <svg class="die borderBlack B">
-                        <g class="canvas">
-                            <circle r="10" cx="37" cy="37"></circle>
-                        </g>
-                    </svg>
-                    <svg class="die borderBlack C">
-                        <g class="canvas">
-                            <circle r="10" cx="37" cy="37"></circle>
-                        </g>
-                    </svg>
-                    <svg class="die borderBlack D">
-                        <g class="canvas">
-                            <circle r="10" cx="37" cy="37"></circle>
-                        </g>
-                    </svg>
-                    <svg class="die borderBlack E">
-                        <g class="canvas">
-                            <circle r="10" cx="37" cy="37"></circle>
-                        </g>
-                    </svg>
-                </div>
-                <div class="controls">
-                    <button class="button primary" id="reset">Reset</button>
-                    <button class="button" id="enter">Enter</button>
-                    <button class="button" id="roll">Roll</button>
-                </div>
+    <main class="yahtzy-app">
+        <header class="yahtzy-header">
+            <div class="title-group">
+                <h1>Yahtzy</h1>
+                <span class="turn-pill" id="turn-pill">Turn 1 of 13</span>
+            </div>
+            <div class="match-settings" aria-label="Match settings">
+                <label class="setting-field" for="opponent-count">
+                    <span>Opponents</span>
+                    <select id="opponent-count" name="opponent-count">
+                        <option value="0">Solo (0)</option>
+                        <option value="1">1 AI</option>
+                        <option value="2">2 AI</option>
+                        <option value="3" selected>3 AI</option>
+                    </select>
+                </label>
+                <label class="setting-field" for="ai-difficulty">
+                    <span>Difficulty</span>
+                    <select id="ai-difficulty" name="ai-difficulty">
+                        <option value="easy">Easy</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="hard">Hard</option>
+                    </select>
+                </label>
+                <button class="btn btn-secondary" id="reset" type="button">New Game</button>
+            </div>
+        </header>
+
+        <div class="confirm-bar" id="confirm-bar" role="alert" hidden>
+            <span class="confirm-text" id="confirm-text">Changing match settings starts a new game.</span>
+            <div class="confirm-actions">
+                <button class="btn btn-primary btn-small" id="confirm-apply" type="button">Start New Game</button>
+                <button class="btn btn-secondary btn-small" id="confirm-cancel" type="button">Cancel</button>
             </div>
         </div>
-    </div>
+
+        <div class="yahtzy-layout">
+            <section class="play-column" aria-label="Dice tray and match status">
+                <div class="dice-tray">
+                    <div class="tray-meta">
+                        <div class="rolls-indicator">
+                            <span id="rolls-text">Rolls left: 3</span>
+                            <span class="roll-dots" id="roll-dots" aria-hidden="true">
+                                <span class="roll-dot active"></span>
+                                <span class="roll-dot active"></span>
+                                <span class="roll-dot active"></span>
+                            </span>
+                        </div>
+                        <span class="tray-hint">Keys: R roll · 1–5 hold · Enter score</span>
+                    </div>
+
+                    <div class="dice" role="group" aria-label="Five dice">
+                        <button type="button" class="die borderBlack unrolled" data-die="0" aria-pressed="false" aria-label="Die 1: not rolled">
+                            <svg class="die-svg" viewBox="0 0 100 100" aria-hidden="true"><g class="canvas"></g></svg>
+                            <span class="held-badge" aria-hidden="true">Held</span>
+                        </button>
+                        <button type="button" class="die borderBlack unrolled" data-die="1" aria-pressed="false" aria-label="Die 2: not rolled">
+                            <svg class="die-svg" viewBox="0 0 100 100" aria-hidden="true"><g class="canvas"></g></svg>
+                            <span class="held-badge" aria-hidden="true">Held</span>
+                        </button>
+                        <button type="button" class="die borderBlack unrolled" data-die="2" aria-pressed="false" aria-label="Die 3: not rolled">
+                            <svg class="die-svg" viewBox="0 0 100 100" aria-hidden="true"><g class="canvas"></g></svg>
+                            <span class="held-badge" aria-hidden="true">Held</span>
+                        </button>
+                        <button type="button" class="die borderBlack unrolled" data-die="3" aria-pressed="false" aria-label="Die 4: not rolled">
+                            <svg class="die-svg" viewBox="0 0 100 100" aria-hidden="true"><g class="canvas"></g></svg>
+                            <span class="held-badge" aria-hidden="true">Held</span>
+                        </button>
+                        <button type="button" class="die borderBlack unrolled" data-die="4" aria-pressed="false" aria-label="Die 5: not rolled">
+                            <svg class="die-svg" viewBox="0 0 100 100" aria-hidden="true"><g class="canvas"></g></svg>
+                            <span class="held-badge" aria-hidden="true">Held</span>
+                        </button>
+                    </div>
+
+                    <div class="controls">
+                        <button class="btn btn-primary" id="roll" type="button">Roll Dice</button>
+                        <button class="btn btn-enter" id="enter" type="button">Score Selected</button>
+                    </div>
+                </div>
+
+                <div class="output" role="status" aria-live="polite"></div>
+
+                <section class="card game-over" aria-live="polite" hidden>
+                    <div class="game-over-header">
+                        <span class="game-over-eyebrow">Game Over</span>
+                        <h2 id="winner-heading">Final Standings</h2>
+                    </div>
+                    <ol class="winner-list" id="winner-list"></ol>
+                    <button class="btn btn-primary" id="play-again" type="button">Play Again</button>
+                </section>
+
+                <section class="card standings-card" aria-label="Standings">
+                    <div class="card-heading">
+                        <h2>Standings</h2>
+                        <span class="difficulty-badge" id="difficulty-badge">Medium AI</span>
+                    </div>
+                    <div class="score" id="standings-list"></div>
+                </section>
+
+                <section class="card ai-log-card" id="ai-log-card" aria-label="Last opponent turn" hidden>
+                    <div class="card-heading">
+                        <h2>Last Opponent Turn</h2>
+                    </div>
+                    <div class="ai-log" aria-live="polite"></div>
+                </section>
+            </section>
+
+            <section class="scorecard-column" aria-label="Scorecard">
+                <div class="card scorecard-card">
+                    <table class="scorecard-table">
+                        <thead>
+                            <tr>
+                                <th scope="col" class="col-category">Category</th>
+                                <th scope="col" class="col-player" id="player-col-heading">You</th>
+                                <th scope="col" class="col-opp" data-opp-col="0">P2</th>
+                                <th scope="col" class="col-opp" data-opp-col="1">P3</th>
+                                <th scope="col" class="col-opp" data-opp-col="2">P4</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="section-row">
+                                <th scope="colgroup" colspan="5">Upper Section</th>
+                            </tr>
+                            <tr class="cat-row" data-category="Ones">
+                                <th scope="row" class="cat-label">
+                                    <svg class="mini-die" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="10"/></svg>
+                                    <span>Ones</span>
+                                </th>
+                                <td class="col-player"><button type="button" class="cat borderBlack" data-category="Ones" aria-pressed="false" aria-label="Ones">—</button></td>
+                                <td class="col-opp opp-cell" data-opp-col="0" data-opp-cat="0:Ones">·</td>
+                                <td class="col-opp opp-cell" data-opp-col="1" data-opp-cat="1:Ones">·</td>
+                                <td class="col-opp opp-cell" data-opp-col="2" data-opp-cat="2:Ones">·</td>
+                            </tr>
+                            <tr class="cat-row" data-category="Twos">
+                                <th scope="row" class="cat-label">
+                                    <svg class="mini-die" viewBox="0 0 100 100" aria-hidden="true"><circle cx="28" cy="28" r="10"/><circle cx="72" cy="72" r="10"/></svg>
+                                    <span>Twos</span>
+                                </th>
+                                <td class="col-player"><button type="button" class="cat borderBlack" data-category="Twos" aria-pressed="false" aria-label="Twos">—</button></td>
+                                <td class="col-opp opp-cell" data-opp-col="0" data-opp-cat="0:Twos">·</td>
+                                <td class="col-opp opp-cell" data-opp-col="1" data-opp-cat="1:Twos">·</td>
+                                <td class="col-opp opp-cell" data-opp-col="2" data-opp-cat="2:Twos">·</td>
+                            </tr>
+                            <tr class="cat-row" data-category="Threes">
+                                <th scope="row" class="cat-label">
+                                    <svg class="mini-die" viewBox="0 0 100 100" aria-hidden="true"><circle cx="28" cy="28" r="10"/><circle cx="50" cy="50" r="10"/><circle cx="72" cy="72" r="10"/></svg>
+                                    <span>Threes</span>
+                                </th>
+                                <td class="col-player"><button type="button" class="cat borderBlack" data-category="Threes" aria-pressed="false" aria-label="Threes">—</button></td>
+                                <td class="col-opp opp-cell" data-opp-col="0" data-opp-cat="0:Threes">·</td>
+                                <td class="col-opp opp-cell" data-opp-col="1" data-opp-cat="1:Threes">·</td>
+                                <td class="col-opp opp-cell" data-opp-col="2" data-opp-cat="2:Threes">·</td>
+                            </tr>
+                            <tr class="cat-row" data-category="Fours">
+                                <th scope="row" class="cat-label">
+                                    <svg class="mini-die" viewBox="0 0 100 100" aria-hidden="true"><circle cx="28" cy="28" r="10"/><circle cx="72" cy="28" r="10"/><circle cx="28" cy="72" r="10"/><circle cx="72" cy="72" r="10"/></svg>
+                                    <span>Fours</span>
+                                </th>
+                                <td class="col-player"><button type="button" class="cat borderBlack" data-category="Fours" aria-pressed="false" aria-label="Fours">—</button></td>
+                                <td class="col-opp opp-cell" data-opp-col="0" data-opp-cat="0:Fours">·</td>
+                                <td class="col-opp opp-cell" data-opp-col="1" data-opp-cat="1:Fours">·</td>
+                                <td class="col-opp opp-cell" data-opp-col="2" data-opp-cat="2:Fours">·</td>
+                            </tr>
+                            <tr class="cat-row" data-category="Fives">
+                                <th scope="row" class="cat-label">
+                                    <svg class="mini-die" viewBox="0 0 100 100" aria-hidden="true"><circle cx="28" cy="28" r="10"/><circle cx="72" cy="28" r="10"/><circle cx="50" cy="50" r="10"/><circle cx="28" cy="72" r="10"/><circle cx="72" cy="72" r="10"/></svg>
+                                    <span>Fives</span>
+                                </th>
+                                <td class="col-player"><button type="button" class="cat borderBlack" data-category="Fives" aria-pressed="false" aria-label="Fives">—</button></td>
+                                <td class="col-opp opp-cell" data-opp-col="0" data-opp-cat="0:Fives">·</td>
+                                <td class="col-opp opp-cell" data-opp-col="1" data-opp-cat="1:Fives">·</td>
+                                <td class="col-opp opp-cell" data-opp-col="2" data-opp-cat="2:Fives">·</td>
+                            </tr>
+                            <tr class="cat-row" data-category="Sixes">
+                                <th scope="row" class="cat-label">
+                                    <svg class="mini-die" viewBox="0 0 100 100" aria-hidden="true"><circle cx="28" cy="26" r="10"/><circle cx="72" cy="26" r="10"/><circle cx="28" cy="50" r="10"/><circle cx="72" cy="50" r="10"/><circle cx="28" cy="74" r="10"/><circle cx="72" cy="74" r="10"/></svg>
+                                    <span>Sixes</span>
+                                </th>
+                                <td class="col-player"><button type="button" class="cat borderBlack" data-category="Sixes" aria-pressed="false" aria-label="Sixes">—</button></td>
+                                <td class="col-opp opp-cell" data-opp-col="0" data-opp-cat="0:Sixes">·</td>
+                                <td class="col-opp opp-cell" data-opp-col="1" data-opp-cat="1:Sixes">·</td>
+                                <td class="col-opp opp-cell" data-opp-col="2" data-opp-cat="2:Sixes">·</td>
+                            </tr>
+                            <tr class="summary-row upper-progress-row">
+                                <th scope="row" class="cat-label summary-label">
+                                    <span>Upper Subtotal</span>
+                                    <div class="bonus-track" id="bonus-progress" role="progressbar" aria-valuemin="0" aria-valuemax="63" aria-valuenow="0" aria-label="Upper section bonus progress">
+                                        <div class="bonus-fill" id="bonus-fill"></div>
+                                    </div>
+                                </th>
+                                <td class="col-player summary-val" id="player-upper">0/63</td>
+                                <td class="col-opp summary-val" data-opp-col="0" data-opp-upper="0">0</td>
+                                <td class="col-opp summary-val" data-opp-col="1" data-opp-upper="1">0</td>
+                                <td class="col-opp summary-val" data-opp-col="2" data-opp-upper="2">0</td>
+                            </tr>
+                            <tr class="summary-row bonus-row">
+                                <th scope="row" class="cat-label summary-label">
+                                    <span>Bonus (63+)</span>
+                                    <span class="bonus" id="bonus-badge" hidden>+35 earned!</span>
+                                </th>
+                                <td class="col-player summary-val" id="player-bonus">0</td>
+                                <td class="col-opp summary-val" data-opp-col="0" data-opp-bonus="0">—</td>
+                                <td class="col-opp summary-val" data-opp-col="1" data-opp-bonus="1">—</td>
+                                <td class="col-opp summary-val" data-opp-col="2" data-opp-bonus="2">—</td>
+                            </tr>
+
+                            <tr class="section-row">
+                                <th scope="colgroup" colspan="5">Lower Section</th>
+                            </tr>
+                            <tr class="cat-row" data-category="ThreeKind">
+                                <th scope="row" class="cat-label"><span>Three of a Kind</span></th>
+                                <td class="col-player"><button type="button" class="cat borderBlack" data-category="ThreeKind" aria-pressed="false" aria-label="Three of a Kind">—</button></td>
+                                <td class="col-opp opp-cell" data-opp-col="0" data-opp-cat="0:ThreeKind">·</td>
+                                <td class="col-opp opp-cell" data-opp-col="1" data-opp-cat="1:ThreeKind">·</td>
+                                <td class="col-opp opp-cell" data-opp-col="2" data-opp-cat="2:ThreeKind">·</td>
+                            </tr>
+                            <tr class="cat-row" data-category="FourKind">
+                                <th scope="row" class="cat-label"><span>Four of a Kind</span></th>
+                                <td class="col-player"><button type="button" class="cat borderBlack" data-category="FourKind" aria-pressed="false" aria-label="Four of a Kind">—</button></td>
+                                <td class="col-opp opp-cell" data-opp-col="0" data-opp-cat="0:FourKind">·</td>
+                                <td class="col-opp opp-cell" data-opp-col="1" data-opp-cat="1:FourKind">·</td>
+                                <td class="col-opp opp-cell" data-opp-col="2" data-opp-cat="2:FourKind">·</td>
+                            </tr>
+                            <tr class="cat-row" data-category="FullHouse">
+                                <th scope="row" class="cat-label"><span>Full House</span> <small class="cat-rule">25</small></th>
+                                <td class="col-player"><button type="button" class="cat borderBlack" data-category="FullHouse" aria-pressed="false" aria-label="Full House">—</button></td>
+                                <td class="col-opp opp-cell" data-opp-col="0" data-opp-cat="0:FullHouse">·</td>
+                                <td class="col-opp opp-cell" data-opp-col="1" data-opp-cat="1:FullHouse">·</td>
+                                <td class="col-opp opp-cell" data-opp-col="2" data-opp-cat="2:FullHouse">·</td>
+                            </tr>
+                            <tr class="cat-row" data-category="Small">
+                                <th scope="row" class="cat-label"><span>Small Straight</span> <small class="cat-rule">30</small></th>
+                                <td class="col-player"><button type="button" class="cat borderBlack" data-category="Small" aria-pressed="false" aria-label="Small Straight">—</button></td>
+                                <td class="col-opp opp-cell" data-opp-col="0" data-opp-cat="0:Small">·</td>
+                                <td class="col-opp opp-cell" data-opp-col="1" data-opp-cat="1:Small">·</td>
+                                <td class="col-opp opp-cell" data-opp-col="2" data-opp-cat="2:Small">·</td>
+                            </tr>
+                            <tr class="cat-row" data-category="Large">
+                                <th scope="row" class="cat-label"><span>Large Straight</span> <small class="cat-rule">40</small></th>
+                                <td class="col-player"><button type="button" class="cat borderBlack" data-category="Large" aria-pressed="false" aria-label="Large Straight">—</button></td>
+                                <td class="col-opp opp-cell" data-opp-col="0" data-opp-cat="0:Large">·</td>
+                                <td class="col-opp opp-cell" data-opp-col="1" data-opp-cat="1:Large">·</td>
+                                <td class="col-opp opp-cell" data-opp-col="2" data-opp-cat="2:Large">·</td>
+                            </tr>
+                            <tr class="cat-row" data-category="Chance">
+                                <th scope="row" class="cat-label"><span>Chance</span></th>
+                                <td class="col-player"><button type="button" class="cat borderBlack" data-category="Chance" aria-pressed="false" aria-label="Chance">—</button></td>
+                                <td class="col-opp opp-cell" data-opp-col="0" data-opp-cat="0:Chance">·</td>
+                                <td class="col-opp opp-cell" data-opp-col="1" data-opp-cat="1:Chance">·</td>
+                                <td class="col-opp opp-cell" data-opp-col="2" data-opp-cat="2:Chance">·</td>
+                            </tr>
+                            <tr class="cat-row yahtzee-row" data-category="Yahtzee">
+                                <th scope="row" class="cat-label"><span>Yahtzy!</span> <small class="cat-rule">50</small></th>
+                                <td class="col-player"><button type="button" class="cat borderBlack" data-category="Yahtzee" aria-pressed="false" aria-label="Yahtzy">—</button></td>
+                                <td class="col-opp opp-cell" data-opp-col="0" data-opp-cat="0:Yahtzee">·</td>
+                                <td class="col-opp opp-cell" data-opp-col="1" data-opp-cat="1:Yahtzee">·</td>
+                                <td class="col-opp opp-cell" data-opp-col="2" data-opp-cat="2:Yahtzee">·</td>
+                            </tr>
+                        </tbody>
+                        <tfoot>
+                            <tr class="total-row">
+                                <th scope="row">Total</th>
+                                <td class="col-player total-val" id="player-total">0</td>
+                                <td class="col-opp total-val" data-opp-col="0" data-opp-total="0">0</td>
+                                <td class="col-opp total-val" data-opp-col="1" data-opp-total="1">0</td>
+                                <td class="col-opp total-val" data-opp-col="2" data-opp-total="2">0</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
 </body>
 
 </html>
