@@ -1,0 +1,99 @@
+{{ define "skill.html" }}
+<!DOCTYPE HTML>
+<!--
+	Editorial by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html lang="en">
+
+<head>
+	<title>telpirion.com | {{ .PageTitle }} | AI Skills</title>
+	{{ template "head-matter.html" .Meta }}
+</head>
+
+<body class="is-preload">
+
+	<!-- Wrapper -->
+	<div id="wrapper">
+
+		<!-- Main -->
+		<div id="main">
+			<div class="inner">
+
+				<!-- Header -->
+				{{ template "header.html" }}
+
+				<!-- Content -->
+				<section>
+					<nav class="skill-breadcrumb" aria-label="Breadcrumb">
+						<a href="/skills">AI Skills</a> /
+						{{ if .Doc }}
+						<a href="{{ .Skill.URL }}">{{ .Skill.Name }}</a> / {{ .Doc.Filename }}
+						{{ else }}
+						{{ .Skill.Name }}
+						{{ end }}
+					</nav>
+
+					<header class="main">
+						<h1>{{ .PageTitle }}</h1>
+					</header>
+
+					<div class="skill-meta-strip">
+						<span class="cat-pill">{{ .Skill.CategoryLabel }}</span>
+						<span class="meta-badge">{{ .Skill.Name }}</span>
+						{{ if .Skill.Version }}<span class="meta-badge">v{{ .Skill.Version }}</span>{{ end }}
+						{{ if .Skill.Updated }}<span class="meta-badge">Updated {{ .Skill.Updated }}</span>{{ end }}
+						{{ if .Skill.License }}<span class="meta-badge">{{ .Skill.License }}</span>{{ end }}
+					</div>
+
+					<div class="install-bar" aria-label="Install this skill">
+						<code class="install-code">{{ .Skill.InstallCmd }}</code>
+						<button type="button" class="button primary copy-btn" data-copy-text="{{ .Skill.InstallCmd }}">Copy</button>
+					</div>
+
+					<ul class="actions small">
+						<li><a href="{{ .SourceURL }}" class="button small" target="_blank" rel="noopener noreferrer">GitHub Source</a></li>
+						<li><a href="{{ .RawURL }}" class="button small">Raw Markdown</a></li>
+						{{ if .Doc }}
+						<li><a href="{{ .Skill.URL }}" class="button small">Back to SKILL.md</a></li>
+						{{ end }}
+						<li><a href="/skills" class="button small">All Skills</a></li>
+					</ul>
+
+					{{ if .Skill.Docs }}
+					<aside class="companion-box" aria-label="Companion files">
+						<h3>Companion reference files</h3>
+						<ul>
+							{{ range .Skill.Docs }}
+							<li>
+								<a href="{{ .URL }}"><code>{{ .Filename }}</code></a>
+								{{ if and .Title (ne .Title .Filename) }} -- {{ .Title }}{{ end }}
+								(<a href="{{ .RawURL }}">raw .md</a>)
+							</li>
+							{{ end }}
+						</ul>
+					</aside>
+					{{ end }}
+
+					<div class="skill-body">
+						{{ .Content }}
+					</div>
+				</section>
+
+			</div>
+		</div>
+
+		<!-- Sidebar -->
+		{{ template "sidebar.html" .Sidebar }}
+
+	</div>
+
+	<!-- Scripts -->
+	{{ template "scripts.html" }}
+	<script src="/assets/js/catalog.js?v=1" defer></script>
+
+</body>
+
+</html>
+{{ end }}

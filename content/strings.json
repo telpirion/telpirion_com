@@ -69,52 +69,40 @@
           "link": "/blog"
         },
         {
-          "title": "Patents & Publications",
-          "link": "/publications"
-        },
-        {
-          "title": "Apps",
-          "link": "/apps",
+          "title": "Work",
+          "link": "",
           "items": [
             {
-              "title": "My Herodotus",
-              "link": "/apps/app-my-herodotus/about"
+              "title": "Apps",
+              "link": "/apps"
             },
             {
-              "title": "Latin Reader (Android)",
-              "link": "/apps/app-latin-reader-android/about"
+              "title": "Games",
+              "link": "/games"
             },
             {
-              "title": "Latin Reader (Windows)",
-              "link": "/apps/app-latin-reader-windows/about"
+              "title": "Projects",
+              "link": "/projects"
             }
           ]
         },
         {
-          "title": "Games",
-          "link": "/games",
+          "title": "Learn",
+          "link": "",
           "items": [
             {
-              "title": "Vikings!!!",
-              "link": "/games/game-vikings"
+              "title": "AI Skills",
+              "link": "/skills"
             },
             {
-              "title": "Conway's Game of Life",
-              "link": "/games/game-conway"
+              "title": "Coding Study",
+              "link": "/study"
             },
             {
-              "title": "Space Marauders",
-              "link": "/games/game-marauders"
-            },
-            {
-              "title": "Snake",
-              "link": "/games/game-snake"
+              "title": "Patents & Publications",
+              "link": "/publications"
             }
           ]
-        },
-        {
-          "title": "Projects",
-          "link": "/projects"
         },
         {
           "title": "Resume",
@@ -143,7 +131,7 @@
       ]
     },
     "footer": {
-      "copyright": "Copyright 2025 Eric Schmidt. All rights reserved. Images: Gemini and Unsplash. Design: HTML5 UP."
+      "copyright": "Copyright 2026 Eric Schmidt. All rights reserved. Images: Gemini and Unsplash. Design: HTML5 UP."
     }
   }
 }

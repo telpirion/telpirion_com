@@ -6,11 +6,30 @@ All notable versions of **telpirion.com** (and its predecessor, **Shamepile Soft
 
 - **Major versions (`v1.0.0`–`v6.0.0`)** mark fundamental changes to the hosting platform (Static Hosting, Firebase Hosting, Google App Engine, Google Cloud Run) and/or core technology stack (AngularJS, Angular + Python, Go & Gin, Go `html/template`).
 - **Pre-`telpirion.com` versions (`v0.1.0`–`v0.4.0`)** document the four *Shamepile Software* architectures (2014–2016) recovered from [Software Heritage](https://archive.softwareheritage.org/browse/snapshot/9652fed711313123377d0a63e6b264f7d94515e5/log/?origin_url=https://github.com/telpirion/shamepilesoftware) and archived on `archive/shamepilesoftware-*` branches.
-- **Minor versions (`v6.1.0`–`v6.12.0`)** mark feature, content, design, and maintenance releases within the current Go + Cloud Run stack.
+- **Minor versions (`v6.1.0`–`v6.13.0`)** mark feature, content, design, and maintenance releases within the current Go + Cloud Run stack.
 
 ---
 
-## `v6.12.0` — 2026-12-17 *(Current)*
+## `v6.13.0` — 2026-12-17 *(Current)*
+**Platform:** Google Cloud Run (Docker `golang:1.26-alpine`, Cloud Build) | **Stack:** Go 1.26, Gin (release mode), Go `html/template`, Google Cloud Storage, HTML5 UP Editorial
+
+- **AI Skills Catalog (`/skills`, `internal/skills.go`, `content/skills/`, `templates/skills.html`, `templates/skill.html`, `scripts/sync-skills.sh`):**
+  - Added `/skills`, `/skills/:id` (plus raw `.md`), and `/skills/:id/:doc` (plus raw `.md`) with YAML frontmatter parsing via existing `gopkg.in/yaml.v2` (zero new Go dependencies), strict lowercase kebab-case ID validation, startup HTML pre-rendering with sibling `.md` link rewriting, and symlink-safe raw Markdown serving (`serveContainedMarkdownFile` with `nosniff` and weak `ETag`).
+  - Adapted the catalog layout and frontmatter conventions from Daniela Petruzalek's `danicat/skills`, featuring copyable `npx skills add telpirion/skills` install commands, category filter pills, live search, and a `scripts/sync-skills.sh` helper so `telpirion.com` serves synced skills from `content/skills/` with zero runtime GitHub dependency.
+  - Published the companion public [`telpirion/skills`](https://github.com/telpirion/skills) repository (Apache-2.0) with three initial skills: `code-review` (`v1.1.0`, Engineering — grounded in 2,220 public GitHub PR review comments across `GoogleCloudPlatform/`, `googleapis/`, and `android/`, including Conventional Comments, sample-repo rules, and a client-library/SDK addendum), `agent-bus` (`v1.0.0`, Workflows — scrubbed two-machine Google Drive Markdown handoff bus), and `my-brief-style` (`v1.0.0`, Writing — `<400`-word executive brief format).
+- **Coding Study (`/study`, `content/study/manifest.jsonl`, `templates/study.html`):**
+  - Added `/study` with language filter pills, live search, and cards for the five currently public practice repositories (`GoPractice`, `CMakePractice`, `CPPVideoGame`, `LearningADK`, `GoogleCSSI`), plus a note listing upcoming private/local practice repos queued for lesson docs and auditing.
+- **Navigation, Search, Metadata & UI (`content/strings.json`, `templates/nav.html`, `static/js/catalog.js`, `static/css/my.css`, `internal/llms.go`, `llms.txt`, `sitemap.txt`):**
+  - Consolidated the sidebar from 8 top-level items to a balanced 6-item menu (`Home`, `Blog`, `Work` -> Apps/Games/Projects, `Learn` -> AI Skills/Coding Study/Patents & Publications, `Resume`, `About`), guarded the `All <Title>` child link in `nav.html` with `{{ if .Link }}`, kept all existing URLs unchanged, and updated the footer copyright to `2026`.
+  - Added vanilla JS filtering/copy-to-clipboard (`static/js/catalog.js`, zero inline handlers or `innerHTML`), bumped `my.css?v=4`, wired skills and study items into `POST /search` and `/llms.txt` (including `Agent Skills Repo` under Profiles & Source), and added `/skills` and `/study` to `sitemap.txt`.
+  - Added unit and HTTP tests in `internal/skills_test.go` and `skills_study_test.go`.
+- **Link Fix (`content/projects/old.jsonl`, `content/resume.md`):**
+  - Updated the **Adaptive App Development Hub** URL to `https://developer.android.com/adaptive-apps` in both `projects/old.jsonl` and `resume.md`.
+- **Release & Build:** Updated `cloudbuild.yaml` to `_VERSION: v6.13.0`, rebuilt via Cloud Build, and redeployed Cloud Run `base-image`.
+
+---
+
+## `v6.12.0` — 2026-12-17
 **Platform:** Google Cloud Run (Docker `golang:1.26-alpine`, Cloud Build) | **Stack:** Go 1.26, Gin (release mode), Go `html/template`, Google Cloud Storage, HTML5 UP Editorial
 
 - **Modulus v1.0 (`content/games/modulus/`, `images/modulus/`, `images/modulus-promo.jpg`, `content/games/manifest.jsonl`, `llms.txt`):**

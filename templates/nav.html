@@ -9,7 +9,9 @@
       <li>
         <span class="opener">{{ .Title }}</span>
         <ul>
+          {{ if .Link }}
           <li><a href="{{ .Link }}">All {{ .Title }}</a></li>
+          {{ end }}
           {{ range .Items }}
           <li><a href="{{ .Link }}">{{ .Title }}</a></li>
           {{ end}}

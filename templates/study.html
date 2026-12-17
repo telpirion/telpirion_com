@@ -1,0 +1,106 @@
+{{ define "study.html" }}
+<!DOCTYPE HTML>
+<!--
+	Editorial by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html lang="en">
+
+<head>
+	<title>telpirion.com | Coding Study</title>
+	{{ template "head-matter.html" .Meta }}
+</head>
+
+<body class="is-preload">
+
+	<!-- Wrapper -->
+	<div id="wrapper">
+
+		<!-- Main -->
+		<div id="main">
+			<div class="inner">
+
+				<!-- Header -->
+				{{ template "header.html" }}
+
+				<!-- Content -->
+				<section data-filter-root data-filter-noun="repository" data-filter-plural="repositories">
+					<header class="major">
+						<h2>Coding Study</h2>
+					</header>
+
+					<p class="catalog-intro">
+						Public GitHub repositories where I practice programming languages, data structures, and frameworks.
+						I'm updating these repos over time to pair the exercises with step-by-step lesson docs inside each repository.
+					</p>
+
+					<div class="catalog-toolbar">
+						<div class="filter-pills" role="group" aria-label="Filter repositories by language">
+							<button type="button" class="filter-pill is-active" data-filter-value="all" aria-pressed="true">All</button>
+							{{ range .Languages }}
+							<button type="button" class="filter-pill" data-filter-value="{{ .Value }}" aria-pressed="false">{{ .Label }}</button>
+							{{ end }}
+						</div>
+						<div class="catalog-search-wrap">
+							<input type="search" class="catalog-search" data-filter-search placeholder="Filter repos..." aria-label="Filter study repositories" />
+							<span class="catalog-count" data-filter-count></span>
+						</div>
+					</div>
+
+					<div class="catalog-grid">
+						{{ range .Items }}
+						<article class="catalog-card" data-filter-item data-filter-group="{{ .Language }}" data-filter-haystack="{{ .SearchText }}">
+							<div>
+								<div class="catalog-meta-row">
+									<span class="cat-pill">{{ .Language }}</span>
+									{{ if .Status }}<span class="meta-badge">{{ .Status }}</span>{{ end }}
+								</div>
+								<h3><a href="{{ .Url }}" target="_blank" rel="noopener noreferrer">{{ .Title }}</a></h3>
+								<p>{{ .Description }}</p>
+								{{ if .Tags }}
+								<ul class="item-tags">
+									{{ range .Tags }}
+									<li>{{ . }}</li>
+									{{ end }}
+								</ul>
+								{{ end }}
+							</div>
+							<div>
+								<ul class="actions small">
+									<li><a href="{{ .Url }}" class="button primary small" target="_blank" rel="noopener noreferrer">Open on GitHub</a></li>
+								</ul>
+							</div>
+						</article>
+						{{ end }}
+					</div>
+
+					<div class="catalog-empty" data-filter-empty hidden>
+						No repositories match that filter. Clear the search box or pick <strong>All</strong>.
+					</div>
+
+					<aside class="upcoming-note" aria-label="Upcoming practice repositories">
+						<h3>More on the way</h3>
+						<p>
+							I also have older private or local practice repos for Python, C++, C#, Java, JavaScript, and Kotlin.
+							I'm reviewing each one and adding companion lesson docs before opening them publicly here, starting with <strong>GoPractice</strong>.
+						</p>
+					</aside>
+				</section>
+
+			</div>
+		</div>
+
+		<!-- Sidebar -->
+		{{ template "sidebar.html" .Sidebar }}
+
+	</div>
+
+	<!-- Scripts -->
+	{{ template "scripts.html" }}
+	<script src="/assets/js/catalog.js?v=1" defer></script>
+
+</body>
+
+</html>
+{{ end }}

@@ -19,6 +19,8 @@ type LLMsData struct {
 	Blogs  []BlogMetadata
 	Apps   []ListItemMetadata
 	Games  []GameMetadata
+	Skills []SkillMetadata
+	Study  []StudyMetadata
 }
 
 type externalLink struct {
@@ -37,6 +39,11 @@ var profileLinks = []externalLink{
 		title:       "Site Source",
 		url:         "https://github.com/telpirion/telpirion_com",
 		description: "Source code and release history for telpirion.com (Go and Gin on Cloud Run).",
+	},
+	{
+		title:       "Agent Skills Repo",
+		url:         "https://github.com/telpirion/skills",
+		description: "Portable Agent Skills installable via npx skills add telpirion/skills.",
 	},
 	{
 		title:       "LinkedIn",
@@ -107,6 +114,8 @@ func RenderLLMsTxt(data LLMsData) string {
 	writeMarkdownLinkItem(&b, "About", origin+"/about.md", "Background on Eric Schmidt, the origin of the name \"Telpirion,\" and how this site is built and hosted.")
 	writeMarkdownLinkItem(&b, "Resume", origin+"/resume.md", "Full resume covering Android XR, adaptive Android apps, generative AI and LLM evaluations, and Google Cloud.")
 	writeMarkdownLinkItem(&b, "Blog", origin+"/blog", "Index of published technical blog posts, sorted newest first.")
+	writeMarkdownLinkItem(&b, "AI Skills", origin+"/skills", "Catalog of portable Agent Skills for AI coding agents, installable via npx skills add telpirion/skills.")
+	writeMarkdownLinkItem(&b, "Coding Study", origin+"/study", "Public language-specific practice repositories and coding study guides on GitHub.")
 	writeMarkdownLinkItem(&b, "Projects", origin+"/projects", "Portfolio of public Android XR, Android, generative AI, and Google Cloud engineering and DevRel projects.")
 	writeMarkdownLinkItem(&b, "Patents & Publications", origin+"/publications", "Allowed U.S. patent application (US20260134794A1) and published technical articles.")
 
@@ -169,6 +178,35 @@ func RenderLLMsTxt(data LLMsData) string {
 				}
 				writeMarkdownLinkItem(&b, g.Title, gameURL, g.Description)
 			}
+		}
+	}
+
+	if len(data.Skills) > 0 {
+		skills := make([]SkillMetadata, 0, len(data.Skills))
+		for _, s := range data.Skills {
+			if s.ID != "" {
+				skills = append(skills, s)
+			}
+		}
+		sort.Slice(skills, func(i, j int) bool {
+			return skills[i].ID < skills[j].ID
+		})
+		if len(skills) > 0 {
+			b.WriteString("\n## AI Skills\n\n")
+			for _, s := range skills {
+				skillURL := origin + "/skills/" + escapePathSegment(s.ID) + ".md"
+				writeMarkdownLinkItem(&b, s.Name, skillURL, s.Description)
+			}
+		}
+	}
+
+	if len(data.Study) > 0 {
+		b.WriteString("\n## Coding Study\n\n")
+		for _, st := range data.Study {
+			if st.Title == "" || st.Url == "" {
+				continue
+			}
+			writeMarkdownLinkItem(&b, st.Title, st.Url, st.Description)
 		}
 	}
 

@@ -90,9 +90,14 @@ var (
 	gamesDict     = map[string]internal.GameMetadata{}
 	projectsDict  = map[string]internal.ListItemMetadata{}
 	projectsList  = []internal.ListItemMetadata{}
-	pubsDict      = map[string]internal.ListItemMetadata{}
-	pubsList      = []internal.ListItemMetadata{}
-	logger        = log.Default()
+	pubsDict          = map[string]internal.ListItemMetadata{}
+	pubsList          = []internal.ListItemMetadata{}
+	skillsDict        = map[string]internal.SkillMetadata{}
+	skillsList        = []internal.SkillMetadata{}
+	skillsDir         = "./content/skills"
+	studyList         = []internal.StudyMetadata{}
+	studyManifestPath = "./content/study/manifest.jsonl"
+	logger            = log.Default()
 )
 
 func main() {
@@ -143,6 +148,12 @@ func main() {
 	resumeMDHandler := staticMarkdownHandler("./content", "./content/resume.md", "Resume")
 	r.GET("/resume.md", resumeMDHandler)
 	r.HEAD("/resume.md", resumeMDHandler)
+	r.GET("/skills", skillsHandler)
+	r.GET("/skills/:id", skillHandler)
+	r.HEAD("/skills/:id", skillHandler)
+	r.GET("/skills/:id/:doc", skillDocHandler)
+	r.HEAD("/skills/:id/:doc", skillDocHandler)
+	r.GET("/study", studyHandler)
 	r.POST("/search", searchHandler)
 
 	r.NoRoute(func(c *gin.Context) {
@@ -204,6 +215,18 @@ func setup() {
 
 	logger.Println("Reading games...")
 	gamesDict, err = getGamesData("./content/games/manifest.jsonl")
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	logger.Println("Reading skills...")
+	skillsDict, skillsList, err = internal.LoadSkills(skillsDir)
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	logger.Println("Reading study repos...")
+	studyList, err = internal.LoadStudyItems(studyManifestPath)
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -507,6 +530,8 @@ func llmsTxtHandler(c *gin.Context) {
 		Blogs:  blogs,
 		Apps:   appsList,
 		Games:  games,
+		Skills: skillsList,
+		Study:  studyList,
 	})
 	writeTextWithETag(c, plainTextContentType, body, "")
 }
@@ -536,12 +561,22 @@ func renderLocalLLMsTxt(origin string) (string, error) {
 	for _, g := range gamesMap {
 		games = append(games, g)
 	}
+	_, skills, err := internal.LoadSkills(skillsDir)
+	if err != nil {
+		return "", err
+	}
+	study, err := internal.LoadStudyItems(studyManifestPath)
+	if err != nil {
+		return "", err
+	}
 	return internal.RenderLLMsTxt(internal.LLMsData{
 		Origin: origin,
 		Title:  stringsCfg.Title,
 		Blogs:  snap.published,
 		Apps:   apps,
 		Games:  games,
+		Skills: skills,
+		Study:  study,
 	}), nil
 }
 
@@ -1094,6 +1129,93 @@ func publicationsHandler(c *gin.Context) {
 	})
 }
 
+func skillsHandler(c *gin.Context) {
+	c.HTML(http.StatusOK, "skills.html", gin.H{
+		"Title":      "AI Skills",
+		"Items":      skillsList,
+		"Categories": internal.SkillCategories(skillsList),
+		"Sidebar":    getSidebarSnapshot(),
+		"Meta":       buildPageMeta(c, "AI Skills | telpirion.com", "Portable Agent Skills curated by Eric Schmidt, installable via npx skills add telpirion/skills.", "website", "", ""),
+	})
+}
+
+func skillHandler(c *gin.Context) {
+	rawID := c.Param("id")
+	if strings.HasSuffix(rawID, ".md") {
+		id := strings.TrimSuffix(rawID, ".md")
+		skill, ok := skillsDict[id]
+		if !ok {
+			c.String(http.StatusNotFound, "Skill not found.")
+			return
+		}
+		serveContainedMarkdownFile(c, skillsDir, skill.Filepath, "")
+		return
+	}
+	skill, ok := skillsDict[rawID]
+	if !ok {
+		c.String(http.StatusNotFound, "Skill not found.")
+		return
+	}
+	meta := buildPageMeta(c, skill.Name+" | AI Skills | telpirion.com", skill.Description, "article", "", "")
+	meta.MarkdownURL = strings.TrimRight(meta.URL, "/") + ".md"
+	c.HTML(http.StatusOK, "skill.html", gin.H{
+		"PageTitle": skill.Title,
+		"Skill":     skill,
+		"Doc":       nil,
+		"Content":   skill.Rendered,
+		"SourceURL": skill.GitHubURL,
+		"RawURL":    skill.RawURL,
+		"Sidebar":   getSidebarSnapshot(),
+		"Meta":      meta,
+	})
+}
+
+func skillDocHandler(c *gin.Context) {
+	skill, ok := skillsDict[c.Param("id")]
+	if !ok {
+		c.String(http.StatusNotFound, "Skill not found.")
+		return
+	}
+	rawDoc := c.Param("doc")
+	if strings.HasSuffix(rawDoc, ".md") {
+		slug := strings.TrimSuffix(rawDoc, ".md")
+		doc, found := skill.DocsBySlug[slug]
+		if !found {
+			c.String(http.StatusNotFound, "Skill document not found.")
+			return
+		}
+		serveContainedMarkdownFile(c, skillsDir, doc.Filepath, "")
+		return
+	}
+	doc, found := skill.DocsBySlug[rawDoc]
+	if !found {
+		c.String(http.StatusNotFound, "Skill document not found.")
+		return
+	}
+	meta := buildPageMeta(c, doc.Title+" | "+skill.Name+" | telpirion.com", "Companion reference guide for the "+skill.Name+" Agent Skill.", "article", "", "")
+	meta.MarkdownURL = strings.TrimRight(meta.URL, "/") + ".md"
+	c.HTML(http.StatusOK, "skill.html", gin.H{
+		"PageTitle": doc.Title,
+		"Skill":     skill,
+		"Doc":       &doc,
+		"Content":   doc.Rendered,
+		"SourceURL": doc.GitHubURL,
+		"RawURL":    doc.RawURL,
+		"Sidebar":   getSidebarSnapshot(),
+		"Meta":      meta,
+	})
+}
+
+func studyHandler(c *gin.Context) {
+	c.HTML(http.StatusOK, "study.html", gin.H{
+		"Title":     "Coding Study",
+		"Items":     studyList,
+		"Languages": internal.StudyLanguages(studyList),
+		"Sidebar":   getSidebarSnapshot(),
+		"Meta":      buildPageMeta(c, "Coding Study | telpirion.com", "Public language-specific GitHub practice repositories and study guides by Eric Schmidt.", "website", "", ""),
+	})
+}
+
 func resumeHandler(c *gin.Context) {
 	md, err := os.ReadFile("./content/resume.md")
 	if err != nil {
@@ -1159,6 +1281,25 @@ func searchHandler(c *gin.Context) {
 	for _, pub := range pubsList {
 		if matchesQuery(pub.Title, pub.Description, pub.Tags, lowerQuery) {
 			results = append(results, pub)
+		}
+	}
+
+	// Search AI skills
+	for _, skill := range skillsList {
+		if matchesQuery(skill.Name+" "+skill.Title, skill.Description, skill.Tags, lowerQuery) {
+			results = append(results, internal.ListItemMetadata{
+				Title:       skill.Name + " (AI Skill)",
+				Description: skill.Description,
+				Url:         skill.URL,
+				Tags:        skill.Tags,
+			})
+		}
+	}
+
+	// Search coding study repos
+	for _, st := range studyList {
+		if matchesQuery(st.Title, st.Description, st.Tags, lowerQuery) {
+			results = append(results, st.ListItemMetadata)
 		}
 	}
 

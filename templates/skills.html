@@ -1,0 +1,115 @@
+{{ define "skills.html" }}
+<!DOCTYPE HTML>
+<!--
+	Editorial by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html lang="en">
+
+<head>
+	<title>telpirion.com | AI Skills</title>
+	{{ template "head-matter.html" .Meta }}
+</head>
+
+<body class="is-preload">
+
+	<!-- Wrapper -->
+	<div id="wrapper">
+
+		<!-- Main -->
+		<div id="main">
+			<div class="inner">
+
+				<!-- Header -->
+				{{ template "header.html" }}
+
+				<!-- Content -->
+				<section data-filter-root data-filter-noun="skill" data-filter-plural="skills">
+					<header class="major">
+						<h2>AI Skills</h2>
+					</header>
+
+					<p class="catalog-intro">
+						Portable <a href="https://agentskills.io" target="_blank" rel="noopener noreferrer">Agent Skills</a>
+						I use with AI coding agents. Each skill follows the standard <code>SKILL.md</code> format, lives in
+						<a href="https://github.com/telpirion/skills" target="_blank" rel="noopener noreferrer">telpirion/skills</a>,
+						and is also served directly as raw Markdown (append <code>.md</code> to any skill URL).
+					</p>
+					<p class="catalog-credit">
+						Catalog layout and frontmatter conventions are adapted from
+						Daniela Petruzalek's <a href="https://skills.danicat.dev" target="_blank" rel="noopener noreferrer">danicat/skills</a>.
+					</p>
+
+					<div class="install-bar" aria-label="Install all skills">
+						<code class="install-code">npx skills add telpirion/skills -y</code>
+						<button type="button" class="button primary copy-btn" data-copy-text="npx skills add telpirion/skills -y">Copy</button>
+					</div>
+
+					<div class="catalog-toolbar">
+						<div class="filter-pills" role="group" aria-label="Filter skills by category">
+							<button type="button" class="filter-pill is-active" data-filter-value="all" aria-pressed="true">All</button>
+							{{ range .Categories }}
+							<button type="button" class="filter-pill" data-filter-value="{{ .Value }}" aria-pressed="false">{{ .Label }}</button>
+							{{ end }}
+						</div>
+						<div class="catalog-search-wrap">
+							<input type="search" class="catalog-search" data-filter-search placeholder="Filter skills..." aria-label="Filter skills" />
+							<span class="catalog-count" data-filter-count></span>
+						</div>
+					</div>
+
+					<div class="catalog-grid">
+						{{ range .Items }}
+						<article class="catalog-card" data-filter-item data-filter-group="{{ .Category }}" data-filter-haystack="{{ .SearchText }}">
+							<div>
+								<div class="catalog-meta-row">
+									<span class="cat-pill">{{ .CategoryLabel }}</span>
+									<span class="meta-badge">{{ if .Version }}v{{ .Version }}{{ end }}{{ if and .Version .Updated }} · {{ end }}{{ .Updated }}</span>
+								</div>
+								<h3><a href="{{ .URL }}">{{ .Name }}</a></h3>
+								<p>{{ .Description }}</p>
+								{{ if .Tags }}
+								<ul class="item-tags">
+									{{ range .Tags }}
+									<li>{{ . }}</li>
+									{{ end }}
+								</ul>
+								{{ end }}
+							</div>
+							<div>
+								<div class="install-bar install-bar-compact">
+									<code class="install-code">{{ .InstallCmd }}</code>
+									<button type="button" class="button copy-btn" data-copy-text="{{ .InstallCmd }}">Copy</button>
+								</div>
+								<ul class="actions small">
+									<li><a href="{{ .URL }}" class="button primary small">View</a></li>
+									<li><a href="{{ .GitHubURL }}" class="button small" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+									<li><a href="{{ .RawURL }}" class="button small">Raw .md</a></li>
+								</ul>
+							</div>
+						</article>
+						{{ end }}
+					</div>
+
+					<div class="catalog-empty" data-filter-empty hidden>
+						No skills match that filter. Clear the search box or pick <strong>All</strong> to see the full catalog.
+					</div>
+				</section>
+
+			</div>
+		</div>
+
+		<!-- Sidebar -->
+		{{ template "sidebar.html" .Sidebar }}
+
+	</div>
+
+	<!-- Scripts -->
+	{{ template "scripts.html" }}
+	<script src="/assets/js/catalog.js?v=1" defer></script>
+
+</body>
+
+</html>
+{{ end }}

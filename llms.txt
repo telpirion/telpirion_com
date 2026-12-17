@@ -9,6 +9,8 @@ Markdown-backed pages (About, Resume, blog posts, and app/game write-ups) are al
 - [About](https://telpirion.com/about.md): Background on Eric Schmidt, the origin of the name "Telpirion," and how this site is built and hosted.
 - [Resume](https://telpirion.com/resume.md): Full resume covering Android XR, adaptive Android apps, generative AI and LLM evaluations, and Google Cloud.
 - [Blog](https://telpirion.com/blog): Index of published technical blog posts, sorted newest first.
+- [AI Skills](https://telpirion.com/skills): Catalog of portable Agent Skills for AI coding agents, installable via npx skills add telpirion/skills.
+- [Coding Study](https://telpirion.com/study): Public language-specific practice repositories and coding study guides on GitHub.
 - [Projects](https://telpirion.com/projects): Portfolio of public Android XR, Android, generative AI, and Google Cloud engineering and DevRel projects.
 - [Patents & Publications](https://telpirion.com/publications): Allowed U.S. patent application (US20260134794A1) and published technical articles.
 
@@ -43,10 +45,25 @@ Markdown-backed pages (About, Resume, blog posts, and app/game write-ups) are al
 - [Vikings!!!](https://telpirion.com/games/game-vikings/about.md): Vikings!!! is a simple platformer. It uses a physics engine of my own design and code.
 - [Yahtzy](https://telpirion.com/games/game-yahtzy/about.md): Roll five dice and try to make three-of-a-kind, a full house, or even a Yahtzy!
 
+## AI Skills
+
+- [agent-bus](https://telpirion.com/skills/agent-bus.md): Reads and sends Markdown handoff messages between two AI agent workstations through a private Google Drive folder (My Drive/agent-bus/) using the Google Drive (gdrive) plugin CLI. Use when the user asks to check or read messages from another machine, send or drop context for another agent session, list pending agent-bus notes, or archive processed messages. Also triggered by the /agent-bus slash command (check, read, send, outbox, status, archive, audit).
+- [code-review](https://telpirion.com/skills/code-review.md): Pragmatic, low-ego code review standards, Conventional Comments taxonomy (issue!:, issue:, nit:, question:, praise:, suggestion:, comment:), anti-spam rollup rules, engineering, sample-repo, and client-library/SDK checks, review lifecycle templates, and a deterministic pre-submit rubric. Grounded in 2,220 public GitHub PR review comments across GoogleCloudPlatform, googleapis, and android repositories. Use when drafting, rewriting, or calibrating code reviews and pull request feedback.
+- [my-brief-style](https://telpirion.com/skills/my-brief-style.md): Formats research findings, reports, or topic investigations into a concise one-page executive brief tailored for busy colleagues. Use when summarizing research documents, turning research queue topics into structured briefs, or generating a brief in this format (including for Google Docs export). Don't use for long-form design docs, RFCs, meeting minutes, or code reviews.
+
+## Coding Study
+
+- [GoPractice](https://github.com/telpirion/GoPractice): Go exercises and katas covering file I/O, JSON, net/http with httptest, channels and concurrency, the sleeping barber problem, Advent of Code, file search, and small web prototypes.
+- [CMakePractice](https://github.com/telpirion/CMakePractice): A compact CMake and C++ starter layout demonstrating how to organize app/, src/, and test/ targets cleanly.
+- [CPPVideoGame](https://github.com/telpirion/CPPVideoGame): An exploration and beginner's guide to building a video game in C++ with OpenGL.
+- [LearningADK](https://github.com/telpirion/LearningADK): Hands-on practice using the Google Agent Development Kit (ADK) to build a generative AI application, paired with my ADK blog series.
+- [GoogleCSSI](https://github.com/telpirion/GoogleCSSI): Sample code and exercise solutions from teaching Google's Computer Science Summer Institute (HTML, CSS, and JavaScript).
+
 ## Profiles & Source
 
 - [GitHub](https://github.com/telpirion): Open-source repositories, samples, and contributions.
 - [Site Source](https://github.com/telpirion/telpirion_com): Source code and release history for telpirion.com (Go and Gin on Cloud Run).
+- [Agent Skills Repo](https://github.com/telpirion/skills): Portable Agent Skills installable via npx skills add telpirion/skills.
 - [LinkedIn](https://www.linkedin.com/in/eric-schmidt-692640/): Professional profile and primary contact channel.
 - [Stack Overflow](https://stackoverflow.com/users/2494271/eric-schmidt): Developer Q&A profile.
 - [YouTube](https://www.youtube.com/@telpir): Videos and demos.
