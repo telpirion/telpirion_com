@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--
+    Modulus
+    Version 1.0 (Wizardry-style d20 dungeon crawler)
+    Eric Schmidt
+-->
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modulus</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- TODO(security): Google Fonts serves user-agent-specific CSS, so SRI cannot be pinned; restrict style-src/font-src via CSP when adding HTTP security headers. -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:400,600,700|Roboto+Slab:400,700&amp;display=swap">
+    <link rel="stylesheet" href="/assets/css/game-modulus.css?v=1">
+    <script src="/assets/js/game-modulus.js?v=1" defer></script>
+</head>
+
+<body>
+    <main class="modulus-app">
+        <header class="mod-header">
+            <div class="title-group">
+                <h1>Modulus</h1>
+                <span class="status-pill" id="location-pill">Vault of Modulus</span>
+            </div>
+            <div class="header-actions">
+                <span class="gold-pill" id="gold-pill" hidden>60 g</span>
+                <button class="btn btn-secondary btn-small" id="btn-title" type="button" hidden>Title</button>
+                <button class="btn btn-secondary btn-small" id="btn-new" type="button" hidden>New</button>
+            </div>
+        </header>
+
+        <div class="confirm-bar" id="confirm-bar" role="alert" hidden>
+            <span class="confirm-text" id="confirm-text">Confirm action?</span>
+            <div class="confirm-actions">
+                <button class="btn btn-primary btn-small" id="confirm-apply" type="button">Confirm</button>
+                <button class="btn btn-secondary btn-small" id="confirm-cancel" type="button">Cancel</button>
+            </div>
+        </div>
+
+        <!-- Title & Custom Party Builder -->
+        <section class="title-view" id="view-title" aria-label="Modulus start screen">
+            <div class="title-hero" id="title-menu">
+                <canvas class="title-canvas" id="title-canvas" width="520" height="300" aria-hidden="true"></canvas>
+                <div class="title-scrim">
+                    <div class="title-card">
+                        <span class="eyebrow">First-Person d20 Dungeon Crawler</span>
+                        <h2>Enter the Vault of Modulus</h2>
+                        <p class="title-tagline">
+                            Lead one to four adventurers through three hand-crafted stone floors,
+                            chart each corridor on your automap, and reclaim the Modulus Relic
+                            from Archon Malakor.
+                        </p>
+                        <div class="title-buttons">
+                            <button class="btn btn-primary" id="btn-continue" type="button" hidden>Continue Saved Game</button>
+                            <button class="btn btn-primary" id="btn-quickstart" type="button">Quick Start (4 Heroes)</button>
+                            <button class="btn btn-secondary" id="btn-build-party" type="button">Build Custom Party</button>
+                        </div>
+                        <p class="title-footnote">
+                            Quick Start assembles Aldric (Fighter), Bram (Cleric), Vex (Rogue), and Lyra (Mage).
+                            Progress saves automatically in this browser.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card builder-card" id="party-builder" hidden>
+                <div class="builder-header">
+                    <div>
+                        <span class="eyebrow">Guild Hall</span>
+                        <h2>Build Your Party (1 to 4 Heroes)</h2>
+                    </div>
+                    <div class="builder-header-actions">
+                        <button class="btn btn-secondary btn-small" id="btn-builder-preset" type="button">Load Preset</button>
+                        <button class="btn btn-secondary btn-small" id="btn-builder-back" type="button">Back</button>
+                    </div>
+                </div>
+
+                <div class="builder-grid">
+                    <div class="builder-form">
+                        <label class="field-label" for="builder-name">
+                            <span>Hero Name</span>
+                            <input id="builder-name" type="text" maxlength="16" autocomplete="off" placeholder="e.g. Aldric">
+                        </label>
+
+                        <div class="field-label">
+                            <span>Class</span>
+                            <div class="class-picker" id="builder-classes" role="group" aria-label="Choose class"></div>
+                        </div>
+                        <p class="class-blurb" id="builder-blurb"></p>
+
+                        <div class="roll-row">
+                            <span class="field-heading">Abilities (4d6 drop lowest)</span>
+                            <button class="btn btn-secondary btn-small" id="btn-builder-roll" type="button">Roll Stats</button>
+                        </div>
+                        <div class="stat-grid" id="builder-stats"></div>
+                        <div class="preview-strip" id="builder-preview"></div>
+
+                        <button class="btn btn-primary" id="btn-builder-add" type="button">Add Hero to Party</button>
+                    </div>
+
+                    <div class="builder-roster">
+                        <div class="roll-row">
+                            <span class="field-heading" id="builder-count">Roster (0 / 4)</span>
+                            <span class="muted-note">Slots 1-2 guard the front row</span>
+                        </div>
+                        <div class="roster-list" id="builder-roster-list"></div>
+                        <button class="btn btn-primary builder-start" id="btn-builder-start" type="button" disabled>Begin Expedition</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Play View -->
+        <div class="mod-layout" id="view-play" hidden>
+            <section class="mod-main" aria-label="Dungeon viewport and actions">
+                <div class="stage-card">
+                    <canvas class="viewport-canvas" id="viewport-canvas" width="520" height="300" aria-label="First-person dungeon view"></canvas>
+
+                    <div class="stage-panel town-panel" id="town-panel" hidden>
+                        <div class="town-banner">
+                            <div>
+                                <span class="eyebrow">Safe Haven</span>
+                                <h2>The Bastion</h2>
+                            </div>
+                            <p class="town-sub">Rest, resupply, and choose a stair into the Vault.</p>
+                        </div>
+
+                        <div class="town-grid">
+                            <div class="town-group">
+                                <h3>Descend</h3>
+                                <div class="floor-buttons" id="town-floors"></div>
+                                <h3 class="town-subhead">Services</h3>
+                                <div class="service-buttons">
+                                    <button class="service-btn" id="btn-inn" type="button">
+                                        <span class="service-title">Hearthstone Inn</span>
+                                        <span class="service-meta" id="inn-meta">10g · Full HP/MP</span>
+                                    </button>
+                                    <button class="service-btn" id="btn-shrine" type="button">
+                                        <span class="service-title">Shrine of Mending</span>
+                                        <span class="service-meta" id="shrine-meta">25g · Revive fallen</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="town-group">
+                                <h3>Apothecary</h3>
+                                <div class="shop-grid" id="town-shop"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stage-panel outcome-panel victory-panel" id="victory-panel" hidden>
+                        <span class="eyebrow eyebrow-gold">Victory</span>
+                        <h2>The Modulus Relic Is Yours</h2>
+                        <p class="outcome-copy">
+                            Archon Malakor crumbles beneath the basalt arches. The glow of the
+                            Modulus Relic steadies, and your party stands ready to return to The Bastion
+                            or finish charting the depths.
+                        </p>
+                        <div class="outcome-stats" id="victory-stats"></div>
+                        <div class="outcome-actions">
+                            <button class="btn btn-primary" id="btn-victory-continue" type="button">Continue Exploring</button>
+                            <button class="btn btn-secondary btn-light" id="btn-victory-town" type="button">Return to Town</button>
+                            <button class="btn btn-secondary btn-light" id="btn-victory-new" type="button">New Adventure</button>
+                        </div>
+                    </div>
+
+                    <div class="stage-panel outcome-panel defeat-panel" id="defeat-panel" hidden>
+                        <span class="eyebrow eyebrow-coral">Defeat</span>
+                        <h2>Your Party Has Fallen</h2>
+                        <p class="outcome-copy">
+                            A rescue patrol from The Bastion can haul your party back to safety
+                            with half HP and MP. You keep your levels, gear, and map, but drop
+                            20% of your gold in the dark.
+                        </p>
+                        <div class="outcome-stats" id="defeat-stats"></div>
+                        <div class="outcome-actions">
+                            <button class="btn btn-primary" id="btn-recover" type="button">Recover at The Bastion</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Panel -->
+                <section class="card action-card" aria-label="Commands">
+                    <div class="controls-explore" id="controls-explore" hidden>
+                        <div class="dpad" role="group" aria-label="Movement controls">
+                            <span class="dpad-spacer" aria-hidden="true"></span>
+                            <button class="btn dpad-btn" id="btn-forward" type="button" aria-label="Step forward (W or Up)">↑</button>
+                            <span class="dpad-spacer" aria-hidden="true"></span>
+                            <button class="btn dpad-btn" id="btn-left" type="button" aria-label="Turn left (A or Left)">↺</button>
+                            <button class="btn dpad-btn" id="btn-back" type="button" aria-label="Step backward (S or Down)">↓</button>
+                            <button class="btn dpad-btn" id="btn-right" type="button" aria-label="Turn right (D or Right)">↻</button>
+                        </div>
+                        <div class="explore-side">
+                            <div class="explore-buttons">
+                                <button class="btn btn-primary" id="btn-interact" type="button" hidden>Interact (E)</button>
+                                <button class="btn btn-secondary" id="btn-camp" type="button">Camp (C)</button>
+                            </div>
+                            <p class="explore-status" id="explore-status"></p>
+                            <p class="key-hint">Keys: WASD / Arrows move · E interact · C camp</p>
+                        </div>
+                    </div>
+
+                    <div class="controls-camp" id="controls-camp" hidden>
+                        <div class="subbar-head">
+                            <span class="subbar-title">Camp · Mend &amp; Use Supplies</span>
+                            <button class="btn btn-secondary btn-small" id="btn-camp-close" type="button">Resume (Esc)</button>
+                        </div>
+                        <div class="picker-row" id="camp-actions"></div>
+                        <div class="target-row" id="camp-targets" hidden></div>
+                    </div>
+
+                    <div class="controls-combat" id="controls-combat" hidden>
+                        <div class="subbar-head">
+                            <span class="subbar-title" id="combat-turn-label">Hero's turn</span>
+                            <span class="muted-note" id="combat-target-hint">Click foe or press Tab to switch target</span>
+                        </div>
+                        <div class="combat-buttons">
+                            <button class="btn btn-primary combat-btn" id="btn-attack" type="button">1 Attack</button>
+                            <button class="btn btn-secondary combat-btn" id="btn-skill" type="button">2 Skill</button>
+                            <button class="btn btn-secondary combat-btn" id="btn-defend" type="button">3 Defend</button>
+                            <button class="btn btn-secondary combat-btn" id="btn-item" type="button">4 Item</button>
+                            <button class="btn btn-secondary combat-btn" id="btn-flee" type="button">5 Flee</button>
+                        </div>
+                        <div class="combat-subpicker" id="combat-subpicker" hidden></div>
+                    </div>
+
+                    <div class="controls-town" id="controls-town" hidden>
+                        <div class="subbar-head">
+                            <span class="subbar-title">Guild Recruitment</span>
+                            <span class="muted-note" id="recruit-note">Up to 4 adventurers</span>
+                        </div>
+                        <div class="recruit-row" id="recruit-form">
+                            <input class="recruit-input" id="recruit-name" type="text" maxlength="16" autocomplete="off" placeholder="Hero name" aria-label="New hero name">
+                            <select class="recruit-select" id="recruit-class" aria-label="New hero class">
+                                <option value="Fighter">Fighter</option>
+                                <option value="Cleric">Cleric</option>
+                                <option value="Rogue">Rogue</option>
+                                <option value="Mage">Mage</option>
+                            </select>
+                            <button class="btn btn-secondary btn-small" id="btn-recruit-roll" type="button">Roll</button>
+                            <button class="btn btn-primary btn-small" id="btn-recruit-add" type="button">Recruit</button>
+                        </div>
+                        <p class="recruit-stats" id="recruit-stats"></p>
+                    </div>
+                </section>
+
+                <!-- Adventure Log -->
+                <section class="card log-card" aria-label="Adventure log">
+                    <div class="card-heading">
+                        <h2>Adventure Log</h2>
+                    </div>
+                    <ol class="log-list" id="adventure-log" aria-live="polite"></ol>
+                </section>
+            </section>
+
+            <aside class="mod-side" aria-label="Party, automap, and pack">
+                <section class="card party-card" aria-label="Party status">
+                    <div class="card-heading">
+                        <h2>Party</h2>
+                        <span class="muted-note">1-2 Front · 3-4 Back</span>
+                    </div>
+                    <div class="party-list" id="party-list"></div>
+                </section>
+
+                <section class="card map-card" id="map-card" aria-label="Automap">
+                    <div class="card-heading">
+                        <h2 id="map-title">Automap</h2>
+                        <span class="muted-note" id="map-coords">(1, 8)</span>
+                    </div>
+                    <div class="map-body">
+                        <canvas class="automap-canvas" id="automap-canvas" width="180" height="180" aria-label="Explored dungeon map"></canvas>
+                        <ul class="map-legend" aria-label="Map legend">
+                            <li><span class="leg-swatch leg-up"></span>Up stairs</li>
+                            <li><span class="leg-swatch leg-down"></span>Down stairs</li>
+                            <li><span class="leg-swatch leg-chest"></span>Chest</li>
+                            <li><span class="leg-swatch leg-font"></span>Fountain</li>
+                            <li><span class="leg-swatch leg-boss"></span>Boss</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section class="card town-guide-card" id="town-guide-card" aria-label="Expedition status" hidden>
+                    <div class="card-heading">
+                        <h2>Expedition Notes</h2>
+                    </div>
+                    <ul class="guide-list" id="town-progress-list"></ul>
+                    <p class="key-hint">Use ↑/↓ on party cards to set front and back row. Dismiss recruits with ×.</p>
+                </section>
+
+                <section class="card pack-card" aria-label="Inventory pack">
+                    <div class="pack-pills" id="pack-pills"></div>
+                </section>
+
+                <footer class="mod-footer">
+                    d20 rules under OGL 1.0a · Not affiliated with Wizards of the Coast ·
+                    <a href="/games/game-modulus/about" target="_top">License &amp; About</a>
+                </footer>
+            </aside>
+        </div>
+    </main>
+</body>
+
+</html>

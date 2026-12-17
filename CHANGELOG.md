@@ -6,11 +6,27 @@ All notable versions of **telpirion.com** (and its predecessor, **Shamepile Soft
 
 - **Major versions (`v1.0.0`–`v6.0.0`)** mark fundamental changes to the hosting platform (Static Hosting, Firebase Hosting, Google App Engine, Google Cloud Run) and/or core technology stack (AngularJS, Angular + Python, Go & Gin, Go `html/template`).
 - **Pre-`telpirion.com` versions (`v0.1.0`–`v0.4.0`)** document the four *Shamepile Software* architectures (2014–2016) recovered from [Software Heritage](https://archive.softwareheritage.org/browse/snapshot/9652fed711313123377d0a63e6b264f7d94515e5/log/?origin_url=https://github.com/telpirion/shamepilesoftware) and archived on `archive/shamepilesoftware-*` branches.
-- **Minor versions (`v6.1.0`–`v6.11.0`)** mark feature, content, design, and maintenance releases within the current Go + Cloud Run stack.
+- **Minor versions (`v6.1.0`–`v6.12.0`)** mark feature, content, design, and maintenance releases within the current Go + Cloud Run stack.
 
 ---
 
-## `v6.11.0` — 2026-12-17 *(Current)*
+## `v6.12.0` — 2026-12-17 *(Current)*
+**Platform:** Google Cloud Run (Docker `golang:1.26-alpine`, Cloud Build) | **Stack:** Go 1.26, Gin (release mode), Go `html/template`, Google Cloud Storage, HTML5 UP Editorial
+
+- **Modulus v1.0 (`content/games/modulus/`, `images/modulus/`, `images/modulus-promo.jpg`, `content/games/manifest.jsonl`, `llms.txt`):**
+  - Translated the unfinished 2015 *Shamepile Software* d20 prototype into a published first-person, *Wizardry*-style dungeon crawler in vanilla JavaScript (IIFE modules concatenated and minified into `static/js/game-modulus.js` via `tdewolff/minify`, zero external JS dependencies).
+  - Expanded the d20-inspired rules (`01-d20.js`) to 4 classes (Fighter, Cleric, Rogue, Mage), 10 spells and skills, 4d6 drop-lowest ability rolling, XP/leveling through level 10, AC, critical hits, a preset 4-hero party (Aldric, Bram, Vex, Lyra), a custom 1–4 hero builder, and a fix for the 2015 level-1 HP calculation bug.
+  - Added 3 hand-crafted 10×10 dungeon floors (*B1: The Sunken Hall*, *B2: The Ossuary*, *B3: The Archon's Sanctum*) with chests, healing fountains, unlocked-floor shortcuts, *The Bastion* town hub (inn, shrine, apothecary, guild recruitment and reordering), camp healing, front/back row aggro weighting (3:1), solo/duo non-boss HP scaling, turn-based combat with boss immunity to flee and Smoke Bomb, victory/defeat recovery, and strictly validated `localStorage` auto-saving (`modulus_save_v1`) (`02-data.js`, `03-engine.js`).
+  - Built an HTML5 Canvas first-person shaded stone corridor renderer (depths 0–4 with torches, doors, stairs, chests, fountains, and boss altar), live 10×10 automap, and click-to-target combat overlay (`04-renderer.js`), wrapped in a responsive Editorial-theme UI (`modulus.html`, `modulus.css`, `05-ui.js`, `06-main.js`) with keyboard controls (`WASD`/Arrows, `E`/`Space`, `C`, `1`–`5`, `Tab`, `Esc`), inline confirmation bars, and zero `innerHTML` or browser dialogs.
+  - Added custom 16-bit pixel-art `256×256` portraits for 6 monsters (Goblin Scout, Crypt Skeleton, Ochre Slime, Ironhide Orc, Ashen Wraith, Rune Golem) and the final boss (Archon Malakor), plus `512×512` `/games` promo art (`images/modulus-promo.jpg`).
+  - Added `content/games/modulus/modulus.md` (with `Development history`, `Changelog`, `How to play`, `Classes and spells`, `Known issues`, and Open Game License 1.0a attribution), registered `game-modulus` in `content/games/manifest.jsonl`, updated `llms.txt`, and generated `static/{js,css,html}/game-modulus.*`.
+- **Game About Pages (`0329af9`, `content/games/*/*.md`):**
+  - Added Git-grounded `Development history` and reverse-chronological `Changelog` sections to `conway.md`, `marauders.md`, `snake.md`, `vikings.md` (restoring 2012 `v2.0`–`v5.3` notes from `5885dde`), and `yahtzy.md`, and cleaned up outdated `Known issues` entries in `marauders.md` and `snake.md`.
+- **Release & Build:** Updated `cloudbuild.yaml` to `_VERSION: v6.12.0`, rebuilt via Cloud Build, and redeployed Cloud Run `base-image`.
+
+---
+
+## `v6.11.0` — 2026-12-17
 **Platform:** Google Cloud Run (Docker `golang:1.26-alpine`, Cloud Build) | **Stack:** Go 1.26, Gin (release mode), Go `html/template`, Google Cloud Storage, HTML5 UP Editorial
 
 - **Yahtzy Bug Fixes & Rules Engine (`content/games/yahtzy/src/utilities.js`, `game.js`):**

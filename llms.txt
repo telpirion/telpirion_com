@@ -38,6 +38,7 @@ Markdown-backed pages (About, Resume, blog posts, and app/game write-ups) are al
 
 - [Conway's Game of Life](https://telpirion.com/games/game-conway/about.md): Build a colony of microbes that survives from one generation to the next.
 - [Space Marauders](https://telpirion.com/games/game-marauders/about.md): A game in the spirit of Space Invaders. Made with P5.js.
+- [Modulus](https://telpirion.com/games/game-modulus/about.md): Lead a party of one to four adventurers through a first-person, d20-inspired dungeon crawler and reclaim the Modulus Relic.
 - [Snake](https://telpirion.com/games/game-snake/about.md): Another classic game, Snake. Made with P5.js.
 - [Vikings!!!](https://telpirion.com/games/game-vikings/about.md): Vikings!!! is a simple platformer. It uses a physics engine of my own design and code.
 - [Yahtzy](https://telpirion.com/games/game-yahtzy/about.md): Roll five dice and try to make three-of-a-kind, a full house, or even a Yahtzy!
