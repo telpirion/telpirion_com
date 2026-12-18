@@ -86,6 +86,7 @@ type StudyMetadata struct {
 	ListItemMetadata
 	Language   string `json:"language"`
 	Status     string `json:"status,omitempty"`
+	GuideUrl   string `json:"guideUrl,omitempty"`
 	SearchText string `json:"-"`
 }
 
@@ -348,6 +349,9 @@ func LoadStudyItems(path string) ([]StudyMetadata, error) {
 		var item StudyMetadata
 		if err := json.Unmarshal([]byte(line), &item); err != nil {
 			return nil, err
+		}
+		if item.GuideUrl != "" && !strings.HasPrefix(item.GuideUrl, "https://") && !strings.HasPrefix(item.GuideUrl, "http://") {
+			item.GuideUrl = ""
 		}
 		item.SearchText = strings.ToLower(strings.Join([]string{
 			item.Title, item.Description, item.Language, item.Status, strings.Join(item.Tags, " "),

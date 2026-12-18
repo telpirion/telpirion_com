@@ -77,6 +77,8 @@ func TestSkillsAndStudyRoutes(t *testing.T) {
 		{http.MethodGet, "/skills/my-brief-style/nope", http.StatusNotFound, ""},
 		{http.MethodGet, "/skills/my-brief-style/nope.md", http.StatusNotFound, ""},
 		{http.MethodGet, "/study", http.StatusOK, "GoPractice"},
+		{http.MethodGet, "/study", http.StatusOK, "11 lessons &#43; guide"},
+		{http.MethodGet, "/study", http.StatusOK, "https://telpirion.github.io/GoPractice/"},
 		{http.MethodGet, "/study", http.StatusOK, "CMakePractice"},
 	}
 
