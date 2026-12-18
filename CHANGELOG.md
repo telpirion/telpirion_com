@@ -6,11 +6,22 @@ All notable versions of **telpirion.com** (and its predecessor, **Shamepile Soft
 
 - **Major versions (`v1.0.0`–`v6.0.0`)** mark fundamental changes to the hosting platform (Static Hosting, Firebase Hosting, Google App Engine, Google Cloud Run) and/or core technology stack (AngularJS, Angular + Python, Go & Gin, Go `html/template`).
 - **Pre-`telpirion.com` versions (`v0.1.0`–`v0.4.0`)** document the four *Shamepile Software* architectures (2014–2016) recovered from [Software Heritage](https://archive.softwareheritage.org/browse/snapshot/9652fed711313123377d0a63e6b264f7d94515e5/log/?origin_url=https://github.com/telpirion/shamepilesoftware) and archived on `archive/shamepilesoftware-*` branches.
-- **Minor versions (`v6.1.0`–`v6.13.0`)** mark feature, content, design, and maintenance releases within the current Go + Cloud Run stack.
+- **Minor versions (`v6.1.0`–`v6.13.1`)** mark feature, content, design, and maintenance releases within the current Go + Cloud Run stack.
 
 ---
 
-## `v6.13.0` — 2026-12-17 *(Current)*
+## `v6.13.1` -- 2026-12-17 *(Current)*
+**Platform:** Google Cloud Run (Docker `golang:1.26-alpine`, Cloud Build) | **Stack:** Go 1.26, Gin (release mode), Go `html/template`, Google Cloud Storage, HTML5 UP Editorial
+
+- **Coding Study (`/study`, `content/study/manifest.jsonl`, `internal/skills.go`, `templates/study.html`, `llms.txt`, `skills_study_test.go`):**
+  - Updated the `GoPractice` card status from `Lessons queued` to `11 lessons + guide`, refreshed its description to cover the 10 stdlib exercises, 11 Markdown lessons, 55-question Canvas-style study guide, and isolated `prodneutral` Google Cloud Go SDK module (removing the extracted `FantasyWeb` prototype reference), and added `guideUrl` pointing to `https://telpirion.github.io/GoPractice/`.
+  - Added optional `GuideUrl` (`https://`/`http://`-validated) on `StudyMetadata` and a secondary **Study Guide** button plus updated intro and "More on the way" copy in `templates/study.html`.
+  - Regenerated `llms.txt` and added `/study` assertions in `skills_study_test.go`.
+- **Release & Build:** Updated `cloudbuild.yaml` to `_VERSION: v6.13.1`, rebuilt via Cloud Build, and redeployed Cloud Run `base-image`.
+
+---
+
+## `v6.13.0` — 2026-12-17
 **Platform:** Google Cloud Run (Docker `golang:1.26-alpine`, Cloud Build) | **Stack:** Go 1.26, Gin (release mode), Go `html/template`, Google Cloud Storage, HTML5 UP Editorial
 
 - **AI Skills Catalog (`/skills`, `internal/skills.go`, `content/skills/`, `templates/skills.html`, `templates/skill.html`, `scripts/sync-skills.sh`):**
