@@ -80,6 +80,7 @@ func TestSkillsAndStudyRoutes(t *testing.T) {
 		{http.MethodGet, "/study", http.StatusOK, "11 lessons &#43; guide"},
 		{http.MethodGet, "/study", http.StatusOK, "https://telpirion.github.io/GoPractice/"},
 		{http.MethodGet, "/study", http.StatusOK, "CMakePractice"},
+		{http.MethodGet, "/study", http.StatusOK, `<span class="meta-badge">Archived</span>`},
 	}
 
 	for _, tc := range cases {
