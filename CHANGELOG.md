@@ -6,11 +6,20 @@ All notable versions of **telpirion.com** (and its predecessor, **Shamepile Soft
 
 - **Major versions (`v1.0.0`–`v6.0.0`)** mark fundamental changes to the hosting platform (Static Hosting, Firebase Hosting, Google App Engine, Google Cloud Run) and/or core technology stack (AngularJS, Angular + Python, Go & Gin, Go `html/template`).
 - **Pre-`telpirion.com` versions (`v0.1.0`–`v0.4.0`)** document the four *Shamepile Software* architectures (2014–2016) recovered from [Software Heritage](https://archive.softwareheritage.org/browse/snapshot/9652fed711313123377d0a63e6b264f7d94515e5/log/?origin_url=https://github.com/telpirion/shamepilesoftware) and archived on `archive/shamepilesoftware-*` branches.
-- **Minor versions (`v6.1.0`–`v6.13.2`)** mark feature, content, design, and maintenance releases within the current Go + Cloud Run stack.
+- **Minor versions (`v6.1.0`–`v6.13.3`)** mark feature, content, design, and maintenance releases within the current Go + Cloud Run stack.
 
 ---
 
-## `v6.13.2` -- 2026-12-22 *(Current)*
+## `v6.13.3` -- 2026-12-22 *(Current)*
+**Platform:** Google Cloud Run (Docker `golang:1.26-alpine`, Cloud Build) | **Stack:** Go 1.26, Gin (release mode), Go `html/template`, Google Cloud Storage, HTML5 UP Editorial
+
+- **Coding Study (`/study`, `content/study/manifest.jsonl`, `llms.txt`, `skills_study_test.go`):**
+  - Consolidated standalone C++ practice entries into `CPPPractice` (`19 lessons + guide`, 85-question Canvas-style study guide including the Builder pattern and optional OpenGL scene starter), regenerated `llms.txt`, and updated `/study` route tests.
+- **Release & Build:** Updated `cloudbuild.yaml` to `_VERSION: v6.13.3`, rebuilt via Cloud Build, and redeployed Cloud Run `base-image`.
+
+---
+
+## `v6.13.2` -- 2026-12-22
 **Platform:** Google Cloud Run (Docker `golang:1.26-alpine`, Cloud Build) | **Stack:** Go 1.26, Gin (release mode), Go `html/template`, Google Cloud Storage, HTML5 UP Editorial
 
 - **Coding Study (`/study`, `content/study/manifest.jsonl`, `internal/skills.go`, `templates/study.html`, `llms.txt`, `skills_study_test.go`, `internal/skills_test.go`):**
