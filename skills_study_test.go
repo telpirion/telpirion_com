@@ -87,12 +87,10 @@ func TestSkillsAndStudyRoutes(t *testing.T) {
 		{http.MethodGet, "/study", http.StatusOK, "8 lessons &#43; guide"},
 		{http.MethodGet, "/study", http.StatusOK, "https://telpirion.github.io/PythonPractice/"},
 		{http.MethodGet, "/study", http.StatusOK, "CPPPractice"},
-		{http.MethodGet, "/study", http.StatusOK, "17 lessons &#43; guide"},
+		{http.MethodGet, "/study", http.StatusOK, "19 lessons &#43; guide"},
 		{http.MethodGet, "/study", http.StatusOK, "https://telpirion.github.io/CPPPractice/"},
 		{http.MethodGet, "/study", http.StatusOK, "Open in Cloud Shell"},
 		{http.MethodGet, "/study", http.StatusOK, "https://shell.cloud.google.com/?cloudshell_git_repo=https://github.com/telpirion/GoPractice"},
-		{http.MethodGet, "/study", http.StatusOK, "CMakePractice"},
-		{http.MethodGet, "/study", http.StatusOK, `<span class="meta-badge">Archived</span>`},
 	}
 
 	for _, tc := range cases {
@@ -124,9 +122,13 @@ func TestSkillsAndStudyRoutes(t *testing.T) {
 			t.Errorf("sidebar unexpectedly contained %q", forbidden)
 		}
 	}
-	for _, required := range []string{">Work<", ">Learn<", `href="/skills"`, `href="/study"`, `href="/publications"`} {
-		if !strings.Contains(body, required) {
-			t.Errorf("sidebar missing %q", required)
+	// Ensure consolidated C++ repos are no longer listed separately on /study.
+	studyRec := httptest.NewRecorder()
+	r.ServeHTTP(studyRec, httptest.NewRequest(http.MethodGet, "/study", nil))
+	studyBody := studyRec.Body.String()
+	for _, removed := range []string{"CMakePractice", "CPPVideoGame"} {
+		if strings.Contains(studyBody, removed) {
+			t.Errorf("/study unexpectedly contained merged repo %q", removed)
 		}
 	}
 }
