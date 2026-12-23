@@ -43,6 +43,7 @@ Markdown-backed pages (About, Resume, blog posts, and app/game write-ups) are al
 - [Modulus](https://telpirion.com/games/game-modulus/about.md): Lead a party of one to four adventurers through a first-person, d20-inspired dungeon crawler and reclaim the Modulus Relic.
 - [Snake](https://telpirion.com/games/game-snake/about.md): Another classic game, Snake. Made with P5.js.
 - [Vikings!!!](https://telpirion.com/games/game-vikings/about.md): Vikings!!! is a simple platformer. It uses a physics engine of my own design and code.
+- [The Wine-Dark Sea](https://telpirion.com/games/game-wine-dark-sea/about.md): Command a Homeric black-prowed galley across the mythic Late Bronze Age Mediterranean—trade copper, tin, and Tyrian purple, lead d20 officers, and brave the Sea Peoples. Built with Phaser 3.
 - [Yahtzy](https://telpirion.com/games/game-yahtzy/about.md): Roll five dice and try to make three-of-a-kind, a full house, or even a Yahtzy!
 
 ## AI Skills

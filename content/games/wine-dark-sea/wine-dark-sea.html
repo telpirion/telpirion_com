@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--
+    The Wine-Dark Sea
+    Version 0.1 (Homeric Bronze Age Naval RPG & Trade Simulator)
+    Eric Schmidt
+-->
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Wine-Dark Sea</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:400,600,700|Roboto+Slab:400,700&amp;display=swap">
+    <link rel="stylesheet" href="/assets/css/game-wine-dark-sea.css?v=2">
+    <script src="https://cdn.jsdelivr.net/npm/phaser@3.90.0/dist/phaser.min.js" defer></script>
+    <script src="/assets/js/game-wine-dark-sea.js?v=2" defer></script>
+</head>
+
+<body>
+    <main class="wds-app">
+        <header class="wds-header">
+            <div class="title-group">
+                <h1>The Wine-Dark Sea</h1>
+                <span class="status-pill" id="location-pill">Late Bronze Age · c. 1200 BCE</span>
+            </div>
+            <div class="header-actions">
+                <span class="day-pill" id="day-pill" hidden>Day 1</span>
+                <span class="gold-pill" id="drachmae-pill" hidden>160 dr</span>
+                <button class="btn btn-secondary btn-small" id="btn-title" type="button" hidden>Title</button>
+                <button class="btn btn-secondary btn-small" id="btn-new" type="button" hidden>New</button>
+            </div>
+        </header>
+
+        <div class="confirm-bar" id="confirm-bar" role="alert" hidden>
+            <span class="confirm-text" id="confirm-text">Confirm action?</span>
+            <div class="confirm-actions">
+                <button class="btn btn-primary btn-small" id="confirm-apply" type="button">Confirm</button>
+                <button class="btn btn-secondary btn-small" id="confirm-cancel" type="button">Cancel</button>
+            </div>
+        </div>
+
+        <!-- Title & Custom Officer Builder -->
+        <section class="title-view" id="view-title" aria-label="The Wine-Dark Sea start screen">
+            <div class="title-hero" id="title-menu">
+                <canvas class="title-canvas" id="title-canvas" width="640" height="360" aria-hidden="true"></canvas>
+                <div class="title-scrim">
+                    <div class="title-card">
+                        <span class="eyebrow">Mythic Late Bronze Age Naval RPG</span>
+                        <h2>Sail the Wine-Dark Sea</h2>
+                        <p class="title-tagline">
+                            Command a black-prowed Homeric galley across the Late Bronze Age Mediterranean.
+                            Trade Cypriot copper, Anatolian tin, and Tyrian purple from Sandy Pylos to Pharos,
+                            assemble a crew of d20 heroes, and brave the looming storm of the Sea Peoples.
+                        </p>
+                        <div class="title-buttons">
+                            <button class="btn btn-primary" id="btn-continue" type="button" hidden>Continue Saved Voyage</button>
+                            <button class="btn btn-primary" id="btn-quickstart" type="button">Quick Start (4 Officers)</button>
+                            <button class="btn btn-secondary" id="btn-build-party" type="button">Build Custom Crew</button>
+                        </div>
+                        <p class="title-footnote">
+                            Quick Start assembles Diomedes (Myrmidon), Calchas (Hiereus), Meriones (Polytropos),
+                            and Hecamede (Pharmakis). Progress saves automatically in this browser.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card builder-card" id="party-builder" hidden>
+                <div class="builder-header">
+                    <div>
+                        <span class="eyebrow">Harbor Mustering</span>
+                        <h2>Assemble Your Officers (1 to 4)</h2>
+                    </div>
+                    <div class="builder-header-actions">
+                        <button class="btn btn-secondary btn-small" id="btn-builder-preset" type="button">Load Preset</button>
+                        <button class="btn btn-secondary btn-small" id="btn-builder-back" type="button">Back</button>
+                    </div>
+                </div>
+
+                <div class="builder-grid">
+                    <div class="builder-form">
+                        <label class="field-label" for="builder-name">
+                            <span>Officer Name</span>
+                            <input id="builder-name" type="text" maxlength="16" autocomplete="off" placeholder="e.g. Diomedes">
+                        </label>
+
+                        <div class="field-label">
+                            <span>Homeric Class (OGL d20)</span>
+                            <div class="class-picker" id="builder-classes" role="group" aria-label="Choose officer class"></div>
+                        </div>
+                        <p class="class-blurb" id="builder-blurb"></p>
+
+                        <div class="roll-row">
+                            <span class="field-heading">Abilities (4d6 drop lowest)</span>
+                            <button class="btn btn-secondary btn-small" id="btn-builder-roll" type="button">Roll Stats</button>
+                        </div>
+                        <div class="stat-grid" id="builder-stats"></div>
+                        <div class="preview-strip" id="builder-preview"></div>
+
+                        <button class="btn btn-primary" id="btn-builder-add" type="button">Add Officer to Crew</button>
+                    </div>
+
+                    <div class="builder-roster">
+                        <div class="roll-row">
+                            <span class="field-heading" id="builder-count">Officers (0 / 4)</span>
+                            <span class="muted-note">Slots 1-2 hold the front line</span>
+                        </div>
+                        <div class="roster-list" id="builder-roster-list"></div>
+                        <button class="btn btn-primary builder-start" id="btn-builder-start" type="button" disabled>Launch from Pylos</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Play View -->
+        <div class="wds-layout" id="view-play" hidden>
+            <section class="wds-main" aria-label="Sea chart, port hub, and voyage log">
+                <div class="stage-card">
+                    <div class="sea-stage" id="sea-stage" aria-label="Late Bronze Age Mediterranean sea chart (Phaser 3)"></div>
+
+                    <div class="stage-panel port-panel" id="port-panel" hidden>
+                        <div class="port-banner">
+                            <div>
+                                <span class="eyebrow" id="port-region">Sandy Pylos · Achaea</span>
+                                <h2 id="port-name">Pylos</h2>
+                            </div>
+                            <p class="port-blurb" id="port-blurb"></p>
+                        </div>
+
+                        <div class="port-tabs" id="port-tabs" role="tablist" aria-label="Port districts">
+                            <button class="port-tab active" data-tab="market" type="button">Market &amp; Supplies</button>
+                            <button class="port-tab" data-tab="shipyard" type="button">Shipyard</button>
+                            <button class="port-tab" data-tab="tavern" type="button">Tavern, Temple &amp; Crew</button>
+                            <button class="port-tab" data-tab="contracts" type="button">Palace Contracts</button>
+                        </div>
+
+                        <div class="port-body" id="port-body"></div>
+                    </div>
+                </div>
+
+                <!-- Action / Helm Bar -->
+                <section class="card action-card" aria-label="Ship commands">
+                    <div class="controls-port" id="controls-port" hidden>
+                        <div class="port-action-row">
+                            <div class="port-action-buttons">
+                                <button class="btn btn-primary" id="btn-sail" type="button">Set Sail (E)</button>
+                                <button class="btn btn-secondary" id="btn-port-camp" type="button">Rites &amp; Supplies (C)</button>
+                            </div>
+                            <span class="muted-note" id="port-footer-hint">Docked · Press E to Set Sail</span>
+                        </div>
+                    </div>
+
+                    <div class="controls-sea" id="controls-sea" hidden>
+                        <div class="sea-action-row">
+                            <div class="sea-action-buttons">
+                                <button class="btn btn-primary" id="btn-dock" type="button" hidden>Dock (E)</button>
+                                <button class="btn btn-secondary" id="btn-hail" type="button" hidden>Hail Ship (E)</button>
+                                <button class="btn btn-secondary" id="btn-sea-camp" type="button">Rites &amp; Supplies (C)</button>
+                            </div>
+                            <div class="sea-hints">
+                                <p class="sea-status" id="sea-status">Chart a course across the Aegean.</p>
+                                <p class="key-hint">Click sea/port to sail · WASD/Arrows steer &amp; throttle · E dock/hail · C rites</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="controls-camp" id="controls-camp" hidden>
+                        <div class="subbar-head">
+                            <span class="subbar-title">Quarterdeck Rites &amp; Supplies</span>
+                            <button class="btn btn-secondary btn-small" id="btn-camp-close" type="button">Resume (Esc)</button>
+                        </div>
+                        <div class="picker-row" id="camp-actions"></div>
+                        <div class="target-row" id="camp-targets" hidden></div>
+                    </div>
+                </section>
+
+                <!-- Voyage Log -->
+                <section class="card log-card" aria-label="Voyage log">
+                    <div class="card-heading">
+                        <h2>Captain's Log</h2>
+                    </div>
+                    <ol class="log-list" id="voyage-log" aria-live="polite"></ol>
+                </section>
+            </section>
+
+            <aside class="wds-side" aria-label="Ship, officers, and hold">
+                <section class="card ship-card" aria-label="Ship status">
+                    <div class="card-heading">
+                        <h2 id="ship-name">Black-Prowed Argo</h2>
+                        <span class="muted-note" id="ship-class">Triakonter</span>
+                    </div>
+                    <div class="mini-bar-row">
+                        <span class="mini-label">Hull <strong id="ship-hull-text">60 / 60</strong></span>
+                        <div class="bar-track"><div class="bar-fill bar-high" id="ship-hull-bar"></div></div>
+                    </div>
+                    <div class="ship-stats-grid">
+                        <div class="ship-stat">
+                            <span class="ship-stat-key">Crew</span>
+                            <span class="ship-stat-val" id="ship-crew-text">12 / 20</span>
+                        </div>
+                        <div class="ship-stat">
+                            <span class="ship-stat-key">Cargo</span>
+                            <span class="ship-stat-val" id="ship-cargo-text">0 / 16</span>
+                        </div>
+                        <div class="ship-stat">
+                            <span class="ship-stat-key">Provisions</span>
+                            <span class="ship-stat-val" id="ship-prov-text">24 days</span>
+                        </div>
+                    </div>
+                    <div class="weapon-pills" id="ship-weapons-pills"></div>
+                </section>
+
+                <section class="card party-card" aria-label="Officers status">
+                    <div class="card-heading">
+                        <h2>Officers</h2>
+                        <span class="muted-note">1-2 Front · 3-4 Back</span>
+                    </div>
+                    <div class="party-list" id="party-list"></div>
+                </section>
+
+                <section class="card hold-card" aria-label="Active contract and cargo hold">
+                    <div class="card-heading">
+                        <h2>Contract &amp; Hold</h2>
+                    </div>
+                    <div id="contract-box"></div>
+                    <div class="hold-pills" id="hold-pills"></div>
+                </section>
+
+                <footer class="wds-footer">
+                    Built with <a href="https://phaser.io/" target="_blank" rel="noopener noreferrer">Phaser 3</a> (MIT) ·
+                    d20 rules under OGL 1.0a ·
+                    <a href="/games/game-wine-dark-sea/about" target="_top">License &amp; About</a>
+                </footer>
+            </aside>
+        </div>
+    </main>
+</body>
+
+</html>
