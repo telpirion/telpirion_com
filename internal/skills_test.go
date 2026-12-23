@@ -106,3 +106,26 @@ func TestRenderLLMsTxtIncludesSkillsAndStudy(t *testing.T) {
 		}
 	}
 }
+
+func TestLoadStudyItemsValidatesOptionalURLs(t *testing.T) {
+	tmp := t.TempDir()
+	manifest := filepath.Join(tmp, "manifest.jsonl")
+	content := `{"id":"ok","title":"GoPractice","language":"Go","url":"https://github.com/telpirion/GoPractice","guideUrl":"https://telpirion.github.io/GoPractice/","cloudShellUrl":"https://shell.cloud.google.com/?cloudshell_git_repo=https://github.com/telpirion/GoPractice&page=editor"}` + "\n" +
+		`{"id":"bad","title":"Bad","language":"Go","url":"https://github.com/telpirion/Bad","guideUrl":"javascript:alert(1)","cloudShellUrl":"https://evil.example/?cloudshell_git_repo=foo"}` + "\n"
+	if err := os.WriteFile(manifest, []byte(content), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	items, err := LoadStudyItems(manifest)
+	if err != nil {
+		t.Fatalf("LoadStudyItems: %v", err)
+	}
+	if len(items) != 2 {
+		t.Fatalf("len(items) = %d, want 2", len(items))
+	}
+	if items[0].GuideUrl == "" || items[0].CloudShellUrl == "" {
+		t.Errorf("expected valid optional URLs to be preserved: %+v", items[0])
+	}
+	if items[1].GuideUrl != "" || items[1].CloudShellUrl != "" {
+		t.Errorf("expected unsafe optional URLs to be stripped: %+v", items[1])
+	}
+}

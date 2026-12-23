@@ -84,10 +84,11 @@ type SkillMetadata struct {
 // StudyMetadata describes a language-specific coding study repository listed on /study.
 type StudyMetadata struct {
 	ListItemMetadata
-	Language   string `json:"language"`
-	Status     string `json:"status,omitempty"`
-	GuideUrl   string `json:"guideUrl,omitempty"`
-	SearchText string `json:"-"`
+	Language      string `json:"language"`
+	Status        string `json:"status,omitempty"`
+	GuideUrl      string `json:"guideUrl,omitempty"`
+	CloudShellUrl string `json:"cloudShellUrl,omitempty"`
+	SearchText    string `json:"-"`
 }
 
 // FilterOption is a value/label pair used for catalog filter pills.
@@ -352,6 +353,9 @@ func LoadStudyItems(path string) ([]StudyMetadata, error) {
 		}
 		if item.GuideUrl != "" && !strings.HasPrefix(item.GuideUrl, "https://") && !strings.HasPrefix(item.GuideUrl, "http://") {
 			item.GuideUrl = ""
+		}
+		if item.CloudShellUrl != "" && !strings.HasPrefix(item.CloudShellUrl, "https://shell.cloud.google.com/") {
+			item.CloudShellUrl = ""
 		}
 		item.SearchText = strings.ToLower(strings.Join([]string{
 			item.Title, item.Description, item.Language, item.Status, strings.Join(item.Tags, " "),
