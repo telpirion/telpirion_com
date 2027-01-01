@@ -34,8 +34,9 @@ Markdown-backed pages (About, Resume, blog posts, and app/game write-ups) are al
 ## Apps
 
 - [My Herodotus](https://telpirion.com/apps/app-my-herodotus/about.md): Get travel recommendations from an AI-powered web application.
-- [Latin Reader for Android](https://telpirion.com/apps/app-latin-reader-android/about.md): Read one of several classical works in the original Latin on your Android device.
-- [Latin Reader for Windows](https://telpirion.com/apps/app-latin-reader-windows/about.md): Read one of several classical works in the original Latin on your Windows 10, Windows 8.1, or Windows Phone 8.1 device.
+- [Latin Reader for Android](https://telpirion.com/apps/app-latin-reader-android/about.md): Read classical Latin literature on Android with synced English translations, an offline 17,500+ entry Lewis dictionary, and Allen & Greenough's Latin Grammar.
+- [Greek Reader for Android](https://telpirion.com/apps/app-greek-reader-android/about.md): Read classical Ancient Greek literature in polytonic Unicode on Android with synced English translations, an offline 36,000+ entry Liddell & Scott dictionary, and Smyth's Greek Grammar.
+- [Latin Reader for Windows](https://telpirion.com/apps/app-latin-reader-windows/about.md): Read classical Latin literature on Windows 10 and 11 with side-by-side English translations, an offline 17,500+ entry Lewis dictionary, and Allen & Greenough's Latin Grammar.
 
 ## Games
 
