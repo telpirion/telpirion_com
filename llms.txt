@@ -16,6 +16,7 @@ Markdown-backed pages (About, Resume, blog posts, and app/game write-ups) are al
 
 ## Blog Posts
 
+- [Wrapping Up Fantasy Maps: A Five-Year Quest to Detect Battlemap Gridlines](https://telpirion.com/blog/fantasy-maps-gridline-detection-release.md): The five-year story behind Fantasy Maps—from a 2021 D&D chat with Chris Sells through AutoML, Vertex AI Pipelines, and Reddit scraping to a new Apple Silicon RT-DETR model release and Cloud Run web app. (2026-12-31)
 - [Wrapping Up Old Coding Projects with Gemini](https://telpirion.com/blog/wrapping-up-old-coding-projects-with-gemini.md): Looking back across eras of personal coding projects and using Gemini as a coding partner to finish up long-standing loose ends to close out 2026. (2026-12-31)
 - [Adding spatial anchors to a Unity Android XR app from first principles (Part 2)](https://telpirion.com/blog/android-xr-spatial-anchors-unity-part-2.md): Extend the blank-project Unity 6 surface scanner with numbered surfaces, a world-space dropdown, and centered, plane-attached spatial anchors on XREAL AURA wired XR glasses. (2026-12-15)
 - [Things I learned today: what is glTF and why should you care](https://telpirion.com/blog/til-what-is-gltf.md): A quick, plain-language look at the 3D file format that keeps popping up across Android XR, Jetpack XR, and game engines. (2026-12-14)
@@ -33,6 +34,7 @@ Markdown-backed pages (About, Resume, blog posts, and app/game write-ups) are al
 
 ## Apps
 
+- [Fantasy Maps](https://telpirion.com/apps/app-fantasy-maps/about.md): Detect gridlines on tabletop battlemaps, manually calibrate and curate ML training data, and export VTT JSON or Universal VTT (.dd2vtt) files.
 - [My Herodotus](https://telpirion.com/apps/app-my-herodotus/about.md): Get travel recommendations from an AI-powered web application.
 - [Latin Reader for Android](https://telpirion.com/apps/app-latin-reader-android/about.md): Read classical Latin literature on Android with synced English translations, an offline 17,500+ entry Lewis dictionary, and Allen & Greenough's Latin Grammar.
 - [Greek Reader for Android](https://telpirion.com/apps/app-greek-reader-android/about.md): Read classical Ancient Greek literature in polytonic Unicode on Android with synced English translations, an offline 36,000+ entry Liddell & Scott dictionary, and Smyth's Greek Grammar.

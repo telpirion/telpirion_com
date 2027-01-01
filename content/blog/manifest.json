@@ -1,6 +1,13 @@
 {
   "posts": [
     {
+      "file": "fantasy-maps-release.md",
+      "slug": "fantasy-maps-gridline-detection-release",
+      "date": "2026-12-31",
+      "state": "published",
+      "synced": true
+    },
+    {
       "file": "wrapping-up-old-coding-projects-with-gemini.md",
       "slug": "wrapping-up-old-coding-projects-with-gemini",
       "date": "2026-12-31",
