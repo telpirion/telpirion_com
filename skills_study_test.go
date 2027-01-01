@@ -89,7 +89,11 @@ func TestSkillsAndStudyRoutes(t *testing.T) {
 		{http.MethodGet, "/study", http.StatusOK, "CPPPractice"},
 		{http.MethodGet, "/study", http.StatusOK, "19 lessons &#43; guide"},
 		{http.MethodGet, "/study", http.StatusOK, "https://telpirion.github.io/CPPPractice/"},
+		{http.MethodGet, "/study", http.StatusOK, "CSharpPractice"},
+		{http.MethodGet, "/study", http.StatusOK, "15 lessons &#43; guide"},
+		{http.MethodGet, "/study", http.StatusOK, "https://telpirion.github.io/CSharpPractice/"},
 		{http.MethodGet, "/study", http.StatusOK, "Open in Cloud Shell"},
+		{http.MethodGet, "/study", http.StatusOK, "https://shell.cloud.google.com/?cloudshell_git_repo=https://github.com/telpirion/CSharpPractice"},
 		{http.MethodGet, "/study", http.StatusOK, "https://shell.cloud.google.com/?cloudshell_git_repo=https://github.com/telpirion/GoPractice"},
 	}
 

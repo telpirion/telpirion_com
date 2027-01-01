@@ -1,6 +1,13 @@
 {
   "posts": [
     {
+      "file": "wrapping-up-old-coding-projects-with-gemini.md",
+      "slug": "wrapping-up-old-coding-projects-with-gemini",
+      "date": "2026-12-31",
+      "state": "published",
+      "synced": true
+    },
+    {
       "file": "android-xr-spatial-anchors-unity.md",
       "slug": "android-xr-spatial-anchors-unity-part-2",
       "date": "2026-12-15",
