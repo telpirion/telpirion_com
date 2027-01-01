@@ -20,7 +20,7 @@ Silicon RT-DETR object detection model.
 
 Along the way, I realized one of the hardest parts of building a gridline
 detector was visually comparing model predictions against what my own eyes saw
-on a map. I built **FantasyWeb** (written in Go and hosted on [Google Cloud
+on a map. I built **FantasyMapsWeb** (written in Go and hosted on [Google Cloud
 Run][cloud-run]) to close that loop: you can inspect predicted gridlines right
 on top of each map, drag a calibration box directly on the canvas to snap the
 grid into place, export VTT files for your game, or save the verified labels
@@ -31,8 +31,11 @@ straight into a training dataset.
 * Current version: v1.0.0
 * Compatible with modern desktop and mobile browsers
 * Requires signing in with a Google account (via [Firebase
-  Authentication][firebase] with server-side RS256 ID token verification). This
-  keeps bots from hammering image storage or running up Google Cloud costs.
+  Authentication][firebase] with server-side RS256 ID token verification). On
+  the live Cloud Run instance, signed-in visitors can browse stored maps with
+  predicted gridlines and download VTT files, while image upload/parsing and
+  writing new training documents are restricted to authorized admin accounts to
+  prevent unforeseen storage or compute costs.
 
 ## Features
 
@@ -43,25 +46,26 @@ straight into a training dataset.
   Universal VTT (`.dd2vtt`, compatible with FoundryVTT, Roll20, and Owlbear
   Rodeo) with any manual grid adjustments applied.
 * **Parse Image:** Upload a JPG, PNG, or GIF map to detect grid cell size,
-  grid offset, and column/row dimensions automatically. Supports a built-in
-  pure-Go detector, a local Apple Silicon Hugging Face RT-DETR inference server,
-  or a Vertex AI endpoint.
+  grid offset, and column/row dimensions automatically (available to authorized
+  admins on the live deployment, or to anyone running locally). Supports a
+  built-in pure-Go detector, a local Apple Silicon Hugging Face RT-DETR
+  inference server, or a Vertex AI endpoint.
 * **Manual Grid Calibration &amp; Training Data Export:** Draw a `1×1`–`4×4`
   calibration box or drag the grid origin directly on the map canvas, then click
-  **Include Image in Training Data** to generate normalized Vertex AI JSONL
-  annotations and persist them to [Firestore][firestore] and [Cloud
-  Storage][gcs].
+  **Include Image in Training Data** (admin-enabled) to generate normalized
+  Vertex AI JSONL annotations and persist them to [Firestore][firestore] and
+  [Cloud Storage][gcs].
 
 ## Related Repositories &amp; Model Release
 
-* [FantasyMaps][fantasymaps-repo]: Apple Silicon offline RT-DETR trainer,
-  modernized Vertex AI KFP v2 pipelines, and training notebooks
+* [FantasyMaps][fantasymaps-repo]: Consolidated ML repository containing the
+  `fantasy_maps` grid-accurate sharding and VTT Python library, Apple Silicon
+  offline RT-DETR trainer, modernized Vertex AI KFP v2 pipelines, and training
+  notebooks
 * [RT-DETR Grid Detector v1.0.0 Release][model-release]: Pre-trained offline
   model bundle (`model.safetensors`, 71 MB `.tar.gz`) ready to run locally on
   Mac Silicon (MPS) or CPU
-* [fantasy-maps-lib][lib-repo]: Python library for grid-accurate image sharding,
-  bounding-box generation, and VTT metadata conversion
-* [FantasyWeb Source][web-repo]: Go web application source and Cloud Run
+* [FantasyMapsWeb][web-repo]: Standalone Go web application and Cloud Run
   Dockerfile
 
 [chris-sells]: https://www.linkedin.com/in/csells/
@@ -70,7 +74,6 @@ straight into a training dataset.
 [firebase]: https://firebase.google.com/
 [firestore]: https://cloud.google.com/firestore/
 [gcs]: https://cloud.google.com/storage/
-[lib-repo]: https://github.com/telpirion/fantasy-maps-lib
 [model-release]: https://github.com/telpirion/FantasyMaps/releases/tag/model-v1.0.0
 [vertex]: https://cloud.google.com/vertex-ai
-[web-repo]: https://github.com/telpirion/GoPractice/tree/main/FantasyWeb
+[web-repo]: https://github.com/telpirion/FantasyMapsWeb

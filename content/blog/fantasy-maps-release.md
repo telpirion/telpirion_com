@@ -69,26 +69,30 @@ never show up in textbook ML tutorials:
   lurked in the pipeline's sharding and JSONL serialization steps.
 + **Seeing what the model sees.** Above all, I struggled to visually compare
   raw bounding-box predictions against what I could see on a map with my own
-  eyes. That frustration is what led me to start building **FantasyWeb**—a web
-  app designed to visualize predictions and help curate clean training data.
+  eyes. That frustration is what led me to start building **FantasyMapsWeb**—a
+  web app designed to visualize predictions and help curate clean training
+  data.
 
 ## What's Shipping Today
 
 To close out 2026 (as part of [wrapping up old coding projects][wrap-up-post]),
-I audited the whole stack, squashed the long-standing bugs, and shipped three
-pieces together:
+I audited the whole stack, squashed the long-standing bugs, consolidated the
+codebase down to two clean repositories—[FantasyMaps][fantasymaps-repo] for ML
+training and prediction, and [FantasyMapsWeb][web-repo] for the web app—and
+shipped three pieces together:
 
-### 1. A Fixed Sharding &amp; Image Library (`fantasy-maps-lib`)
+### 1. A Fixed Sharding &amp; Image Library (`fantasy_maps`)
 
-In [fantasy-maps-lib][lib-repo], I fixed the image sharding and bounding-box
-math to use exact floating-point cell dimensions, honor non-zero `cellOffsetX`
-and `cellOffsetY`, auto-detect swapped `Rows x Cols` Reddit titles, generate
-clean shard paths without duplicating parent dimensions, and drop the
+Merged directly into [FantasyMaps][fantasymaps-repo], the `fantasy_maps` Python
+library now computes image sharding and bounding-box math using exact
+floating-point cell dimensions, honors non-zero `cellOffsetX` and
+`cellOffsetY`, auto-detects swapped `Rows x Cols` Reddit titles, generates
+clean shard paths without duplicating parent dimensions, and drops the
 unmaintained `imgaug` dependency in favor of Pillow.
 
 ### 2. Modernized Vertex AI Pipelines &amp; an Apple Silicon Offline Model (`v1.0.0`)
 
-In the main [FantasyMaps repository][fantasymaps-repo], I upgraded the Vertex
+In the same [FantasyMaps repository][fantasymaps-repo], I upgraded the Vertex
 AI ingest, sharding, and training/deployment pipelines to modern KFP v2 and
 `google-cloud-pipeline-components` v2 (fixing the single-quoted JSONL bug and
 wiring the sharding step cleanly into the ingest pipeline).
@@ -104,11 +108,11 @@ collaborators can run it locally without any GPU or cloud billing:
   (`model-v1.0.0`)][model-release] (71 MB `.tar.gz` with `model.safetensors`,
   config, and SHA-256 checksum)
 
-### 3. The Deployed Fantasy Maps Web App (`FantasyWeb`)
+### 3. The Deployed Fantasy Maps Web App (`FantasyMapsWeb`)
 
-Finally, I finished and deployed the Go web application
-([FantasyWeb][web-repo]) to Google Cloud Run. You can read the full details on
-the [Fantasy Maps app page][app-page] or jump straight into the live app:
+Finally, I finished and deployed the standalone Go web application
+([FantasyMapsWeb][web-repo]) to Google Cloud Run. You can read the full details
+on the [Fantasy Maps app page][app-page] or jump straight into the live app:
 
 + **Try the web app:** [Fantasy Maps on Cloud Run][live-app]
 
@@ -128,9 +132,11 @@ curating datasets:
   Storage.
 
 To keep Cloud Run costs near zero, the deployed service scales to zero when
-idle, runs without an always-on Vertex AI online endpoint, and gates the web
-app behind Firebase Authentication (Google Sign-In with server-side ID token
-verification) so bots can't run up unforeseen storage or compute expenses.
+idle, runs without an always-on Vertex AI online endpoint, gates access behind
+Firebase Authentication (Google Sign-In with server-side ID token
+verification), and restricts image parsing and training-data writes to
+authorized admin accounts while allowing signed-in visitors to browse maps and
+download VTT files.
 
 You can also find the full project history in my [Projects
 collection][projects]—and Chris, five years later, your battlemap gridline
@@ -139,10 +145,9 @@ detector is finally live!
 [app-page]: /apps/app-fantasy-maps/about
 [chris-sells]: https://www.linkedin.com/in/csells/
 [fantasymaps-repo]: https://github.com/telpirion/FantasyMaps
-[lib-repo]: https://github.com/telpirion/fantasy-maps-lib
 [live-app]: https://fantasymaps-155166194724.us-west2.run.app/
 [model-release]: https://github.com/telpirion/FantasyMaps/releases/tag/model-v1.0.0
 [projects]: /projects
 [vertex]: https://cloud.google.com/vertex-ai
-[web-repo]: https://github.com/telpirion/GoPractice/tree/main/FantasyWeb
+[web-repo]: https://github.com/telpirion/FantasyMapsWeb
 [wrap-up-post]: /blog/wrapping-up-old-coding-projects-with-gemini
